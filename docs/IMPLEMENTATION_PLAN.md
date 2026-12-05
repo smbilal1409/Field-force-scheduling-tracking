@@ -225,7 +225,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - **Frontend:** Customers list + form; Customer detail page listing its sites; Site form with a **Leaflet map picker** (click to drop a pin → fills lat/lng; address field).
 - **Done when:** create customer → add site by clicking on the map → it appears in the job form site dropdown later.
 
-### M05 — Jobs core: CRUD, state machine, assignment, concurrency  ☐
+### M05 — Jobs core: CRUD, state machine, assignment, concurrency  ☑
 - **Core:** `JobStatus` enum, `JobStateMachine` (transition table + `EnsureCanTransition(from, action)`), `JobService` (create, update, assign, unassign, start, complete, fail – each inside a transaction with a history insert), `ConcurrencyException`, `InvalidTransitionException` → mapped to 409 by middleware.
 - **Infrastructure:** `JobRepository` with filtered queries (date range, status, staff, unassigned), `row_version` checked updates, `JobStatusHistoryRepository` (insert + select only).
 - **API:** all job endpoints from §5, `GET /me/jobs?date=` ordered, history endpoint. Field staff can only act on jobs assigned to them (403 otherwise).
