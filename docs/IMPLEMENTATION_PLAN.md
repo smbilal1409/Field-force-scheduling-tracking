@@ -215,7 +215,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - **Frontend:** login page (branded, centered card, show/hide password, error states), `AuthService` with signals (token in localStorage, user, role), HTTP interceptor (adds bearer, on 401 → logout + redirect), `roleGuard`, role landing: Admin/Planner → `/office/dashboard`, FieldStaff → `/field/today`. Office shell (sidenav) and field shell (mobile bar) created here.
 - **Done when:** each seed role logs in and lands on the right page; calling an office endpoint with a field token returns 403.
 
-### M03 — Users / staff management  ☐
+### M03 — Users / staff management  ☑
 - **Backend:** `UserRepository`, `UserService` (unique email, password rules, planner may only manage FieldStaff), validators, `UsersController`.
 - **Frontend:** Staff list (Material table: search, role filter, active filter, paginator), create/edit dialog with client validation + server error mapping, activate/deactivate with confirmation, success snackbars. Shared `<app-state-view>`, `<app-confirm-dialog>`, `<app-page-header>`, `NotificationService` are built here and reused everywhere.
 - **Done when:** create a field staff member, log in as them, deactivate them, they can no longer log in.
