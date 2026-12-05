@@ -24,6 +24,7 @@ public static class DatabaseMigrator
             .WithScriptsEmbeddedInAssembly(typeof(DatabaseMigrator).Assembly,
                 name => name.Contains(".Migrations.Scripts.", StringComparison.Ordinal))
             .WithTransactionPerScript()
+            .WithVariablesDisabled()   // scripts contain '$' (BCrypt hashes); DbUp would read $x$ as a template variable
             .LogToConsole()
             .Build();
 
