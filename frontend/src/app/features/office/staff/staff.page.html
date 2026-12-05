@@ -1,0 +1,122 @@
+<app-page-header heading="Staff" [subtitle]="isAdmin() ? 'Field staff and office accounts' : 'Field staff you can schedule'">
+  <button mat-flat-button (click)="openForm(null)">
+    <mat-icon>person_add</mat-icon> Add person
+  </button>
+</app-page-header>
+
+<section class="ff-card table-card">
+  <!-- filters -->
+  <div class="filters">
+    <mat-form-field class="search" subscriptSizing="dynamic">
+      <mat-icon matPrefix>search</mat-icon>
+      <mat-label>Search name, email or phone</mat-label>
+      <input matInput [value]="search()" (input)="onSearch($any($event.target).value)" />
+    </mat-form-field>
+
+    @if (isAdmin()) {
+      <mat-form-field class="role" subscriptSizing="dynamic">
+        <mat-label>Role</mat-label>
+        <mat-select [value]="role()" (selectionChange)="onRole($event.value)">
+          <mat-option [value]="null">All roles</mat-option>
+          <mat-option value="FieldStaff">{{ roleLabels.FieldStaff }}</mat-option>
+          <mat-option value="Planner">{{ roleLabels.Planner }}</mat-option>
+          <mat-option value="Admin">{{ roleLabels.Admin }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    }
+
+    <mat-button-toggle-group [value]="activeFilter()" (change)="onActive($event.value)" aria-label="Account status" hideSingleSelectionIndicator>
+      <mat-button-toggle value="active">Active</mat-button-toggle>
+      <mat-button-toggle value="inactive">Inactive</mat-button-toggle>
+      <mat-button-toggle value="all">All</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <app-state-view [state]="state()" [empty]="users().length === 0" [error]="error()" (retry)="load()"
+                  loadingText="Loading staff…" emptyIcon="group_off"
+                  [emptyTitle]="hasFilters() ? 'No one matches these filters' : 'No staff yet'"
+                  [emptyText]="hasFilters() ? 'Try a different search or clear the filters.' : 'Add your first team member to start scheduling jobs.'">
+    <button empty-action mat-stroked-button (click)="hasFilters() ? clearFilters() : openForm(null)">
+      {{ hasFilters() ? 'Clear filters' : 'Add person' }}
+    </button>
+
+    <div class="table-scroll">
+      <table mat-table [dataSource]="users()" class="table">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let u">
+            <div class="person" [class.person--inactive]="!u.isActive">
+              <span class="avatar">{{ initials(u.fullName) }}</span>
+              <span class="person__text">
+                <span class="person__name">{{ u.fullName }} @if (u.id === currentUserId()) { <span class="you">(you)</span> }</span>
+                <span class="person__email">{{ u.email }}</span>
+              </span>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef>Role</th>
+          <td mat-cell *matCellDef="let u">
+            <span class="ff-pill" [class.ff-pill--accent]="u.role === 'FieldStaff'" [class.ff-pill--primary]="u.role !== 'FieldStaff'">
+              {{ roleLabel(u.role) }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="phone">
+          <th mat-header-cell *matHeaderCellDef class="hide-sm">Phone</th>
+          <td mat-cell *matCellDef="let u" class="hide-sm">
+            @if (u.phone) { <a [href]="'tel:' + u.phone">{{ u.phone }}</a> } @else { <span class="ff-muted">—</span> }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let u">
+            @if (u.isActive) {
+              <span class="ff-pill ff-pill--success">Active</span>
+              @if (u.isOnDuty) { <span class="ff-pill ff-pill--warn duty"><span class="dot"></span>On duty</span> }
+            } @else {
+              <span class="ff-pill ff-pill--muted">Inactive</span>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef><span class="cdk-visually-hidden">Actions</span></th>
+          <td mat-cell *matCellDef="let u" class="actions">
+            <button mat-icon-button (click)="openForm(u)" matTooltip="Edit" [attr.aria-label]="'Edit ' + u.fullName">
+              <mat-icon>edit</mat-icon>
+            </button>
+            @if (u.id !== currentUserId()) {
+              <button mat-icon-button [matMenuTriggerFor]="rowMenu" [disabled]="busyId() === u.id"
+                      matTooltip="More" [attr.aria-label]="'More actions for ' + u.fullName">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #rowMenu="matMenu" xPosition="before">
+                @if (u.isActive) {
+                  <button mat-menu-item class="danger-item" (click)="deactivate(u)">
+                    <mat-icon>person_off</mat-icon> Deactivate
+                  </button>
+                } @else {
+                  <button mat-menu-item (click)="activate(u)">
+                    <mat-icon>person</mat-icon> Reactivate
+                  </button>
+                }
+              </mat-menu>
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      </table>
+    </div>
+  </app-state-view>
+
+  @if (state() === 'ready' && total() > 0) {
+    <mat-paginator [length]="total()" [pageIndex]="page() - 1" [pageSize]="pageSize()" [pageSizeOptions]="[10, 20, 50]"
+                   (page)="onPage($event)" aria-label="Choose page" />
+  }
+</section>

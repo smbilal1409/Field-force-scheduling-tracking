@@ -83,3 +83,27 @@ a {
   margin: 0 auto;
   padding: var(--ff-space-5);
 }
+
+// ---------- snackbars (NotificationService) ----------
+.ff-snack-success {
+  --mat-snack-bar-container-color: #1b5e20;
+  --mat-snack-bar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #c8e6c9;
+}
+.ff-snack-error {
+  --mat-snack-bar-container-color: #b71c1c;
+  --mat-snack-bar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #ffcdd2;
+}
+
+// ---------- pills used in tables ----------
+.ff-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; line-height: 22px; white-space: nowrap;
+}
+.ff-pill--success { background: var(--ff-success-soft); color: var(--ff-success); }
+.ff-pill--muted { background: #eef0f4; color: var(--ff-text-muted); }
+.ff-pill--primary { background: var(--ff-primary-soft); color: var(--ff-primary); }
+.ff-pill--accent { background: #e0f2f1; color: #00695c; }
+.ff-pill--warn { background: #fff3e0; color: #b45309; }

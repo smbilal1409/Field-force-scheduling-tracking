@@ -29,7 +29,8 @@ export const routes: Routes = [
       { path: 'live-map', title: 'Live map', loadComponent: comingSoon, data: { heading: 'Live map', module: 'M09', icon: 'map' } },
       { path: 'customers', title: 'Customers', loadComponent: comingSoon, data: { heading: 'Customers', module: 'M04', icon: 'business' } },
       { path: 'sites', title: 'Sites', loadComponent: comingSoon, data: { heading: 'Sites', module: 'M04', icon: 'location_city' } },
-      { path: 'staff', title: 'Staff', loadComponent: comingSoon, data: { heading: 'Staff', module: 'M03', icon: 'groups' } },
+      { path: 'staff', title: 'Staff',
+        loadComponent: () => import('./features/office/staff/staff.page').then((m) => m.StaffPage) },
     ],
   },
 
