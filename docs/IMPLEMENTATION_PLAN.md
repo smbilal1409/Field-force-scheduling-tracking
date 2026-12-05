@@ -210,7 +210,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - Seed passwords are documented in README as demo-only (e.g. `Demo@123`), hashed with BCrypt in the seed script (pre-computed hash).
 - **Done when:** fresh `docker compose down -v && docker compose up` creates all tables + seed rows; ERD in `docs/diagrams/erd.md` (PNG export in M12).
 
-### M02 — Authentication & role-based access  ☐
+### M02 — Authentication & role-based access  ☑
 - **Backend:** `AuthService` (BCrypt verify, inactive users refused), `JwtTokenService` (claims: sub, name, email, role; 8h expiry), `POST /api/auth/login`, `GET /api/auth/me`, global `[Authorize]` fallback policy so every endpoint is protected unless `[AllowAnonymous]`.
 - **Frontend:** login page (branded, centered card, show/hide password, error states), `AuthService` with signals (token in localStorage, user, role), HTTP interceptor (adds bearer, on 401 → logout + redirect), `roleGuard`, role landing: Admin/Planner → `/office/dashboard`, FieldStaff → `/field/today`. Office shell (sidenav) and field shell (mobile bar) created here.
 - **Done when:** each seed role logs in and lands on the right page; calling an office endpoint with a field token returns 403.
