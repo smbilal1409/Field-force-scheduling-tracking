@@ -1,0 +1,43 @@
+// FieldForce design tokens – the single source for colours, spacing and radii.
+// See .claude/skills/ui-design-system/SKILL.md. Use the CSS variables, never hard-coded colours.
+
+:root {
+  // brand
+  --ff-primary: #3949ab;
+  --ff-primary-soft: #e8eaf6;
+  --ff-accent: #00897b;
+  --ff-warn: #d32f2f;
+
+  // surfaces & text
+  --ff-bg: #f5f7fb;
+  --ff-surface: #ffffff;
+  --ff-border: #e3e7ef;
+  --ff-text: #1f2937;
+  --ff-text-muted: #5b6474;
+
+  // job status (one colour per status, used by chips, schedule blocks and map markers)
+  --ff-status-created: #6b7280;
+  --ff-status-assigned: #1e88e5;
+  --ff-status-started: #f59e0b;
+  --ff-status-completed: #2e7d32;
+  --ff-status-failed: #c62828;
+
+  // feedback
+  --ff-success: #2e7d32;
+  --ff-success-soft: #e8f5e9;
+  --ff-danger-soft: #ffebee;
+
+  // shape & spacing (4/8/12/16/24/32 only)
+  --ff-radius-card: 12px;
+  --ff-radius-control: 8px;
+  --ff-space-1: 4px;
+  --ff-space-2: 8px;
+  --ff-space-3: 12px;
+  --ff-space-4: 16px;
+  --ff-space-5: 24px;
+  --ff-space-6: 32px;
+
+  --ff-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+  --ff-tap-target: 48px;
+  --ff-font: 'Inter', 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
