@@ -4,8 +4,11 @@ using System.Threading.RateLimiting;
 using FieldForce.Api.Controllers;
 using FieldForce.Api.Middleware;
 using FieldForce.Api.Security;
+using FieldForce.Core.Dtos;
 using FieldForce.Core.Interfaces;
 using FieldForce.Core.Services;
+using FieldForce.Core.Validators;
+using FluentValidation;
 using FieldForce.Infrastructure;
 using FieldForce.Infrastructure.Migrations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -39,6 +42,10 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<UserService>();
+// Validators are stateless, so one shared instance each is enough
+builder.Services.AddSingleton<IValidator<CreateUserRequest>, CreateUserValidator>();
+builder.Services.AddSingleton<IValidator<UpdateUserRequest>, UpdateUserValidator>();
 
 // ---------- Authentication: who are you? (JWT bearer token) ----------
 var jwt = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? new JwtOptions();
@@ -64,6 +71,8 @@ builder.Services
             NameClaimType = AuthClaims.Name,
             RoleClaimType = AuthClaims.Role, // makes [Authorize(Roles = "Planner")] read our "role" claim
         };
+        // deactivated accounts and role changes take effect immediately, not when the token expires
+        o.Events = new JwtBearerEvents { OnTokenValidated = TokenValidationEvents.CheckAccountStillValid };
     });
 
 // ---------- Authorization: what may you do? ----------
