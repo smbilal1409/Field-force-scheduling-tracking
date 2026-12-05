@@ -1,0 +1,32 @@
+# secrets / local config
+.env
+*.local.json
+appsettings.*.local.json
+*.pfx
+*.pem
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+TestResults/
+
+# Angular / Node
+node_modules/
+frontend/dist/
+frontend/.angular/
+coverage/
+
+# runtime data
+uploads/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code local-only settings
+.claude/settings.local.json
