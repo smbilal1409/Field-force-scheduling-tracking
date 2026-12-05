@@ -24,7 +24,7 @@ working code, a passing `/verify`, a short explanation doc in `docs/modules/`, a
 
 | Layer | Choice | Why |
 |---|---|---|
-| Frontend | **Angular** (latest stable, standalone components, signals) + Angular Material | Mandatory. Material gives one consistent visual language and accessible components. |
+| Frontend | **Angular 21** (standalone components, signals; 22 needs Node ≥ 22.22) + Angular Material | Mandatory. Material gives one consistent visual language and accessible components. |
 | Map | Leaflet + OpenStreetMap tiles | Free, no API key, works the same on every machine. |
 | Signature | `signature_pad` | Small, touch-friendly canvas signature. |
 | Offline | `@angular/service-worker` + Dexie (IndexedDB) | Cache the app shell; queue writes while offline. |
@@ -197,7 +197,7 @@ Details: `.claude/skills/ui-design-system/SKILL.md`.
 
 Each module = backend + frontend + docs for one slice, committed separately. Tick the box when committed.
 
-### M00 — Foundation & Docker  ☐
+### M00 — Foundation & Docker  ☑
 - **Backend:** solution `FieldForce.slnx` with Api / Core / Infrastructure / Tests projects (net10.0). NuGet: Dapper, MySqlConnector, dbup-mysql, Swashbuckle.AspNetCore, Serilog.AspNetCore, FluentValidation.DependencyInjectionExtensions, Microsoft.AspNetCore.Authentication.JwtBearer, BCrypt.Net-Next, xunit. `Program.cs` with Swagger (+JWT button), Serilog, exception→ProblemDetails middleware, CORS for `http://localhost:4200` (dev only), `GET /api/health` that checks the DB. DbUp runs embedded scripts on startup (retry until MySQL is ready).
 - **Frontend:** `ng new fieldforce-web` (standalone, routing, SCSS) in `frontend/`, `ng add @angular/material`, theme file, `proxy.conf.json` (/api → localhost:5080), app shell placeholder that calls `/api/health` and shows "API: OK".
 - **Docker:** `backend/Dockerfile`, `frontend/Dockerfile`, `frontend/nginx.conf`, `docker-compose.yml`, `.env.example`, `.dockerignore`s.
