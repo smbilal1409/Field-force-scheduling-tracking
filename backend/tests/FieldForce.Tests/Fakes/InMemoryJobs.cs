@@ -70,7 +70,8 @@ public sealed class FakeClock(DateOnly today, TimeOnly now) : ICompanyClock
 {
     public DateOnly Today { get; set; } = today;
     public TimeOnly NowTime { get; set; } = now;
-    public DateTime UtcNow => Today.ToDateTime(NowTime).AddHours(-5);
+    public DateTime UtcNow => DateTime.SpecifyKind(Today.ToDateTime(NowTime).AddHours(-5), DateTimeKind.Utc);
+    public DateTime TodayStartUtc => DateTime.SpecifyKind(Today.ToDateTime(TimeOnly.MinValue).AddHours(-5), DateTimeKind.Utc);
 }
 
 /// <summary>Lets a test switch who is "logged in" between calls.</summary>
