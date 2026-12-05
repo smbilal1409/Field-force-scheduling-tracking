@@ -2,6 +2,7 @@ using FieldForce.Core.Interfaces;
 using FieldForce.Infrastructure.Data;
 using FieldForce.Infrastructure.Repositories;
 using FieldForce.Infrastructure.Security;
+using FieldForce.Infrastructure.Storage;
 using FieldForce.Infrastructure.Time;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -19,6 +20,7 @@ public static class DependencyInjection
         services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
         services.AddSingleton<ICompanyClock, CompanyClock>();
         services.AddScoped<ITransactionRunner, TransactionRunner>();
+        services.AddSingleton<IFileStorage, LocalFileStorage>();
 
         // Repositories – added module by module
         services.AddScoped<IUserRepository, UserRepository>();
@@ -26,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<ISiteRepository, SiteRepository>();
         services.AddScoped<IJobRepository, JobRepository>();
         services.AddScoped<IJobHistoryRepository, JobHistoryRepository>();
+        services.AddScoped<IReportRepository, ReportRepository>();
 
         return services;
     }

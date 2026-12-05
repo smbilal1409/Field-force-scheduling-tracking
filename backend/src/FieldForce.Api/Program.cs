@@ -48,6 +48,7 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<CustomerService>();
 builder.Services.AddScoped<SiteService>();
 builder.Services.AddScoped<JobService>();
+builder.Services.AddScoped<ReportService>();
 // Validators are stateless, so one shared instance each is enough
 builder.Services.AddSingleton<IValidator<CreateUserRequest>, CreateUserValidator>();
 builder.Services.AddSingleton<IValidator<UpdateUserRequest>, UpdateUserValidator>();
