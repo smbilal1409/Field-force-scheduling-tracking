@@ -1,4 +1,7 @@
+using FieldForce.Core.Interfaces;
 using FieldForce.Infrastructure.Data;
+using FieldForce.Infrastructure.Repositories;
+using FieldForce.Infrastructure.Security;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FieldForce.Infrastructure;
@@ -12,8 +15,10 @@ public static class DependencyInjection
 
         services.AddSingleton<IDbConnectionFactory, MySqlConnectionFactory>();
 
-        // Repositories are added here module by module, e.g.
-        // services.AddScoped<IJobRepository, JobRepository>();
+        services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
+
+        // Repositories – added module by module
+        services.AddScoped<IUserRepository, UserRepository>();
 
         return services;
     }

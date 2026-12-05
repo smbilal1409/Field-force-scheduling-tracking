@@ -18,6 +18,7 @@ public static class ProblemMapper
                 Status = StatusCodes.Status400BadRequest,
                 Title = "One or more fields are invalid.",
             },
+            AuthenticationFailedException => new ProblemDetails { Status = StatusCodes.Status401Unauthorized, Title = "Login failed" },
             NotFoundException => new ProblemDetails { Status = StatusCodes.Status404NotFound, Title = "Not found" },
             ForbiddenException => new ProblemDetails { Status = StatusCodes.Status403Forbidden, Title = "Forbidden" },
             ConflictException c => new ProblemDetails

@@ -10,6 +10,10 @@ public abstract class DomainException(string message) : Exception(message);
 public sealed class NotFoundException(string entity, object id)
     : DomainException($"{entity} {id} was not found.");
 
+/// <summary>Login failed: wrong email or password (→ 401). Same message for both, on purpose.</summary>
+public sealed class AuthenticationFailedException(string message = "Email or password is incorrect.")
+    : DomainException(message);
+
 /// <summary>The user is logged in but not allowed to do this (→ 403).</summary>
 public sealed class ForbiddenException(string message = "You are not allowed to do this.")
     : DomainException(message);

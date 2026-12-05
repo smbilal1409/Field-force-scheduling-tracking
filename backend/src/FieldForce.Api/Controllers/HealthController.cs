@@ -1,5 +1,6 @@
 using Dapper;
 using FieldForce.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FieldForce.Api.Controllers;
@@ -13,6 +14,7 @@ public sealed record HealthResponse(string Status, string Database, string Versi
 
 [ApiController]
 [Route("api/health")]
+[AllowAnonymous]
 [Tags("System")]
 public sealed class HealthController(IDbConnectionFactory db, ILogger<HealthController> logger) : ControllerBase
 {

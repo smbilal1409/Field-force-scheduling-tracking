@@ -1,8 +1,17 @@
 using System.Reflection;
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
+using FieldForce.Api.Controllers;
 using FieldForce.Api.Middleware;
+using FieldForce.Api.Security;
+using FieldForce.Core.Interfaces;
+using FieldForce.Core.Services;
 using FieldForce.Infrastructure;
 using FieldForce.Infrastructure.Migrations;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Serilog;
 
@@ -23,6 +32,64 @@ builder.Services.AddProblemDetails();                                  // RFC 78
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();        // exceptions → ProblemDetails
 
 builder.Services.AddInfrastructure();                                  // DB connection, repositories
+
+// ---------- Application services (Core) ----------
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
+builder.Services.AddScoped<ITokenService, JwtTokenService>();
+builder.Services.AddScoped<AuthService>();
+
+// ---------- Authentication: who are you? (JWT bearer token) ----------
+var jwt = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? new JwtOptions();
+if (jwt.Key.Length < 32)
+    throw new InvalidOperationException("Jwt:Key must be at least 32 characters. Set JWT_KEY in .env (Docker) or Jwt:Key in appsettings.Development.json.");
+builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(JwtOptions.SectionName));
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(o =>
+    {
+        o.MapInboundClaims = false; // keep short claim names ("sub", "role") instead of long XML URIs
+        o.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jwt.Issuer,
+            ValidateAudience = true,
+            ValidAudience = jwt.Audience,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = JwtTokenService.SigningKey(jwt.Key),
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.FromMinutes(1),
+            NameClaimType = AuthClaims.Name,
+            RoleClaimType = AuthClaims.Role, // makes [Authorize(Roles = "Planner")] read our "role" claim
+        };
+    });
+
+// ---------- Authorization: what may you do? ----------
+// Fallback policy: EVERY endpoint needs a valid token unless it is marked [AllowAnonymous].
+// Forgetting an attribute therefore fails safe (401), never open.
+builder.Services.AddAuthorizationBuilder()
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+
+// ---------- Behind nginx: trust X-Forwarded-For so we see the real client IP ----------
+// (In Docker every request arrives from the nginx container; without this, all users would
+// share one rate-limit bucket. We trust any proxy because the API port is only for local dev.)
+builder.Services.Configure<ForwardedHeadersOptions>(o =>
+{
+    o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    o.KnownIPNetworks.Clear();
+    o.KnownProxies.Clear();
+});
+
+// ---------- Rate limiting: slow down password guessing ----------
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.AddPolicy(RateLimitPolicies.Login, http => RateLimitPartition.GetFixedWindowLimiter(
+        http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+});
 
 builder.Services.AddCors(o => o.AddPolicy("DevClient", p => p
     .WithOrigins("http://localhost:4200")
@@ -62,7 +129,8 @@ var app = builder.Build();
 DatabaseMigrator.Migrate(app.Configuration, app.Logger);
 
 // ---------- HTTP pipeline (order matters) ----------
-app.UseExceptionHandler();          // must be first so it catches errors from everything after it
+app.UseForwardedHeaders();          // real client IP/scheme from nginx, before anything uses them
+app.UseExceptionHandler();          // catches errors from everything after it
 app.UseStatusCodePages();           // empty 404/405 etc. also get a ProblemDetails body
 app.UseSerilogRequestLogging();
 
@@ -77,8 +145,12 @@ app.UseSwaggerUI(c =>
 if (app.Environment.IsDevelopment())
     app.UseCors("DevClient");
 
+app.UseRateLimiter();
+app.UseAuthentication();            // reads the bearer token → HttpContext.User
+app.UseAuthorization();             // checks [Authorize] / roles / fallback policy
+
 app.MapControllers();
-app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+app.MapGet("/", () => Results.Redirect("/swagger")).AllowAnonymous().ExcludeFromDescription();
 
 app.Run();
 
