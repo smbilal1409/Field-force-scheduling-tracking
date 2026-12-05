@@ -31,6 +31,8 @@ builder.Services
     .AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter())); // enums as "Assigned", not 1
 
+// ProblemDetails bodies are written with the minimal-API JSON options: enums as names there too
+builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddProblemDetails();                                  // RFC 7807 error bodies
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();        // exceptions → ProblemDetails
 
@@ -45,11 +47,14 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<CustomerService>();
 builder.Services.AddScoped<SiteService>();
+builder.Services.AddScoped<JobService>();
 // Validators are stateless, so one shared instance each is enough
 builder.Services.AddSingleton<IValidator<CreateUserRequest>, CreateUserValidator>();
 builder.Services.AddSingleton<IValidator<UpdateUserRequest>, UpdateUserValidator>();
 builder.Services.AddSingleton<IValidator<SaveCustomerRequest>, SaveCustomerValidator>();
 builder.Services.AddSingleton<IValidator<SaveSiteRequest>, SaveSiteValidator>();
+builder.Services.AddSingleton<IValidator<CreateJobRequest>, CreateJobValidator>();
+builder.Services.AddSingleton<IValidator<UpdateJobRequest>, UpdateJobValidator>();
 
 // ---------- Authentication: who are you? (JWT bearer token) ----------
 var jwt = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? new JwtOptions();

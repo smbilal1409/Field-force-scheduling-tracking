@@ -42,3 +42,10 @@ public sealed class ConflictException(string code, string message, object? curre
     /// <summary>Optional current state of the record so the client can reload it.</summary>
     public object? Current { get; } = current;
 }
+
+/// <summary>
+/// Thrown by the history repository when a client request id was already stored (unique key).
+/// Means "this offline retry was already applied" – the service answers with the current job.
+/// </summary>
+public sealed class DuplicateClientRequestException(Guid clientRequestId)
+    : Exception($"Client request {clientRequestId} was already processed.");

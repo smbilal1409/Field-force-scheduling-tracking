@@ -42,6 +42,7 @@ services:
       Jwt__Audience: fieldforce-web
       Storage__UploadsPath: /app/uploads
       Tracking__RetentionDays: ${TRACKING_RETENTION_DAYS:-30}
+      Company__TimeZone: ${APP_TIMEZONE:-UTC}   # job dates/windows and "today" are company local time
       TZ: ${APP_TIMEZONE:-UTC}
     ports:
       - "${API_PORT:-5080}:8080"
