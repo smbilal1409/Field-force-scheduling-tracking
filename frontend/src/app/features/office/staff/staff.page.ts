@@ -32,7 +32,7 @@ type ActiveFilter = 'active' | 'inactive' | 'all';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './staff.page.html',
-  styleUrl: './staff.page.scss',
+  styleUrl: '../../../shared/ui/list-page.scss',
 })
 export class StaffPage implements OnInit {
   private readonly api = inject(StaffApi);
