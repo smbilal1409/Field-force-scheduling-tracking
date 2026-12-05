@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FieldForce.Api/FieldForce.Api.csproj" />
+    <Project Path="src/FieldForce.Core/FieldForce.Core.csproj" />
+    <Project Path="src/FieldForce.Infrastructure/FieldForce.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FieldForce.Tests/FieldForce.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Business rules only: no database, no HTTP. -->
+</Project>

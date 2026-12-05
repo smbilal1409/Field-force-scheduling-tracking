@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <PackageReference Include="MySqlConnector" Version="2.6.2" />
+    <PackageReference Include="dbup-mysql" Version="6.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FieldForce.Core\FieldForce.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- SQL migration scripts are compiled into the dll and run by DbUp on startup -->
+    <EmbeddedResource Include="Migrations\Scripts\*.sql" />
+  </ItemGroup>
+</Project>
