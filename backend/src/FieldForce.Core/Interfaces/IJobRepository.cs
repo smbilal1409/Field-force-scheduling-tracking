@@ -53,4 +53,7 @@ public interface ICompanyClock
     DateOnly Today { get; }
     TimeOnly NowTime { get; }
     DateTime UtcNow { get; }
+
+    /// <summary>Midnight at the start of the company's today, expressed in UTC (for "today only" queries).</summary>
+    DateTime TodayStartUtc { get; }
 }

@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
+using FieldForce.Api.BackgroundServices;
 using FieldForce.Api.Controllers;
 using FieldForce.Api.Middleware;
 using FieldForce.Api.Security;
@@ -49,6 +50,9 @@ builder.Services.AddScoped<CustomerService>();
 builder.Services.AddScoped<SiteService>();
 builder.Services.AddScoped<JobService>();
 builder.Services.AddScoped<ReportService>();
+builder.Services.AddScoped<TrackingService>();
+builder.Services.AddSingleton(builder.Configuration.GetSection(TrackingOptions.SectionName).Get<TrackingOptions>() ?? new TrackingOptions());
+builder.Services.AddHostedService<TrackingHousekeepingService>(); // end-of-day duty close + retention purge
 // Validators are stateless, so one shared instance each is enough
 builder.Services.AddSingleton<IValidator<CreateUserRequest>, CreateUserValidator>();
 builder.Services.AddSingleton<IValidator<UpdateUserRequest>, UpdateUserValidator>();

@@ -29,6 +29,7 @@ public static class DependencyInjection
         services.AddScoped<IJobRepository, JobRepository>();
         services.AddScoped<IJobHistoryRepository, JobHistoryRepository>();
         services.AddScoped<IReportRepository, ReportRepository>();
+        services.AddScoped<ITrackingRepository, TrackingRepository>();
 
         return services;
     }

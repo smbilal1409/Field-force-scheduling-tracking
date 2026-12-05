@@ -23,4 +23,5 @@ public sealed class CompanyClock : ICompanyClock
     private DateTime LocalNow => TimeZoneInfo.ConvertTimeFromUtc(UtcNow, _zone);
     public DateOnly Today => DateOnly.FromDateTime(LocalNow);
     public TimeOnly NowTime => TimeOnly.FromDateTime(LocalNow);
+    public DateTime TodayStartUtc => TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(Today.ToDateTime(TimeOnly.MinValue), DateTimeKind.Unspecified), _zone);
 }
