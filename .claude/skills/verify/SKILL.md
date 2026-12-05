@@ -8,7 +8,7 @@ description: Build and test the whole FieldForce stack (dotnet build/test, Angul
 Run each step, stop at the first failure, fix it, and run again. Report a short pass/fail table at the end.
 
 1. **Backend build:** `dotnet build backend/FieldForce.slnx -warnaserror:false` – no errors.
-2. **Backend tests:** `dotnet test backend/FieldForce.slnx --no-build` – all green.
+2. **Backend tests:** `dotnet test --solution backend/FieldForce.slnx` – all green.
 3. **Frontend build:** `cd frontend && npx ng build --configuration development` – no errors. (Run `npm install` first if `node_modules` is missing.)
 4. **Frontend tests** (only if spec files exist for changed code): `npx ng test --watch=false`. If no browser is available for Karma, say so instead of failing.
 5. **Docker** (if Docker Desktop is running): `docker compose up --build -d`, wait for `docker compose ps` to show `api` running, then:

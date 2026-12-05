@@ -7,7 +7,7 @@ University project (DI-322 Web Technologies, Project 3). Field force scheduling 
 - Frontend: **Angular** (standalone components, signals, SCSS) + Angular Material, Leaflet, signature_pad, Dexie, @angular/service-worker. Lives in `frontend/`.
 - Backend: **.NET 10 ASP.NET Core Web API + Dapper + MySQL 8.4** (MySqlConnector). No Entity Framework. Lives in `backend/`.
 - Migrations: DbUp, plain SQL in `backend/src/FieldForce.Infrastructure/Migrations/Scripts/NNNN_name.sql` (embedded resources). Never edit a script that is already committed; add a new one.
-- Runtime: `docker compose up --build` (db, api, web). Ports: web 4200, api 5080, MySQL 3307 (host), adminer 8081 (`--profile tools`).
+- Runtime: `docker compose up --build` (db, api, web). Ports: web 4200, api 5080, MySQL 3310 (host), adminer 8090 (`--profile tools`).
 
 ## Layering rules (marked under "architecture" – keep them strict)
 - `FieldForce.Api`: controllers (thin), middleware, background services, DI wiring. No SQL.
@@ -36,6 +36,6 @@ University project (DI-322 Web Technologies, Project 3). Field force scheduling 
 4. Commit with `/commit-module Mxx`.
 
 ## Useful commands
-- Backend: `dotnet build backend/FieldForce.slnx`, `dotnet test backend/FieldForce.slnx`, `dotnet run --project backend/src/FieldForce.Api` (needs MySQL: `docker compose up -d db`).
+- Backend: `dotnet build backend/FieldForce.slnx`, `dotnet test --solution backend/FieldForce.slnx`, `dotnet run --project backend/src/FieldForce.Api` (needs MySQL: `docker compose up -d db`).
 - Frontend: `cd frontend && npm install && npm start` (proxy to api at localhost:5080), `npx ng build`.
 - Docker: `docker compose up --build -d`, `docker compose logs -f api`, reset DB: `docker compose down -v`.

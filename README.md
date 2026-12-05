@@ -22,7 +22,7 @@ docker compose up --build
 |---|---|
 | Web app | http://localhost:4200 |
 | API docs (Swagger) | http://localhost:5080/swagger |
-| Database admin (optional) | `docker compose --profile tools up` → http://localhost:8081 |
+| Database admin (optional) | `docker compose --profile tools up` → http://localhost:8090 |
 
 **The database is created automatically:** on start-up the API runs the SQL migration scripts in `backend/src/FieldForce.Infrastructure/Migrations/Scripts` (DbUp) – tables, the status-history trigger and demo data. To start again from an empty database: `docker compose down -v` then `docker compose up --build`.
 

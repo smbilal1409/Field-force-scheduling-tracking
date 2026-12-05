@@ -3,6 +3,7 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Restore first (cached layer) – only the project files
+COPY Directory.Build.props ./
 COPY src/FieldForce.Api/FieldForce.Api.csproj src/FieldForce.Api/
 COPY src/FieldForce.Core/FieldForce.Core.csproj src/FieldForce.Core/
 COPY src/FieldForce.Infrastructure/FieldForce.Infrastructure.csproj src/FieldForce.Infrastructure/

@@ -1,8 +1,8 @@
 # FieldForce – run everything:   docker compose up --build
 # Web:     http://localhost:4200
 # API:     http://localhost:5080/swagger
-# MySQL:   localhost:3307 (user/password from .env)
-# Adminer: http://localhost:8081   (docker compose --profile tools up)
+# MySQL:   localhost:3310 (user/password from .env)
+# Adminer: http://localhost:8090   (docker compose --profile tools up)
 name: fieldforce
 
 services:
@@ -17,7 +17,7 @@ services:
       TZ: UTC
     command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     ports:
-      - "${DB_PORT:-3307}:3306"
+      - "${DB_PORT:-3310}:3306"
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
@@ -63,7 +63,7 @@ services:
     environment:
       ADMINER_DEFAULT_SERVER: db
     ports:
-      - "8081:8080"
+      - "8090:8080"
 
 volumes:
   db_data:
