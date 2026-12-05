@@ -24,8 +24,10 @@ export const routes: Routes = [
       { path: 'dashboard', title: 'Dashboard',
         loadComponent: () => import('./features/office/dashboard/dashboard.page').then((m) => m.DashboardPage) },
       // placeholders – each module replaces its line
-      { path: 'schedule', title: 'Schedule', loadComponent: comingSoon, data: { heading: 'Day and week schedule', module: 'M06', icon: 'calendar_month' } },
-      { path: 'jobs', title: 'Jobs', loadComponent: comingSoon, data: { heading: 'Jobs', module: 'M06', icon: 'assignment' } },
+      { path: 'schedule', title: 'Schedule',
+        loadComponent: () => import('./features/office/schedule/schedule.page').then((m) => m.SchedulePage) },
+      { path: 'jobs', title: 'Jobs',
+        loadComponent: () => import('./features/office/jobs/jobs.page').then((m) => m.JobsPage) },
       { path: 'live-map', title: 'Live map', loadComponent: comingSoon, data: { heading: 'Live map', module: 'M09', icon: 'map' } },
       { path: 'customers', title: 'Customers',
         loadComponent: () => import('./features/office/customers/customers.page').then((m) => m.CustomersPage) },

@@ -119,3 +119,7 @@ a {
 .ff-pin__label { transform: rotate(45deg); color: #fff; font: 700 11px/1 var(--ff-font); }
 .leaflet-container { font-family: var(--ff-font); border-radius: var(--ff-radius-control); }
 .leaflet-popup-content { margin: 10px 12px; font-size: 14px; line-height: 1.4; }
+
+// ---------- side panel dialogs (job detail) ----------
+.ff-side-panel .mat-mdc-dialog-surface { border-radius: 0 !important; }
+.ff-side-panel { max-height: 100dvh !important; }

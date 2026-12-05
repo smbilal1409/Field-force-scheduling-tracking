@@ -1,0 +1,156 @@
+<!-- toolbar: view switch, date navigation, summary, new job -->
+<div class="toolbar">
+  <mat-button-toggle-group [value]="view()" (change)="setView($event.value)" aria-label="View" hideSingleSelectionIndicator>
+    <mat-button-toggle value="day"><mat-icon>view_day</mat-icon> Day</mat-button-toggle>
+    <mat-button-toggle value="week"><mat-icon>view_week</mat-icon> Week</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <div class="nav">
+    <button mat-icon-button (click)="step(-1)" [attr.aria-label]="view() === 'day' ? 'Previous day' : 'Previous week'"><mat-icon>chevron_left</mat-icon></button>
+    <button mat-stroked-button (click)="goToday()">Today</button>
+    <button mat-icon-button (click)="step(1)" [attr.aria-label]="view() === 'day' ? 'Next day' : 'Next week'"><mat-icon>chevron_right</mat-icon></button>
+    <button class="range" mat-button (click)="picker.open()" aria-label="Pick a date">
+      {{ rangeLabel() }} <mat-icon iconPositionEnd>expand_more</mat-icon>
+    </button>
+    <input class="hidden-input" [matDatepicker]="picker" [ngModel]="date()" (ngModelChange)="pickDate($event)" tabindex="-1" aria-hidden="true" />
+    <mat-datepicker #picker />
+  </div>
+
+  <div class="summary" aria-live="polite">
+    <span>{{ summary().total }} jobs</span>
+    @if (summary().unassigned) { <span class="warn-pill"><mat-icon>inbox</mat-icon>{{ summary().unassigned }} unassigned</span> }
+    @if (summary().overdue) { <span class="late-pill"><mat-icon>schedule</mat-icon>{{ summary().overdue }} overdue</span> }
+  </div>
+
+  <button mat-flat-button (click)="newJob()"><mat-icon>add_task</mat-icon> New job</button>
+</div>
+
+<app-state-view [state]="state()" [error]="error()" (retry)="load()" loadingText="Loading the schedule…">
+  @if (staff().length === 0) {
+    <div class="ff-card empty">
+      <mat-icon>group_off</mat-icon>
+      <h3>No field staff yet</h3>
+      <p class="ff-muted">Add field staff on the Staff page to start scheduling.</p>
+    </div>
+  } @else if (view() === 'day') {
+    <!-- ================= DAY VIEW ================= -->
+    <div cdkDropListGroup>
+      <!-- unassigned tray -->
+      <section class="tray" [class.tray--empty]="unassigned().length === 0" cdkDropList [cdkDropListData]="null" cdkDropListSortingDisabled
+               aria-label="Unassigned jobs">
+        <header>
+          <mat-icon>inbox</mat-icon>
+          <strong>Unassigned</strong>
+          <span class="count">{{ unassigned().length }}</span>
+          @if (unassigned().length) { <span class="ff-muted hint">Drag a job onto a person, or click it to assign.</span> }
+          @else { <span class="ff-muted hint">Everything for this day has someone assigned. 🎉</span> }
+        </header>
+        <div class="tray__cards">
+          @for (j of unassigned(); track j.id) {
+            <button class="card" cdkDrag [cdkDragData]="j" (click)="open(j)" [class.card--late]="j.isOverdue"
+                    [attr.aria-label]="j.title + ', ' + hhmm(j.windowStart) + ' to ' + hhmm(j.windowEnd) + ', unassigned'">
+              <span class="card__time">{{ hhmm(j.windowStart) }}–{{ hhmm(j.windowEnd) }}</span>
+              <span class="card__title">{{ j.title }}</span>
+              <span class="card__site">{{ j.site.customerName }} · {{ j.site.name }}</span>
+              <app-priority-badge [priority]="j.priority" />
+              <mat-icon class="drag-hint" aria-hidden="true">drag_indicator</mat-icon>
+            </button>
+          }
+        </div>
+      </section>
+
+      <!-- timeline -->
+      <section class="ff-card timeline-card">
+        <div class="timeline">
+          <div class="tl-head">
+            <div class="tl-name-col">Staff</div>
+            <div class="tl-hours">
+              @for (h of hoursList; track h) { <span [style.left.%]="((h - hoursList[0]) / hoursList.length) * 100">{{ h < 10 ? '0' + h : h }}:00</span> }
+            </div>
+          </div>
+
+          @for (row of dayRows(); track row.user.id) {
+            <div class="tl-row" cdkDropList [cdkDropListData]="row.user.id" cdkDropListSortingDisabled
+                 (cdkDropListDropped)="dropped($event)" [attr.aria-label]="row.user.fullName + ' schedule'">
+              <div class="tl-name-col person">
+                <span class="avatar">{{ initials(row.user.fullName) }}</span>
+                <span class="person__text">
+                  <strong>{{ row.user.fullName }}</strong>
+                  <span class="ff-muted small">{{ row.jobs.length }} job{{ row.jobs.length === 1 ? '' : 's' }}
+                    @if (row.user.isOnDuty) { · <span class="duty">on duty</span> }</span>
+                </span>
+                <button mat-icon-button class="add" (click)="newJob(row.user.id)" [matTooltip]="'New job for ' + row.user.fullName"
+                        [attr.aria-label]="'New job for ' + row.user.fullName"><mat-icon>add</mat-icon></button>
+              </div>
+              <div class="tl-track" [style.height.px]="row.lanes * 52 + 12">
+                @for (h of hoursList; track h) { <span class="grid-line" [style.left.%]="((h - hoursList[0]) / hoursList.length) * 100"></span> }
+                @if (nowLeft() !== null) { <span class="now-line" [style.left.%]="nowLeft()"></span> }
+                @for (p of row.jobs; track p.job.id) {
+                  <button class="block" [attr.data-status]="p.job.status" [class.block--late]="p.job.isOverdue"
+                          [style.left.%]="p.left" [style.width.%]="p.width" [style.top.px]="6 + p.lane * 52"
+                          cdkDrag [cdkDragData]="p.job" [cdkDragDisabled]="!canDrag(p.job)" (click)="open(p.job)"
+                          [matTooltip]="p.job.title + ' · ' + p.job.site.name + ' · ' + hhmm(p.job.windowStart) + '–' + hhmm(p.job.windowEnd)"
+                          [attr.aria-label]="p.job.title + ', ' + hhmm(p.job.windowStart) + ' to ' + hhmm(p.job.windowEnd) + ', ' + p.job.status">
+                    <span class="block__title">{{ p.job.title }}</span>
+                    <span class="block__meta">{{ hhmm(p.job.windowStart) }} · {{ p.job.site.name }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+      <p class="legend ff-muted">
+        <span data-status="Assigned"></span>Assigned <span data-status="Started"></span>In progress
+        <span data-status="Completed"></span>Completed <span data-status="Failed"></span>Failed
+        <span class="legend-late"></span>Overdue · drag an assigned job to another person to reassign it
+      </p>
+    </div>
+  } @else {
+    <!-- ================= WEEK VIEW ================= -->
+    <section class="ff-card week-card">
+      <div class="week" role="grid" aria-label="Week schedule">
+        <div class="wk-row wk-head" role="row">
+          <div class="wk-name" role="columnheader">Staff</div>
+          @for (d of weekDays(); track d.getTime()) {
+            <button class="wk-day" role="columnheader" [class.today]="isSameDay(d, now())" (click)="openDay(d)" [attr.aria-label]="'Open day view for ' + (d | date: 'EEEE d MMMM')">
+              <span>{{ d | date: 'EEE' }}</span><strong>{{ d | date: 'd MMM' }}</strong>
+            </button>
+          }
+        </div>
+
+        <!-- unassigned row first: it must be impossible to miss -->
+        <div class="wk-row wk-unassigned" role="row">
+          <div class="wk-name"><mat-icon>inbox</mat-icon><strong>Unassigned</strong></div>
+          @for (d of weekDays(); track d.getTime()) {
+            <div class="wk-cell" role="gridcell" [class.has-items]="cell(null, d).length">
+              @for (j of cell(null, d); track j.id) {
+                <button class="mini" data-status="Created" [class.mini--late]="j.isOverdue" (click)="open(j)">
+                  <span>{{ hhmm(j.windowStart) }}</span> {{ j.title }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        @for (u of staff(); track u.id) {
+          <div class="wk-row" role="row">
+            <div class="wk-name"><span class="avatar sm">{{ initials(u.fullName) }}</span>{{ u.fullName }}</div>
+            @for (d of weekDays(); track d.getTime()) {
+              <div class="wk-cell" role="gridcell" [class.today]="isSameDay(d, now())">
+                @for (j of cell(u.id, d); track j.id) {
+                  <button class="mini" [attr.data-status]="j.status" [class.mini--late]="j.isOverdue" (click)="open(j)"
+                          [matTooltip]="j.site.customerName + ' · ' + j.site.name">
+                    <span>{{ hhmm(j.windowStart) }}</span> {{ j.title }}
+                  </button>
+                } @empty {
+                  <button class="add-mini" (click)="newJob(u.id, d)" [attr.aria-label]="'New job for ' + u.fullName + ' on ' + (d | date: 'EEEE')"><mat-icon>add</mat-icon></button>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+</app-state-view>
