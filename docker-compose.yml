@@ -14,8 +14,9 @@ services:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-      TZ: UTC
-    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+      TZ: ${APP_TIMEZONE:-UTC}            # CURDATE()/NOW() = company local time; we store UTC_TIMESTAMP() values
+    # --skip-log-bin: no binary log needed in dev, and without it MySQL 8.4 refuses CREATE TRIGGER for non-root users
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--skip-log-bin"]
     ports:
       - "${DB_PORT:-3310}:3306"
     volumes:
