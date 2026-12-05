@@ -34,6 +34,8 @@ docker compose up --build
 | Planner | planner@fieldforce.local | Demo@123 |
 | Field staff | staff1@fieldforce.local | Demo@123 |
 
+Also `planner2@`, `staff2@` … `staff5@fieldforce.local` (same password). Demo jobs are dated relative to the day the database is created – run `docker compose down -v` before a demo to get fresh "today" data. Job times use `APP_TIMEZONE` from `.env` (default `Asia/Karachi`).
+
 ## Local development without Docker for the app
 
 Needs .NET 10 SDK (`winget install Microsoft.DotNet.SDK.10`) and Node.js 22 LTS.

@@ -204,11 +204,11 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - **Done when:** `docker compose up --build` → http://localhost:4200 shows "API: OK", http://localhost:5080/swagger opens.
 - Commits: `chore(m00): scaffold backend solution`, `chore(m00): scaffold angular app`, `build(m00): docker compose setup`.
 
-### M01 — Database schema, migrations & seed data  ☐
+### M01 — Database schema, migrations & seed data  ☑
 - `Migrations/Scripts/0001_initial_schema.sql` (all tables in §4, FKs, indexes), `0002_status_history_append_only_trigger.sql`, `0003_seed_demo_data.sql` (1 admin, 2 planners, 5 field staff, 6 customers, 12 sites with real coordinates in our city, ~25 jobs across this week in all statuses).
 - Infrastructure: `IDbConnectionFactory`, Dapper `DefaultTypeMap.MatchNamesWithUnderscores = true`, type handlers for `DateOnly`/`TimeOnly`.
 - Seed passwords are documented in README as demo-only (e.g. `Demo@123`), hashed with BCrypt in the seed script (pre-computed hash).
-- **Done when:** fresh `docker compose down -v && docker compose up` creates all tables + seed rows; ERD exported to `docs/diagrams/erd.png`.
+- **Done when:** fresh `docker compose down -v && docker compose up` creates all tables + seed rows; ERD in `docs/diagrams/erd.md` (PNG export in M12).
 
 ### M02 — Authentication & role-based access  ☐
 - **Backend:** `AuthService` (BCrypt verify, inactive users refused), `JwtTokenService` (claims: sub, name, email, role; 8h expiry), `POST /api/auth/login`, `GET /api/auth/me`, global `[Authorize]` fallback policy so every endpoint is protected unless `[AllowAnonymous]`.
