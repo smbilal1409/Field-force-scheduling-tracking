@@ -5,12 +5,13 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { RouterOutlet } from '@angular/router';
+import { LocationTracker } from '../../core/tracking/location-tracker.service';
 import { AuthService } from '../../core/auth/auth.service';
 
 /**
  * Layout for field staff on a phone: a compact top bar and a single column of content.
- * Designed at 375px width, everything reachable with one thumb. Duty toggle and sync badge
- * are added to the bar in M09 / M11.
+ * Designed at 375px width, everything reachable with one thumb. The duty switch lives in the bar (M09);
+ * the sync badge is added in M11.
  */
 @Component({
   selector: 'app-field-shell',
@@ -25,6 +26,11 @@ import { AuthService } from '../../core/auth/auth.service';
           <span class="bar__date">{{ today | date: 'EEE d MMM' }}</span>
         </div>
       </div>
+      <button class="duty" type="button" role="switch" [attr.aria-checked]="tracker.isOnDuty()" [disabled]="tracker.busy() || !tracker.duty()"
+              (click)="tracker.setOnDuty(!tracker.isOnDuty())" [class.duty--on]="tracker.isOnDuty()"
+              [attr.aria-label]="tracker.isOnDuty() ? 'On duty – tap to go off duty' : 'Off duty – tap to go on duty'">
+        <span class="duty__knob"></span>{{ tracker.isOnDuty() ? 'On duty' : 'Off duty' }}
+      </button>
       <button mat-icon-button class="avatar-btn" [matMenuTriggerFor]="menu" aria-label="Account menu">
         <span class="avatar">{{ initials() }}</span>
       </button>
@@ -37,6 +43,17 @@ import { AuthService } from '../../core/auth/auth.service';
         <button mat-menu-item (click)="auth.logout()"><mat-icon>logout</mat-icon> Sign out</button>
       </mat-menu>
     </header>
+
+    @if (tracker.isOnDuty()) {
+      <div class="share" [class.share--warn]="tracker.sharing() === 'denied' || tracker.sharing() === 'unavailable'" role="status">
+        @switch (tracker.sharing()) {
+          @case ('denied') { <mat-icon>location_disabled</mat-icon> Location is blocked. Allow it for this site in your browser settings. }
+          @case ('unavailable') { <mat-icon>location_off</mat-icon> Can't get your location. Check that GPS is on. }
+          @case ('starting') { <mat-icon>my_location</mat-icon> Finding your location… }
+          @default { <mat-icon>share_location</mat-icon> Sharing your location with the office while on duty }
+        }
+      </div>
+    }
 
     <main class="content">
       <router-outlet />
@@ -57,6 +74,15 @@ import { AuthService } from '../../core/auth/auth.service';
     .bar__text { display: flex; flex-direction: column; line-height: 1.15; }
     .bar__title { font-weight: 700; font-size: 16px; }
     .bar__date { font-size: 13px; opacity: .85; }
+    .duty { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 4px; height: 36px; padding: 0 12px 0 6px;
+            border: 0; border-radius: 18px; background: rgba(255,255,255,.18); color: #fff; font: 600 14px var(--ff-font); cursor: pointer; }
+    .duty:disabled { opacity: .6; }
+    .duty__knob { width: 24px; height: 24px; border-radius: 50%; background: #c7cbe8; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); transition: background .2s; }
+    .duty--on { background: #e8f5e9; color: #1b5e20; }
+    .duty--on .duty__knob { background: var(--ff-success); }
+    .share { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: #e8f5e9; color: #1b5e20; font-size: 14px; font-weight: 500; }
+    .share mat-icon { font-size: 18px; width: 18px; height: 18px; }
+    .share--warn { background: #fff3e0; color: #8a5300; }
     .avatar-btn { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; }
     .avatar {
       display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
@@ -71,6 +97,7 @@ import { AuthService } from '../../core/auth/auth.service';
 })
 export class FieldShell implements OnInit {
   protected readonly auth = inject(AuthService);
+  protected readonly tracker = inject(LocationTracker);
   protected readonly today = new Date();
 
   protected readonly initials = computed(() =>
@@ -79,5 +106,6 @@ export class FieldShell implements OnInit {
 
   ngOnInit(): void {
     this.auth.refreshProfile().subscribe({ error: () => undefined });
+    void this.tracker.refresh(); // resume location sharing if still on duty
   }
 }

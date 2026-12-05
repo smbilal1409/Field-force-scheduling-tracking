@@ -123,3 +123,12 @@ a {
 // ---------- side panel dialogs (job detail) ----------
 .ff-side-panel .mat-mdc-dialog-surface { border-radius: 0 !important; }
 .ff-side-panel { max-height: 100dvh !important; }
+
+// ---------- live map staff markers ----------
+.ff-staff-pin {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  color: #fff; font: 700 13px/1 var(--ff-font); background: var(--ff-status-assigned);
+}
+.ff-staff-pin[data-state=working] { background: var(--ff-status-started); }
+.ff-staff-pin[data-state=stale] { background: #9aa1ad; }
