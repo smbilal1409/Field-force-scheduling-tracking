@@ -244,7 +244,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - `/field/jobs/:id`: site & address with "Open in Maps" link (geo/Google Maps URL), contact with tap-to-call `tel:` link, description, small Leaflet map, sticky bottom bar: **Start** (Assigned) → **Complete / Mark failed** (Started). Fail opens a bottom-sheet asking for a reason (required). Confirmation on every status change.
 - **Done when:** on a 375px-wide screen a field user can do the whole flow with one thumb.
 
-### M08 — Job reports: notes, photos, signature  ☐
+### M08 — Job reports: notes, photos, signature  ☑
 - **Backend:** multipart endpoint (max 5 photos, ≤ 8 MB each, image types only, validated), files saved under `/app/uploads/{jobId}/` with random names, rows in `job_reports` + `job_report_photos` in one transaction, idempotent on `clientSubmissionId`; `GET /files/{id}` streams the file after an authorisation check. `complete` requires a report to exist.
 - **Frontend (field):** report page: notes textarea, camera/gallery photo picker with thumbnails + remove, client-side image downscale (canvas, ~1600px) to save mobile data, `signature_pad` full-width with Clear, signer name, Submit → then Complete.
 - **Frontend (office):** report shown in the job detail drawer (notes, photo gallery, signature).
