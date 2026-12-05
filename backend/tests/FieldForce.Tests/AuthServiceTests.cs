@@ -5,6 +5,7 @@ using FieldForce.Core.Exceptions;
 using FieldForce.Core.Interfaces;
 using FieldForce.Core.Services;
 using FieldForce.Infrastructure.Security;
+using FieldForce.Tests.Fakes;
 
 namespace FieldForce.Tests;
 
@@ -12,13 +13,6 @@ public class AuthServiceTests
 {
     private static readonly BCryptPasswordHasher Hasher = new();
     private static readonly string DemoHash = Hasher.Hash("Demo@123");
-
-    private sealed class FakeUsers(params User[] users) : IUserRepository
-    {
-        public Task<User?> GetByIdAsync(int id) => Task.FromResult(users.FirstOrDefault(u => u.Id == id));
-        public Task<User?> GetByEmailAsync(string email) =>
-            Task.FromResult(users.FirstOrDefault(u => string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase)));
-    }
 
     private sealed class FakeTokens : ITokenService
     {
@@ -31,7 +25,7 @@ public class AuthServiceTests
         PasswordHash = DemoHash, Role = UserRole.Planner, IsActive = active,
     };
 
-    private static AuthService Service(params User[] users) => new(new FakeUsers(users), Hasher, new FakeTokens());
+    private static AuthService Service(params User[] users) => new(new InMemoryUserRepository(users), Hasher, new FakeTokens());
 
     [Fact]
     public async Task Login_CorrectCredentials_ReturnsTokenAndUserWithoutHash()
