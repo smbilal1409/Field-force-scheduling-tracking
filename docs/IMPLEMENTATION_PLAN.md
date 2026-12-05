@@ -220,7 +220,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - **Frontend:** Staff list (Material table: search, role filter, active filter, paginator), create/edit dialog with client validation + server error mapping, activate/deactivate with confirmation, success snackbars. Shared `<app-state-view>`, `<app-confirm-dialog>`, `<app-page-header>`, `NotificationService` are built here and reused everywhere.
 - **Done when:** create a field staff member, log in as them, deactivate them, they can no longer log in.
 
-### M04 — Customers & Sites  ☐
+### M04 — Customers & Sites  ☑
 - **Backend:** CRUD repos/services/controllers; cannot delete a customer/site that has jobs (409 with a clear message) → soft-deactivate instead.
 - **Frontend:** Customers list + form; Customer detail page listing its sites; Site form with a **Leaflet map picker** (click to drop a pin → fills lat/lng; address field).
 - **Done when:** create customer → add site by clicking on the map → it appears in the job form site dropdown later.
