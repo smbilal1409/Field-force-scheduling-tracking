@@ -239,7 +239,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - **409 handling:** conflict dialog "changed by someone else – reload".
 - **Done when:** create a job, assign it by drag in the day view, see it in the week view; two browser windows prove the conflict dialog.
 
-### M07 — Field app: today's jobs and job actions  ☐
+### M07 — Field app: today's jobs and job actions  ☑
 - `/field/today`: date header, progress ("2 of 5 done"), ordered job cards (time window, site name, address, priority, status chip), pull-to-refresh style Reload button.
 - `/field/jobs/:id`: site & address with "Open in Maps" link (geo/Google Maps URL), contact with tap-to-call `tel:` link, description, small Leaflet map, sticky bottom bar: **Start** (Assigned) → **Complete / Mark failed** (Started). Fail opens a bottom-sheet asking for a reason (required). Confirmation on every status change.
 - **Done when:** on a 375px-wide screen a field user can do the whole flow with one thumb.
