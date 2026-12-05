@@ -9,10 +9,10 @@ import { LoadState, StateView } from '../../shared/ui/state-view/state-view';
 
 /**
  * M00 start page: proves the whole stack is connected (Angular → nginx/proxy → API → MySQL).
- * Replaced by the login page in M02.
+ * Public page at /status (also linked from the login screen).
  */
 @Component({
-  selector: 'app-home-page',
+  selector: 'app-status-page',
   imports: [DatePipe, MatButtonModule, MatIconModule, StateView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -75,7 +75,7 @@ import { LoadState, StateView } from '../../shared/ui/state-view/state-view';
     .small { font-size: 14px; margin: 0; }
   `,
 })
-export class HomePage implements OnInit {
+export class StatusPage implements OnInit {
   private readonly api = inject(HealthApi);
 
   protected readonly state = signal<LoadState>('loading');

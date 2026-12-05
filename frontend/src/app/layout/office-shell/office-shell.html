@@ -1,0 +1,53 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav #drawer class="nav" [mode]="compact() ? 'over' : 'side'" [opened]="!compact()">
+    <div class="nav__brand">
+      <span class="nav__mark"><mat-icon>route</mat-icon></span>
+      <span>FieldForce</span>
+    </div>
+
+    <mat-nav-list class="nav__list" aria-label="Main navigation">
+      @for (item of navItems(); track item.path) {
+        <a mat-list-item [routerLink]="item.path" routerLinkActive="active" #rla="routerLinkActive"
+           [activated]="rla.isActive" (click)="closeIfCompact()">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <mat-toolbar class="toolbar">
+      @if (compact()) {
+        <button mat-icon-button (click)="drawer.toggle()" aria-label="Open menu" matTooltip="Menu">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <h1 class="toolbar__title">{{ pageTitle() }}</h1>
+      <span class="spacer"></span>
+
+      <button class="user" mat-button [matMenuTriggerFor]="userMenu" aria-label="Account menu">
+        <span class="avatar">{{ initials() }}</span>
+        <span class="user__text">
+          <span class="user__name">{{ auth.user()?.fullName }}</span>
+          <span class="user__role">{{ roleLabel() }}</span>
+        </span>
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu" xPosition="before">
+        <div class="menu-head">
+          <strong>{{ auth.user()?.fullName }}</strong>
+          <span class="ff-muted">{{ auth.user()?.email }}</span>
+        </div>
+        <mat-divider />
+        <button mat-menu-item (click)="auth.logout()">
+          <mat-icon>logout</mat-icon> Sign out
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <main class="page">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

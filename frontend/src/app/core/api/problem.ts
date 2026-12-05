@@ -21,3 +21,27 @@ export function problemMessage(error: unknown): string {
   }
   return 'Something went wrong. Please try again.';
 }
+
+/**
+ * Puts server validation errors (ProblemDetails "errors": { field: [messages] }) under the
+ * matching form controls as a "server" error. Returns the messages for fields the form does
+ * not have, so the caller can show them in a banner or snackbar instead of losing them.
+ */
+export function applyServerErrors(
+  form: { get(path: string): { setErrors(e: Record<string, string> | null): void; markAsTouched(): void } | null },
+  error: unknown,
+): string[] {
+  if (!(error instanceof HttpErrorResponse) || error.status !== 400) return [];
+  const errors = (error.error as ProblemDetails | null)?.errors ?? {};
+  const unmatched: string[] = [];
+  for (const [field, messages] of Object.entries(errors)) {
+    const control = form.get(field) ?? form.get(field.charAt(0).toLowerCase() + field.slice(1));
+    if (control) {
+      control.setErrors({ server: messages[0] });
+      control.markAsTouched();
+    } else {
+      unmatched.push(...messages);
+    }
+  }
+  return unmatched;
+}

@@ -1,0 +1,84 @@
+<div class="login">
+  <!-- brand panel (hidden on phones) -->
+  <aside class="login__brand" aria-hidden="true">
+    <div class="brand">
+      <span class="brand__mark"><mat-icon>route</mat-icon></span>
+      <span class="brand__name">FieldForce</span>
+    </div>
+    <div class="brand__copy">
+      <h2>Plan the day.<br />Track the field.<br />Finish the job.</h2>
+      <ul>
+        <li><mat-icon>calendar_month</mat-icon> Day and week schedules for every engineer</li>
+        <li><mat-icon>location_on</mat-icon> Live map of staff on duty</li>
+        <li><mat-icon>task_alt</mat-icon> Reports with photos and customer signatures</li>
+      </ul>
+    </div>
+    <p class="brand__foot">DI-322 Web Technologies · Project 3</p>
+  </aside>
+
+  <!-- form -->
+  <main class="login__main">
+    <div class="login__card">
+      <div class="brand brand--mobile">
+        <span class="brand__mark"><mat-icon>route</mat-icon></span>
+        <span class="brand__name">FieldForce</span>
+      </div>
+
+      <h1>Sign in</h1>
+      <p class="ff-muted subtitle">Use your work email and password.</p>
+
+      @if (errorBanner(); as message) {
+        <div class="banner" role="alert">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ message }}</span>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" inputmode="email"
+                 autocomplete="username" autocapitalize="none" spellcheck="false" />
+          <mat-icon matPrefix>mail_outline</mat-icon>
+          @if (form.controls.email.hasError('required')) { <mat-error>Enter your email.</mat-error> }
+          @else if (form.controls.email.hasError('email')) { <mat-error>That doesn't look like an email address.</mat-error> }
+          @else if (form.controls.email.hasError('server')) { <mat-error>{{ form.controls.email.getError('server') }}</mat-error> }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" [type]="hidePassword() ? 'password' : 'text'"
+                 autocomplete="current-password" />
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())"
+                  [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'">
+            <mat-icon>{{ hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+          </button>
+          @if (form.controls.password.hasError('required')) { <mat-error>Enter your password.</mat-error> }
+          @else if (form.controls.password.hasError('server')) { <mat-error>{{ form.controls.password.getError('server') }}</mat-error> }
+        </mat-form-field>
+
+        <button mat-flat-button class="submit" type="submit" [disabled]="submitting()">
+          @if (submitting()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            Sign in
+          }
+        </button>
+      </form>
+
+      <section class="demo" aria-labelledby="demo-title">
+        <h2 id="demo-title">Demo accounts <span class="ff-muted">· password Demo&#64;123</span></h2>
+        <div class="demo__list">
+          @for (account of demoAccounts; track account.email) {
+            <button mat-stroked-button type="button" (click)="useDemo(account)">
+              <mat-icon>{{ account.icon }}</mat-icon> {{ account.label }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <a class="status-link" routerLink="/status">System status</a>
+    </div>
+  </main>
+</div>

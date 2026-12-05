@@ -1,7 +1,49 @@
 import { Routes } from '@angular/router';
+import { guestGuard, landingGuard, roleGuard } from './core/auth/auth.guards';
+import { OFFICE_ROLES } from './core/models/user';
 
-// Lazy-loaded routes: each page's code is downloaded only when it is opened.
+const comingSoon = () => import('./shared/ui/coming-soon/coming-soon').then((m) => m.ComingSoon);
+
+// Lazy-loaded routes: each page's code is downloaded only when it is first opened.
 export const routes: Routes = [
-  { path: '', loadComponent: () => import('./features/home/home.page').then((m) => m.HomePage), title: 'FieldForce' },
+  // "/" → the start page for your role (or login)
+  { path: '', pathMatch: 'full', canActivate: [landingGuard], children: [] },
+
+  { path: 'login', title: 'Sign in', canActivate: [guestGuard],
+    loadComponent: () => import('./features/auth/login/login.page').then((m) => m.LoginPage) },
+  { path: 'status', title: 'System status',
+    loadComponent: () => import('./features/system/status.page').then((m) => m.StatusPage) },
+
+  // ---------- office: planners and administrators ----------
+  {
+    path: 'office',
+    canActivate: [roleGuard(OFFICE_ROLES)],
+    loadComponent: () => import('./layout/office-shell/office-shell').then((m) => m.OfficeShell),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+      { path: 'dashboard', title: 'Dashboard',
+        loadComponent: () => import('./features/office/dashboard/dashboard.page').then((m) => m.DashboardPage) },
+      // placeholders – each module replaces its line
+      { path: 'schedule', title: 'Schedule', loadComponent: comingSoon, data: { heading: 'Day and week schedule', module: 'M06', icon: 'calendar_month' } },
+      { path: 'jobs', title: 'Jobs', loadComponent: comingSoon, data: { heading: 'Jobs', module: 'M06', icon: 'assignment' } },
+      { path: 'live-map', title: 'Live map', loadComponent: comingSoon, data: { heading: 'Live map', module: 'M09', icon: 'map' } },
+      { path: 'customers', title: 'Customers', loadComponent: comingSoon, data: { heading: 'Customers', module: 'M04', icon: 'business' } },
+      { path: 'sites', title: 'Sites', loadComponent: comingSoon, data: { heading: 'Sites', module: 'M04', icon: 'location_city' } },
+      { path: 'staff', title: 'Staff', loadComponent: comingSoon, data: { heading: 'Staff', module: 'M03', icon: 'groups' } },
+    ],
+  },
+
+  // ---------- field: staff on their phones ----------
+  {
+    path: 'field',
+    canActivate: [roleGuard(['FieldStaff'])],
+    loadComponent: () => import('./layout/field-shell/field-shell').then((m) => m.FieldShell),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'today' },
+      { path: 'today', title: "Today's jobs",
+        loadComponent: () => import('./features/field/today/today.page').then((m) => m.TodayPage) },
+    ],
+  },
+
   { path: '**', redirectTo: '' },
 ];

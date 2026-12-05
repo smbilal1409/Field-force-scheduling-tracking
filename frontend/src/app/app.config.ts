@@ -1,13 +1,18 @@
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
+import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
 
 import { routes } from './app.routes';
+import { AppTitleStrategy } from './core/app-title.strategy';
+import { authInterceptor } from './core/auth/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withComponentInputBinding()), // route params arrive as component inputs
-    provideHttpClient(withFetch()),                     // interceptors (auth token) are added in M02
+    provideRouter(routes, withComponentInputBinding()),           // route params/data arrive as component inputs
+    provideHttpClient(withFetch(), withInterceptors([authInterceptor])), // bearer token + 401 handling
+    { provide: TitleStrategy, useExisting: AppTitleStrategy }, // same instance the shell reads pageTitle from
+    { provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'outline' } },
   ],
 };
