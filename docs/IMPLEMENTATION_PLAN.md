@@ -232,7 +232,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - **Tests (xUnit):** every allowed and forbidden transition; completed job cannot be started; fail requires a reason; stale rowVersion → ConcurrencyException.
 - **Done when:** tests pass and Swagger shows a completed job returning 409 on `/start`.
 
-### M06 — Planner UI: jobs, day view, week view  ☐
+### M06 — Planner UI: jobs, day view, week view  ☑
 - Job list (filters: date range, status, staff; status chips), job create/edit form (customer → site cascade, date picker, time window with end > start validation, priority, optional staff), job detail drawer with **status history timeline**.
 - **Day view:** rows = field staff, columns = hours (07:00–20:00), job blocks positioned by time window and coloured by status; **"Unassigned" lane pinned at the top**; drag an unassigned job onto a staff row (CDK drag-drop) or use an Assign dialog.
 - **Week view:** rows = staff, columns = Mon–Sun, compact job cards per cell with counts; unassigned count per day highlighted.
