@@ -6,10 +6,11 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { forkJoin } from 'rxjs';
+import { Observable, forkJoin, of } from 'rxjs';
 import { problemMessage } from '../../../core/api/problem';
-import { Job, JobHistoryEntry, STATUS_LABELS } from '../../../core/models/job';
+import { Job, JobHistoryEntry, JobReport, STATUS_LABELS } from '../../../core/models/job';
 import { fromIsoDate, hhmm } from '../../../core/util/dates';
+import { AuthImage } from '../../../shared/ui/auth-image/auth-image';
 import { LoadState, StateView } from '../../../shared/ui/state-view/state-view';
 import { PriorityBadge, StatusChip } from '../../../shared/ui/status-chip/status-chip';
 import { JobCommands } from './job-commands.service';
@@ -18,7 +19,7 @@ import { JobsApi } from './jobs.api';
 /** Side panel with everything about one job: details, actions, and the status history timeline. */
 @Component({
   selector: 'app-job-detail-dialog',
-  imports: [DatePipe, MatDialogModule, MatButtonModule, MatIconModule, MatDividerModule, MatTooltipModule, StateView, StatusChip, PriorityBadge],
+  imports: [DatePipe, AuthImage, MatDialogModule, MatButtonModule, MatIconModule, MatDividerModule, MatTooltipModule, StateView, StatusChip, PriorityBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="panel">
@@ -62,7 +63,25 @@ import { JobsApi } from './jobs.api';
 
           @if (j.description) { <h3>Instructions</h3><p class="desc">{{ j.description }}</p> }
           @if (j.failureReason) { <div class="failed"><mat-icon>report</mat-icon><div><strong>Could not be done</strong><br>{{ j.failureReason }}</div></div> }
-          @if (j.status === 'Completed' && !j.hasReport) { <p class="ff-muted">No report attached.</p> }
+          @if (report(); as r) {
+            <h3>Report</h3>
+            <div class="report">
+              <p class="ff-muted small">Submitted by {{ r.submittedByName }} · {{ r.submittedAt | date: 'd MMM, HH:mm' }}</p>
+              @if (r.notes) { <p class="desc">{{ r.notes }}</p> }
+              <div class="photos">
+                @for (p of r.photos; track p.id) {
+                  <button class="photo" (click)="zoomed.set(zoomed() === p.id ? null : p.id)" [class.photo--zoomed]="zoomed() === p.id"
+                          [attr.aria-label]="zoomed() === p.id ? 'Shrink photo' : 'Enlarge photo'">
+                    <img [appAuthSrc]="p.url" alt="Photo from the job" />
+                  </button>
+                }
+              </div>
+              <div class="sig">
+                <img [appAuthSrc]="r.signatureUrl" alt="Customer signature" />
+                <span class="ff-muted small">Signed by {{ r.signedByName || 'customer' }}</span>
+              </div>
+            </div>
+          } @else if (j.status === 'Completed' && !j.hasReport) { <p class="ff-muted">No report attached.</p> }
 
           <mat-divider />
           <h3>Status history</h3>
@@ -107,6 +126,15 @@ import { JobsApi } from './jobs.api';
     [data-status=Failed] { --c: var(--ff-status-failed); }
     .small { font-size: 13px; }
     .reason { font-style: italic; margin-top: 2px; }
+    .report { display: grid; gap: var(--ff-space-2); margin-bottom: var(--ff-space-4); }
+    .report p { margin: 0; }
+    .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ff-space-2); }
+    .photo { padding: 0; border: 1px solid var(--ff-border); border-radius: var(--ff-radius-control); overflow: hidden; aspect-ratio: 1; background: #eef0f4; cursor: zoom-in; }
+    .photo--zoomed { grid-column: 1 / -1; aspect-ratio: auto; cursor: zoom-out; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo--zoomed img { object-fit: contain; max-height: 60vh; }
+    .sig { display: grid; justify-items: start; gap: 4px; }
+    .sig img { max-width: 100%; height: 110px; object-fit: contain; border: 1px solid var(--ff-border); border-radius: var(--ff-radius-control); background: #fff; }
   `,
 })
 export class JobDetailDialog implements OnInit {
@@ -123,6 +151,8 @@ export class JobDetailDialog implements OnInit {
   protected readonly error = signal<string | null>(null);
   protected readonly job = signal<Job | null>(null);
   protected readonly history = signal<JobHistoryEntry[]>([]);
+  protected readonly report = signal<JobReport | null>(null);
+  protected readonly zoomed = signal<number | null>(null);
   protected readonly editable = computed(() => ['Created', 'Assigned'].includes(this.job()?.status ?? ''));
 
   ngOnInit(): void {
@@ -134,7 +164,13 @@ export class JobDetailDialog implements OnInit {
   load(): void {
     if (!this.job()) this.state.set('loading');
     forkJoin({ job: this.api.get(this.id), history: this.api.history(this.id) }).subscribe({
-      next: ({ job, history }) => { this.job.set(job); this.history.set(history); this.state.set('ready'); },
+      next: ({ job, history }) => {
+        this.job.set(job);
+        this.history.set(history);
+        this.state.set('ready');
+        const report$: Observable<JobReport | null> = job.hasReport ? this.api.report(job.id) : of(null);
+        report$.subscribe({ next: (r) => this.report.set(r), error: () => this.report.set(null) });
+      },
       error: (e) => { this.error.set(problemMessage(e)); this.state.set('error'); },
     });
   }

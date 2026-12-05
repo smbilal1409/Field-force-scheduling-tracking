@@ -51,7 +51,8 @@ export const routes: Routes = [
         loadComponent: () => import('./features/field/today/today.page').then((m) => m.TodayPage) },
       { path: 'jobs/:id', title: 'Job',
         loadComponent: () => import('./features/field/job/job.page').then((m) => m.FieldJobPage) },
-      { path: 'jobs/:id/report', title: 'Job report', loadComponent: comingSoon, data: { heading: 'Job report', module: 'M08', icon: 'edit_note' } },
+      { path: 'jobs/:id/report', title: 'Job report',
+        loadComponent: () => import('./features/field/report/report.page').then((m) => m.ReportPage) },
     ],
   },
 

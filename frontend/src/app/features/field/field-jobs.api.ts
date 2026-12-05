@@ -1,6 +1,7 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpEvent, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Injectable, inject } from '@angular/core';
-import { Job } from '../../core/models/job';
+import { Job, JobReport, SubmitReportResult } from '../../core/models/job';
 import { newUuid } from '../../core/util/uuid';
 
 /**
@@ -21,5 +22,12 @@ export class FieldJobsApi {
 
   start(id: number) { return this.http.post<Job>(`/api/jobs/${id}/start`, { clientRequestId: newUuid() }); }
   complete(id: number) { return this.http.post<Job>(`/api/jobs/${id}/complete`, { clientRequestId: newUuid() }); }
+  /** Multipart upload with progress events (useful on slow mobile data). */
+  submitReport(id: number, form: FormData): Observable<HttpEvent<SubmitReportResult>> {
+    return this.http.post<SubmitReportResult>(`/api/jobs/${id}/report`, form, { reportProgress: true, observe: 'events' });
+  }
+
+  report(id: number) { return this.http.get<JobReport>(`/api/jobs/${id}/report`); }
+
   fail(id: number, reason: string) { return this.http.post<Job>(`/api/jobs/${id}/fail`, { clientRequestId: newUuid(), reason }); }
 }

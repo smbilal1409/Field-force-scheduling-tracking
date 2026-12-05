@@ -77,3 +77,21 @@ export const STATUS_ICONS: Record<JobStatus, string> = {
   Created: 'inbox', Assigned: 'person', Started: 'play_circle', Completed: 'check_circle', Failed: 'cancel',
 };
 export const PRIORITIES: JobPriority[] = ['Urgent', 'High', 'Normal', 'Low'];
+
+/** Matches JobReportDto in backend/src/FieldForce.Core/Dtos/ReportDtos.cs */
+export interface JobReport {
+  id: number;
+  jobId: number;
+  notes: string | null;
+  signedByName: string | null;
+  signatureUrl: string;
+  submittedBy: number;
+  submittedByName: string;
+  submittedAt: string;
+  photos: { id: number; url: string; contentType: string; sizeBytes: number }[];
+}
+
+export interface SubmitReportResult {
+  report: JobReport;
+  job: Job;
+}
