@@ -19,6 +19,8 @@ public static class DependencyInjection
 
         // Repositories – added module by module
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<ICustomerRepository, CustomerRepository>();
+        services.AddScoped<ISiteRepository, SiteRepository>();
 
         return services;
     }

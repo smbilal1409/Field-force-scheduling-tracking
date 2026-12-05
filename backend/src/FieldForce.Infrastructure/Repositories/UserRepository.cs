@@ -38,7 +38,7 @@ public sealed class UserRepository(IDbConnectionFactory db) : IUserRepository
         if (query.Search is not null)
         {
             where.Add("(full_name LIKE @search OR email LIKE @search OR phone LIKE @search)");
-            p.Add("search", $"%{EscapeLike(query.Search)}%");
+            p.Add("search", SqlHelpers.LikeContains(query.Search));
         }
         var whereSql = where.Count > 0 ? "WHERE " + string.Join(" AND ", where) : "";
         p.Add("take", query.PageSize);
@@ -123,8 +123,4 @@ public sealed class UserRepository(IDbConnectionFactory db) : IUserRepository
 
         tx.Commit();
     }
-
-    /// <summary>Makes % and _ in a search term match literally instead of acting as wildcards.</summary>
-    private static string EscapeLike(string value) =>
-        value.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
 }

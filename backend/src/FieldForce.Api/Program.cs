@@ -43,9 +43,13 @@ builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<CustomerService>();
+builder.Services.AddScoped<SiteService>();
 // Validators are stateless, so one shared instance each is enough
 builder.Services.AddSingleton<IValidator<CreateUserRequest>, CreateUserValidator>();
 builder.Services.AddSingleton<IValidator<UpdateUserRequest>, UpdateUserValidator>();
+builder.Services.AddSingleton<IValidator<SaveCustomerRequest>, SaveCustomerValidator>();
+builder.Services.AddSingleton<IValidator<SaveSiteRequest>, SaveSiteValidator>();
 
 // ---------- Authentication: who are you? (JWT bearer token) ----------
 var jwt = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? new JwtOptions();
@@ -139,9 +143,9 @@ DatabaseMigrator.Migrate(app.Configuration, app.Logger);
 
 // ---------- HTTP pipeline (order matters) ----------
 app.UseForwardedHeaders();          // real client IP/scheme from nginx, before anything uses them
+app.UseSerilogRequestLogging();     // outside the exception handler, so it logs the FINAL status (e.g. 409, not 500)
 app.UseExceptionHandler();          // catches errors from everything after it
 app.UseStatusCodePages();           // empty 404/405 etc. also get a ProblemDetails body
-app.UseSerilogRequestLogging();
 
 // Live API documentation is part of the brief, so Swagger is on in every environment.
 app.UseSwagger();
