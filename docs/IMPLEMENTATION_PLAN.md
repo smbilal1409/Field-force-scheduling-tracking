@@ -250,7 +250,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - **Frontend (office):** report shown in the job detail drawer (notes, photo gallery, signature).
 - **Done when:** a job is completed with 2 photos + signature from a phone and the planner sees them.
 
-### M09 — Duty, location tracking, privacy & live map  ☐
+### M09 — Duty, location tracking, privacy & live map  ☑
 - **Backend:** `DutyService` (work-hours/weekend rule, duty_sessions), `POST /locations/pings` (batch; rejected if off duty; dedupe), `GET /locations/current` (latest ping per on-duty staff + their Started job, via one SQL query), `DutyAutoCloseService` and `PingRetentionService` (BackgroundService).
 - **Frontend (field):** duty toggle in the top bar ("On duty – sharing location" banner), `LocationService` using `navigator.geolocation.watchPosition`, throttled to one ping / 60 s or 50 m moved, stops immediately when off duty, explains permission denial.
 - **Frontend (office):** live map page: staff markers (initials, colour by status, grey if last seen > 10 min), popup with name, current job, last seen; today's job sites as small pins; side list of staff; auto-refresh every 15 s with "updated 5 s ago".
