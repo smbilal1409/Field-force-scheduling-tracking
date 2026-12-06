@@ -6,6 +6,8 @@ import { RouterLink } from '@angular/router';
 import { problemMessage } from '../../../core/api/problem';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Job } from '../../../core/models/job';
+import { Outbox } from '../../../core/offline/outbox.service';
+import { applyPending } from '../../../core/offline/pending-overlay';
 import { hhmm } from '../../../core/util/dates';
 import { LoadState, StateView } from '../../../shared/ui/state-view/state-view';
 import { PriorityBadge, StatusChip } from '../../../shared/ui/status-chip/status-chip';
@@ -89,6 +91,7 @@ import { FieldJobsApi } from '../field-jobs.api';
 export class TodayPage implements OnInit {
   private readonly api = inject(FieldJobsApi);
   private readonly auth = inject(AuthService);
+  private readonly outbox = inject(Outbox);
 
   protected readonly hhmm = hhmm;
   protected readonly state = signal<LoadState>('loading');
@@ -113,7 +116,7 @@ export class TodayPage implements OnInit {
   load(): void {
     this.state.set('loading');
     this.api.myJobs().subscribe({
-      next: (jobs) => { this.jobs.set(jobs); this.state.set('ready'); },
+      next: (jobs) => { this.jobs.set(jobs.map((j) => applyPending(j, this.outbox.items()))); this.state.set('ready'); },
       error: (e) => { this.error.set(problemMessage(e)); this.state.set('error'); },
     });
   }

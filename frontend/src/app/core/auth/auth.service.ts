@@ -46,6 +46,10 @@ export class AuthService {
     this.session.set(null);
     localStorage.removeItem(STORAGE_KEY);
     clearTimeout(this.expiryTimer);
+    // Privacy on shared devices: drop the service worker's cached API responses (job data) of this user.
+    if ('caches' in window) {
+      void caches.keys().then((keys) => keys.filter((k) => k.includes(':data:')).forEach((k) => void caches.delete(k)));
+    }
     void this.router.navigate(['/login'], { queryParams: returnUrl ? { returnUrl } : {} });
   }
 

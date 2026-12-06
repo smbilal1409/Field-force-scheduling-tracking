@@ -9,6 +9,8 @@ import { Router, RouterLink } from '@angular/router';
 import { Observable, filter, switchMap } from 'rxjs';
 import { ProblemDetails, problemMessage } from '../../../core/api/problem';
 import { Job } from '../../../core/models/job';
+import { applyPending } from '../../../core/offline/pending-overlay';
+import { Outbox, SendResult } from '../../../core/offline/outbox.service';
 import { ConfirmService } from '../../../core/ui/confirm.service';
 import { NotificationService } from '../../../core/ui/notification.service';
 import { hhmm } from '../../../core/util/dates';
@@ -38,6 +40,10 @@ import { FailSheet } from './fail-sheet';
           <p class="when"><mat-icon>schedule</mat-icon>{{ hhmm(j.windowStart) }} – {{ hhmm(j.windowEnd) }}</p>
         </header>
 
+        @if (waiting().length) {
+          <div class="banner banner--sync" role="status"><mat-icon>cloud_upload</mat-icon>
+            <span><strong>Saved on this phone</strong><br>{{ waiting().length === 1 ? 'This change' : waiting().length + ' changes' }} will be sent automatically when you are back online.</span></div>
+        }
         @if (j.status === 'Completed') {
           <div class="banner banner--ok"><mat-icon>check_circle</mat-icon><span>Completed {{ j.completedAt | date: 'HH:mm' }}. Thank you!</span></div>
         }
@@ -102,6 +108,7 @@ import { FailSheet } from './fail-sheet';
     .banner--ok { background: var(--ff-success-soft); color: var(--ff-success); }
     .banner--fail { background: var(--ff-danger-soft); color: #8e1c1c; }
     .banner--info { background: #fff7e6; color: #8a5300; }
+    .banner--sync { background: #e3f2fd; color: #0d47a1; }
     .block { margin-bottom: var(--ff-space-3); padding: var(--ff-space-4); display: grid; gap: var(--ff-space-2); }
     h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ff-text-muted); margin: 0; }
     .big { font-size: 17px; margin: 0; }
@@ -132,12 +139,15 @@ export class FieldJobPage implements OnInit {
   private readonly notify = inject(NotificationService);
   private readonly sheet = inject(MatBottomSheet);
   private readonly router = inject(Router);
+  private readonly outbox = inject(Outbox);
 
   protected readonly hhmm = hhmm;
   protected readonly state = signal<LoadState>('loading');
   protected readonly error = signal<string | null>(null);
   protected readonly job = signal<Job | null>(null);
   protected readonly busy = signal(false);
+  /** Actions for this job still waiting in the offline outbox. */
+  protected readonly waiting = computed(() => this.outbox.items().filter((i) => i.jobId === this.id() && i.status === 'pending'));
 
   protected readonly mapSite = computed<MapSite[]>(() => {
     const j = this.job();
@@ -157,8 +167,17 @@ export class FieldJobPage implements OnInit {
   load(): void {
     if (!this.job()) this.state.set('loading');
     this.api.get(this.id()).subscribe({
-      next: (j) => { this.job.set(j); this.state.set('ready'); },
-      error: (e) => { this.error.set(e instanceof HttpErrorResponse && e.status === 404 ? 'This job is not assigned to you (any more).' : problemMessage(e)); this.state.set('error'); },
+      // apply actions still queued on the phone on top of what the server (or the offline cache) says
+      next: (j) => { this.job.set(applyPending(j, this.outbox.items())); this.state.set('ready'); },
+      error: (e) => {
+        if (this.job()) return; // offline after a successful load: keep showing what we have
+        const cached = e instanceof HttpErrorResponse && [0, 502, 503, 504].includes(e.status) ? this.api.cached(this.id()) : undefined;
+        if (cached) { this.job.set(applyPending(cached, this.outbox.items())); this.state.set('ready'); return; }
+        this.error.set(e instanceof HttpErrorResponse && e.status === 404 ? 'This job is not assigned to you (any more).'
+          : e instanceof HttpErrorResponse && e.status === 0 ? 'You are offline and this job has not been opened on this phone before.'
+          : problemMessage(e));
+        this.state.set('error');
+      },
     });
   }
 
@@ -166,7 +185,7 @@ export class FieldJobPage implements OnInit {
     this.confirm
       .ask({ title: 'Start this job?', message: `The office will see that you started “${j.title}” now.`, confirmText: 'Start job' })
       .pipe(filter(Boolean))
-      .subscribe(() => this.run(this.api.start(j.id), 'Job started. Good luck!'));
+      .subscribe(() => this.run(this.api.start(j), 'Job started. Good luck!'));
   }
 
   /** Complete needs a report first (server rule) – go and record it; the report page completes the job. */
@@ -178,25 +197,31 @@ export class FieldJobPage implements OnInit {
     this.confirm
       .ask({ title: 'Complete this job?', message: 'The job will be marked as done. This cannot be undone.', confirmText: 'Complete job' })
       .pipe(filter(Boolean))
-      .subscribe(() => this.run(this.api.complete(j.id), 'Job completed. Well done!'));
+      .subscribe(() => this.run(this.api.complete(j), 'Job completed. Well done!'));
   }
 
   protected markFailed(j: Job): void {
     this.sheet
       .open<FailSheet, unknown, string>(FailSheet)
       .afterDismissed()
-      .pipe(filter((reason): reason is string => !!reason), switchMap((reason) => { this.busy.set(true); return this.api.fail(j.id, reason); }))
-      .subscribe({ next: (updated) => this.applied(updated, 'Job marked as failed. The office has been told.'), error: (e) => this.failed(e) });
+      .pipe(filter((reason): reason is string => !!reason), switchMap((reason) => { this.busy.set(true); return this.api.fail(j, reason); }))
+      .subscribe({ next: (r) => this.applied(r, 'Job marked as failed. The office has been told.'), error: (e) => this.failed(e) });
   }
 
-  private run(call: Observable<Job>, message: string): void {
+  private run(call: Observable<SendResult<Job>>, message: string): void {
     this.busy.set(true);
-    call.subscribe({ next: (updated) => this.applied(updated, message), error: (e) => this.failed(e) });
+    call.subscribe({ next: (r) => this.applied(r, message), error: (e) => this.failed(e) });
   }
 
-  private applied(updated: Job, message: string): void {
+  private applied(r: SendResult<Job>, message: string): void {
     this.busy.set(false);
-    this.job.set(updated);
+    if (r.queued) {
+      // no signal: the action is stored on the phone; show its effect now, the outbox sends it later
+      this.job.update((j) => (j ? applyPending(j, this.outbox.items()) : j));
+      this.notify.success('No connection – saved on this phone. It will be sent automatically.');
+      return;
+    }
+    this.job.set(r.result!);
     this.notify.success(message);
   }
 

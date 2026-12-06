@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { problemMessage } from '../api/problem';
 import { DutyStatus, LocationPing } from '../models/tracking';
 import { NotificationService } from '../ui/notification.service';
+import { Outbox, isNetworkError } from '../offline/outbox.service';
 
 export type SharingState = 'off' | 'starting' | 'on' | 'denied' | 'unavailable';
 
@@ -18,13 +19,13 @@ const MAX_QUEUE = 500;            // cap memory if the phone is offline for a lo
  * Privacy by design: the GPS is only watched while the worker is ON DUTY. Going off duty stops the
  * watch immediately; the server also refuses points from anyone off duty (403), and if that ever
  * happens this service stops sharing at once. Points are throttled (1/min or 50 m) to save battery
- * and data, queued, and sent in batches; a failed send keeps them for the next try (M11 makes the
- * queue survive a reload).
+ * and data, queued, and sent in batches. Without a connection they move into the persistent offline Outbox (M11).
  */
 @Injectable({ providedIn: 'root' })
 export class LocationTracker {
   private readonly http = inject(HttpClient);
   private readonly notify = inject(NotificationService);
+  private readonly outbox = inject(Outbox);
 
   readonly duty = signal<DutyStatus | null>(null);
   readonly sharing = signal<SharingState>('off');
@@ -127,7 +128,15 @@ export class LocationTracker {
         this.duty.update((d) => (d ? { ...d, isOnDuty: false } : d));
         this.notify.error('You are off duty, so location sharing has stopped.');
       }
-      // other errors (offline): keep the queue and try again on the next flush
+      else if (isNetworkError(e)) {
+        // offline: move the points into the persistent outbox (survives closing the app) and carry on
+        const points = this.queue.splice(0);
+        for (let i = 0; i < points.length; i += 100) {
+          await this.outbox.enqueue({ kind: 'pings', label: `${Math.min(100, points.length - i)} location point(s)`, jobId: null,
+            url: '/api/locations/pings', json: { pings: points.slice(i, i + 100) } });
+        }
+      }
+      // other errors (5xx): keep the in-memory queue and try again on the next flush
     } finally {
       this.pending.set(this.queue.length);
       this.flushing = false;

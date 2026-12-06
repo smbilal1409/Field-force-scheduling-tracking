@@ -9,6 +9,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { Router, RouterLink } from '@angular/router';
 import { ProblemDetails, problemMessage } from '../../../core/api/problem';
 import { Job } from '../../../core/models/job';
+import { Outbox, FormPart, isNetworkError } from '../../../core/offline/outbox.service';
+import { applyPending } from '../../../core/offline/pending-overlay';
 import { NotificationService } from '../../../core/ui/notification.service';
 import { downscaleImage } from '../../../core/util/image';
 import { newUuid } from '../../../core/util/uuid';
@@ -131,6 +133,7 @@ export class ReportPage implements OnInit, OnDestroy {
   private readonly api = inject(FieldJobsApi);
   private readonly notify = inject(NotificationService);
   private readonly router = inject(Router);
+  private readonly outbox = inject(Outbox);
   private readonly pad = viewChild(SignaturePad);
 
   protected readonly max = MAX_PHOTOS;
@@ -162,7 +165,8 @@ export class ReportPage implements OnInit, OnDestroy {
   load(): void {
     this.state.set('loading');
     this.api.get(this.id()).subscribe({
-      next: (j) => {
+      next: (serverJob) => {
+        const j = applyPending(serverJob, this.outbox.items()); // e.g. started while offline
         if (j.hasReport || j.status !== 'Started') {
           // nothing to report (already done, or not started) – back to the job page
           void this.router.navigate(['/field/jobs', j.id], { replaceUrl: true });
@@ -174,6 +178,12 @@ export class ReportPage implements OnInit, OnDestroy {
       },
       error: (e) => { this.loadError.set(problemMessage(e)); this.state.set('error'); },
     });
+  }
+
+  private async queueOffline(job: Job, parts: FormPart[]): Promise<void> {
+    await this.outbox.enqueue({ kind: 'report', label: `Report · ${job.title}`, jobId: job.id, url: `/api/jobs/${job.id}/report`, form: parts });
+    this.notify.success('No connection – report saved on this phone. It will be sent automatically.');
+    void this.router.navigate(['/field/jobs', job.id], { replaceUrl: true });
   }
 
   protected async addPhotos(event: Event): Promise<void> {
@@ -208,13 +218,23 @@ export class ReportPage implements OnInit, OnDestroy {
       return;
     }
 
+    // the same parts are used for the live upload and, if offline, for the stored outbox item
+    const parts: FormPart[] = [
+      { name: 'clientSubmissionId', value: this.submissionId },
+      { name: 'complete', value: 'true' },
+      ...(this.notes().trim() ? [{ name: 'notes', value: this.notes().trim() }] : []),
+      ...(this.signedBy().trim() ? [{ name: 'signedByName', value: this.signedBy().trim() }] : []),
+      ...this.photos().map((p, i) => ({ name: 'photos', blob: p.blob, fileName: `photo-${i + 1}.jpg` })),
+      { name: 'signature', blob: await this.pad()!.toBlob(), fileName: 'signature.png' },
+    ];
     const form = new FormData();
-    form.append('clientSubmissionId', this.submissionId);
-    form.append('complete', 'true');
-    if (this.notes().trim()) form.append('notes', this.notes().trim());
-    if (this.signedBy().trim()) form.append('signedByName', this.signedBy().trim());
-    this.photos().forEach((p, i) => form.append('photos', p.blob, `photo-${i + 1}.jpg`));
-    form.append('signature', await this.pad()!.toBlob(), 'signature.png');
+    for (const p of parts) 'blob' in p ? form.append(p.name, p.blob, p.fileName) : form.append(p.name, p.value);
+
+    // an earlier action for this job is still queued (e.g. "start" while offline): queue behind it
+    if (this.outbox.pending().some((i) => i.jobId === job.id)) {
+      await this.queueOffline(job, parts);
+      return;
+    }
 
     this.uploading.set(true);
     this.progress.set(0);
@@ -228,6 +248,10 @@ export class ReportPage implements OnInit, OnDestroy {
       },
       error: (e: unknown) => {
         this.uploading.set(false);
+        if (isNetworkError(e)) {
+          void this.queueOffline(job, parts); // no signal: keep the whole report (photos included) on the phone
+          return;
+        }
         const p = e instanceof HttpErrorResponse ? (e.error as ProblemDetails | null) : null;
         // field errors (photos/signature) come back as one readable sentence
         this.submitError.set(p?.errors ? Object.values(p.errors).flat().join(' ') : problemMessage(e));
