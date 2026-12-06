@@ -15,7 +15,15 @@ public static class DatabaseMigrator
 {
     public static void Migrate(IConfiguration configuration, ILogger logger)
     {
-        var connectionString = ConnectionStrings.GetDefault(configuration);
+        // DbUp writes the "applied" time of each script with DateTime.Now (Kind = Local). The app's
+        // connection string uses DateTimeKind=Utc, which makes MySqlConnector refuse Local values – so the
+        // first migration on a NEW database would fail half-way. Migrations therefore use their own copy
+        // of the connection string with the default DateTimeKind.
+        var builder = new MySqlConnectionStringBuilder(ConnectionStrings.GetDefault(configuration))
+        {
+            DateTimeKind = MySqlDateTimeKind.Unspecified,
+        };
+        var connectionString = builder.ConnectionString;
 
         WaitForDatabase(connectionString, logger);
 
