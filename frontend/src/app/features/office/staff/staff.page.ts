@@ -172,6 +172,34 @@ export class StaffPage implements OnInit {
       });
   }
 
+  protected remove(user: User): void {
+    this.confirm
+      .ask({
+        title: `Delete ${user.fullName}?`,
+        message: 'This cannot be undone. Only accounts with no jobs, history or location records can be deleted – for anyone else, deactivate instead.',
+        confirmText: 'Delete',
+        danger: true,
+      })
+      .pipe(
+        filter(Boolean),
+        switchMap(() => {
+          this.busyId.set(user.id);
+          return this.api.delete(user.id);
+        }),
+      )
+      .subscribe({
+        next: () => {
+          this.busyId.set(null);
+          this.notify.success(`${user.fullName} was deleted.`);
+          this.load();
+        },
+        error: (e) => {
+          this.busyId.set(null);
+          this.notify.error(problemMessage(e));
+        },
+      });
+  }
+
   protected activate(user: User): void {
     this.busyId.set(user.id);
     this.api.setActive(user.id, true).subscribe({

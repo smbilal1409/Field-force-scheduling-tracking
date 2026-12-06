@@ -51,4 +51,9 @@ export class StaffApi {
   setActive(id: number, isActive: boolean) {
     return this.http.patch<User>(`/api/users/${id}/active`, { isActive });
   }
+
+  /** Only works while nothing refers to the user; otherwise 409 "deactivate instead". */
+  delete(id: number) {
+    return this.http.delete<void>(`/api/users/${id}`);
+  }
 }
