@@ -261,7 +261,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - **Frontend:** 4 KPI cards (clickable → filtered job list), per-staff progress list, "overdue jobs" table, auto-refresh every 30 s.
 - **Done when:** numbers match the seed data and change when a job is completed on the phone.
 
-### M11 — Offline support (PWA + outbox)  ☐
+### M11 — Offline support (PWA + outbox)  ☑
 - `ng add @angular/pwa`; `ngsw-config.json` caches app shell + `GET /api/me/jobs` (freshness strategy).
 - `OutboxService` (Dexie): queue items `{id(uuid), type, url, payload (incl. photo Blobs), createdAt, attempts, lastError}`; all field writes go through it; flush on `online` event + every 30 s; FIFO; stop on 4xx and mark the item as rejected; retry 5xx/network with backoff.
 - Sync badge in field top bar ("Offline · 3 waiting" / "All synced"), list of pending/rejected items.
