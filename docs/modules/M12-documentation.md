@@ -25,7 +25,26 @@
 - `erd.md` and `job-state.md` also hold Mermaid and table versions, which GitHub renders.
 
 ## Final verification (clean machine simulation)
-`docker compose down -v` (deletes all data), then `docker compose up --build`. Results are recorded in the final commit message and in the README troubleshooting section.
+`docker compose down -v` (deletes all data), then `docker compose up --build`, then tests through nginx on http://localhost:4200, exactly like a group mate's machine:
+
+| Check | Result |
+|---|---|
+| Migrations on an empty database | 0001, 0002, 0003 applied → "Database is up to date (3 new script(s) applied)" |
+| Web app, deep link `/field/today`, Swagger, manifest, `ngsw.json`, `ngsw-worker.js` | all 200, correct content types |
+| `/api/health` | Healthy, database Up |
+| Demo logins (admin, planner, staff1); deactivated account | tokens issued; deactivated → 403 |
+| Dashboard; users / customers / sites / today's jobs lists | figures and totals returned (9 users, 6 customers, 12 sites, 11 jobs today) |
+| Roles | field staff on an office endpoint → 403; no token → 401 |
+| Field report (photo + signature, multipart through nginx) with complete | job Completed, photo served (200 image/png) to the planner |
+| State machine | start on a completed job → 409 "This job is already completed, so it cannot be started." |
+| Privacy | going on duty at 21:44 on a Sunday → 409 "You can go on duty between 07:00 and 20:00." |
+| Append-only history | `DELETE FROM job_status_history` → MySQL error 1644 from the trigger |
+| Backend unit tests | 111 / 111 pass |
+
+### Bugs this final check found (and fixed)
+1. **The first migration failed on a brand-new database.** DbUp records each applied script with a *local* time, but the app's connection string has `DateTimeKind=Utc` (added in M06), which makes MySqlConnector reject local times. MySQL can't roll back `CREATE TABLE`, so the half-created tables then made every restart fail with "Table 'users' already exists". It never showed up locally, because that database had been created before the setting existed. **Fix:** `DatabaseMigrator` uses its own copy of the connection string with the default `DateTimeKind`. *Lesson:* always test the "stranger with an empty machine" path, and repeat it after configuration changes.
+2. **`npm ci` / NuGet restore failed on an unstable connection inside Docker.** Both Dockerfiles now retry downloads (npm `--fetch-retries`, NuGet enhanced retry), which helps anyone building on a weak network.
+3. **nginx served `manifest.webmanifest` as `application/octet-stream`.** It now sends `application/manifest+json`.
 
 ## Before 22 December – group to-do
 1. Fill in `CONTRIBUTIONS.md` (names, roll numbers, the honest "how the work was done" paragraph).

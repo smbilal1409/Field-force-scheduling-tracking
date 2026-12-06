@@ -267,7 +267,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - Sync badge in field top bar ("Offline · 3 waiting" / "All synced"), list of pending/rejected items.
 - **Done when:** with DevTools "Offline", start + report + complete a job, go online, everything arrives exactly once.
 
-### M12 — Polish, tests, documentation & submission pack  ☐
+### M12 — Polish, tests, documentation & submission pack  ☑
 - UX pass over every screen (3 states, confirmations, snackbars, mobile check at 375px).
 - `docs/SPECIFICATION.md` final, `docs/diagrams/architecture.drawio` + PNG, job-state diagram PNG, ERD, wireframes of main screens.
 - README final (prerequisites, `.env`, `docker compose up --build`, demo logins, local dev without Docker, how the DB is created, phone demo via HTTPS tunnel, troubleshooting).
