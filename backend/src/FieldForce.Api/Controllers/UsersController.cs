@@ -49,4 +49,16 @@ public sealed class UsersController(UserService users) : ControllerBase
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<UserDto>> SetActive(int id, SetActiveRequest request) => Ok(await users.SetActiveAsync(id, request.IsActive));
+
+    /// <summary>Delete an account that nothing refers to yet (e.g. created by mistake).
+    /// Once the person has jobs, history, reports or location data the answer is 409 – deactivate instead.</summary>
+    [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await users.DeleteAsync(id);
+        return NoContent();
+    }
 }

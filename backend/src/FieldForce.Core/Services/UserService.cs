@@ -13,7 +13,10 @@ namespace FieldForce.Core.Services;
 ///  - Administrators manage every account.
 ///  - Planners see and manage field staff only (they cannot create admins or promote anyone).
 ///  - Nobody can deactivate themselves or change their own role (no accidental lock-out).
-///  - Emails are unique; users are deactivated, never deleted (history refers to them).
+///  - Emails are unique.
+///  - A user can be deleted only while nothing refers to them (e.g. an account created by mistake).
+///    Once they have jobs, history, reports or location data they can only be deactivated, so the
+///    audit trail keeps pointing at a real person. Nobody can delete their own account.
 /// </summary>
 public sealed class UserService(
     IUserRepository users,
@@ -99,6 +102,18 @@ public sealed class UserService(
         if (user.IsActive != isActive)
             await users.SetActiveAsync(id, isActive);
         return UserDto.From((await users.GetByIdAsync(id))!);
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        await LoadManageableAsync(id);
+        if (id == currentUser.Id)
+            throw new ConflictException("cannot_delete_self", "You cannot delete your own account.");
+
+        var references = await users.CountReferencesAsync(id);
+        if (references > 0 || !await users.DeleteAsync(id))
+            throw new ConflictException("has_dependents",
+                "This person already has jobs, history or location records, so the account cannot be deleted. Deactivate it instead – the history is kept.");
     }
 
     /// <summary>Loads a user the caller may see/manage; planners get 404 for non-field-staff (no hint they exist).</summary>

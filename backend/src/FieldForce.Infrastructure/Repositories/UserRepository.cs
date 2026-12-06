@@ -3,6 +3,7 @@ using FieldForce.Core.Dtos;
 using FieldForce.Core.Entities;
 using FieldForce.Core.Interfaces;
 using FieldForce.Infrastructure.Data;
+using MySqlConnector;
 
 namespace FieldForce.Infrastructure.Repositories;
 
@@ -122,5 +123,33 @@ public sealed class UserRepository(IDbConnectionFactory db) : IUserRepository
             """, new { id, isActive }, tx);
 
         tx.Commit();
+    }
+
+    public async Task<int> CountReferencesAsync(int id)
+    {
+        using var connection = db.Create();
+        return await connection.ExecuteScalarAsync<int>("""
+            SELECT (SELECT COUNT(*) FROM jobs               WHERE assigned_user_id = @id OR created_by = @id)
+                 + (SELECT COUNT(*) FROM job_status_history WHERE changed_by = @id)
+                 + (SELECT COUNT(*) FROM job_reports        WHERE submitted_by = @id)
+                 + (SELECT COUNT(*) FROM duty_sessions      WHERE user_id = @id)
+                 + (SELECT COUNT(*) FROM location_pings     WHERE user_id = @id)
+            """, new { id });
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        using var connection = db.Create();
+        try
+        {
+            await connection.ExecuteAsync("DELETE FROM users WHERE id = @id", new { id });
+            return true;
+        }
+        catch (MySqlException ex) when (ex.ErrorCode == MySqlErrorCode.RowIsReferenced2)
+        {
+            // Someone assigned a job to this user between the service's check and this delete:
+            // the foreign keys (ON DELETE RESTRICT) refuse, and the service answers 409.
+            return false;
+        }
     }
 }

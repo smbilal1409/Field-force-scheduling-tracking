@@ -40,6 +40,13 @@ public sealed class InMemoryUserRepository(params User[] seed) : IUserRepository
         if (!isActive) u.IsOnDuty = false;
         return Task.CompletedTask;
     }
+
+    /// <summary>Ids the test pretends are referenced by jobs, history or pings.</summary>
+    public HashSet<int> Referenced { get; } = [];
+
+    public Task<int> CountReferencesAsync(int id) => Task.FromResult(Referenced.Contains(id) ? 1 : 0);
+
+    public Task<bool> DeleteAsync(int id) => Task.FromResult(Users.RemoveAll(x => x.Id == id) == 1);
 }
 
 public sealed class FakeCurrentUser(int id, UserRole role) : ICurrentUser

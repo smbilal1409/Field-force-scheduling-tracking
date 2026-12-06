@@ -147,4 +147,47 @@ public class UserServiceTests
         Assert.Equal("x", repo.Users.Single(u => u.Id == 4).PasswordHash);
         Assert.Equal("Renamed", repo.Users.Single(u => u.Id == 4).FullName);
     }
+
+    [Fact]
+    public async Task Delete_UnreferencedStaff_RemovesThem()
+    {
+        var (service, repo) = Setup(2, UserRole.Planner);
+
+        await service.DeleteAsync(4);
+
+        Assert.DoesNotContain(repo.Users, u => u.Id == 4);
+    }
+
+    [Fact]
+    public async Task Delete_StaffWithHistory_ConflictsAndKeepsThem()
+    {
+        var (service, repo) = Setup(1, UserRole.Admin);
+        repo.Referenced.Add(4);
+
+        var ex = await Assert.ThrowsAsync<ConflictException>(() => service.DeleteAsync(4));
+
+        Assert.Equal("has_dependents", ex.Code);
+        Assert.Contains(repo.Users, u => u.Id == 4);
+    }
+
+    [Fact]
+    public async Task Delete_Self_IsRejected()
+    {
+        var (service, repo) = Setup(1, UserRole.Admin);
+
+        var ex = await Assert.ThrowsAsync<ConflictException>(() => service.DeleteAsync(1));
+
+        Assert.Equal("cannot_delete_self", ex.Code);
+        Assert.Contains(repo.Users, u => u.Id == 1);
+    }
+
+    [Fact]
+    public async Task Delete_PlannerDeletingAdmin_LooksLikeNotFound()
+    {
+        var (service, repo) = Setup(2, UserRole.Planner);
+
+        await Assert.ThrowsAsync<NotFoundException>(() => service.DeleteAsync(1));
+
+        Assert.Contains(repo.Users, u => u.Id == 1);
+    }
 }
