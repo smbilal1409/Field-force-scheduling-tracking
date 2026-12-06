@@ -3,7 +3,7 @@
 ## 1. The 60-second pitch
 "I designed the database and built the management screens.
 - **The database:** 9 MySQL tables with foreign keys and CHECK constraints, created by migration scripts. The job status history is **append-only**, enforced by MySQL triggers. The demo data is dated relative to today, so the demo always has fresh jobs.
-- **Staff:** admins manage everyone, planners manage field staff only. Accounts are deactivated, never deleted, and deactivation locks the person out and stops tracking at once.
+- **Staff:** admins manage everyone, planners manage field staff only. An account can be deleted only while it has no jobs, history or location data (e.g. created by mistake); otherwise it is deactivated, and deactivation locks the person out and stops tracking at once.
 - **Customers and sites:** each site has map coordinates, picked by clicking a Leaflet map. Records with history can't be deleted; the system tells you to deactivate them instead."
 
 ## 2. Concepts to know first
@@ -38,6 +38,7 @@
    - `CreateAsync`: unique email, BCrypt hash
    - `UpdateAsync`: you can't change your own role
    - `SetActiveAsync`: you can't deactivate yourself
+   - `DeleteAsync`: you can't delete yourself; `CountReferencesAsync` > 0 → 409 `has_dependents` ("deactivate instead"). If a job is assigned in between, the foreign key refuses the delete and the repository returns false → same 409
    - `LoadManageableAsync`: planners asking for an admin get **404**
 7. `Infrastructure/Repositories/UserRepository.cs`:
    - `ListAsync` builds the `WHERE` from fixed fragments, with values as parameters
@@ -88,6 +89,7 @@
 7. **What happens when an admin deactivates a field worker who's on duty?** In one transaction: their duty session ends (reason "Deactivated") and `is_on_duty` becomes 0. Their existing token gets 401 on the next request.
 8. **Why can't an admin deactivate themselves?** To prevent accidental lock-out, possibly of the last admin.
 9. **Show how a server validation error reaches the right field.** The service throws `DomainValidationException("email", …)` → 400 with `errors.email`; `applyServerErrors` finds the `email` control and sets `{server: message}` → `<mat-error>`.
+9b. **Why can a user be deleted only sometimes?** The brief asks for CRUD on users, so an account nobody has used yet can be removed. Once jobs, status history, reports or pings point at the person, deleting them would leave the trail pointing at nobody, so we answer 409 and offer deactivation.
 10. **Why can't you delete a site that has jobs?** The jobs' history would point at nothing. We return 409 with advice to deactivate instead.
 11. **How does the map picker work?** A Leaflet click event gives lat/lng, which are rounded to 6 decimals and patched into the form; dragging the pin does the same. "Use my location" calls `navigator.geolocation.getCurrentPosition`.
 12. **Why did the map show the wrong area once?** `fitBounds` ran before the container had its final size; we now call `invalidateSize` and fit again.

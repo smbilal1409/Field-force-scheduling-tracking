@@ -3,7 +3,7 @@
 **Owner:** Member B · **Covers brief items:** "Manage staff" (office), User entity with "role and active status", CRUD for users, "every destructive action asks for confirmation", "every save tells the user it succeeded", "forms validate on the client and report server-side errors against the right field".
 
 ## What it does
-Office users manage accounts on the **Staff** page: search, filter by role and status, page through the list, add a person, edit details or reset a password, and deactivate or reactivate. Administrators manage everyone. Planners see and manage **field staff only**. It also adds the shared UI pieces every later screen reuses.
+Office users manage accounts on the **Staff** page: search, filter by role and status, page through the list, add a person, edit details or reset a password, deactivate or reactivate, and delete an account that has no history yet. Administrators manage everyone. Planners see and manage **field staff only**. It also adds the shared UI pieces every later screen reuses.
 
 ## Files
 **Backend**
@@ -12,9 +12,9 @@ Office users manage accounts on the **Staff** page: search, filter by role and s
 | `Core/Dtos/UserRequests.cs`, `PagedResult.cs` | Query, create, update and set-active request shapes; one page of results plus the total |
 | `Core/Validators/UserValidators.cs` | FluentValidation rules: name, email, password (8+, a letter and a digit, max 72), phone |
 | `Core/Validators/ValidationExtensions.cs` | `ValidateOrThrowAsync()` turns failures into errors keyed by camelCase field names |
-| `Core/Services/UserService.cs` | Rules: planner scope, no self-deactivation, no changing your own role, unique email, hashing |
-| `Infrastructure/Repositories/UserRepository.cs` | Paged, filtered list (`COUNT` + page in one round trip); insert/update; deactivation in a transaction that ends duty |
-| `Api/Controllers/UsersController.cs` | `GET/POST /api/users`, `GET/PUT /api/users/{id}`, `PATCH /api/users/{id}/active`; `[Authorize(Roles = Office)]` |
+| `Core/Services/UserService.cs` | Rules: planner scope, no self-deactivation or self-deletion, delete only without references, no changing your own role, unique email, hashing |
+| `Infrastructure/Repositories/UserRepository.cs` | Paged, filtered list (`COUNT` + page in one round trip); insert/update; deactivation in a transaction that ends duty; `CountReferencesAsync` + `DeleteAsync` (FK refusal → false) |
+| `Api/Controllers/UsersController.cs` | `GET/POST /api/users`, `GET/PUT/DELETE /api/users/{id}`, `PATCH /api/users/{id}/active`; `[Authorize(Roles = Office)]` |
 | `Api/Security/TokenValidationEvents.cs` | On every request: reject the token if the account is inactive or its role has changed |
 | `tests/.../UserServiceTests.cs`, `Fakes/InMemoryUserRepository.cs` | 13 tests for the rules; an in-memory repository so no MySQL is needed |
 
@@ -41,7 +41,7 @@ Office users manage accounts on the **Staff** page: search, filter by role and s
 ## Design decisions
 | Decision | Why | Rejected alternative |
 |---|---|---|
-| Deactivate instead of delete | History, reports and pings reference users; deleting would break the audit trail. Reactivation is possible | Hard delete (FK errors or lost history) |
+| Delete only while nothing refers to the user; otherwise deactivate | The brief asks for CRUD on users, and an account created by mistake should be removable. Once jobs, history, reports, duty sessions or pings reference the person, deleting would break the audit trail, so the API answers 409 `has_dependents` ("deactivate instead"). The foreign keys (`ON DELETE RESTRICT`) are the last guard if a job is assigned between the check and the delete | Never deleting (not full CRUD); hard delete with cascade (lost history) |
 | Planner scope enforced in the **service**, even in `List` | A planner sending `?role=Admin` still gets field staff only; the UI hiding the filter isn't security | Trusting the client filter |
 | Planner asking for an admin's id → **404**, not 403 | Doesn't confirm that the account exists | 403 (leaks existence) |
 | Can't deactivate yourself or change your own role | Prevents locking yourself (or the last admin) out by accident | Allowing it and hoping |

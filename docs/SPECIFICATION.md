@@ -17,7 +17,7 @@ A company sends field staff (engineers, technicians) to customer sites. FieldFor
 ## 2. Scope
 **In scope (all implemented):**
 - Login with a JWT token. Roles enforced on the server on every request; each role lands on its own start page.
-- Staff/user management (create, edit, activate/deactivate); customers and sites with map coordinates.
+- Staff/user management (create, edit, activate/deactivate, delete accounts that have no history yet); customers and sites with map coordinates.
 - Jobs: one staff member, one date, a time window, a priority, a status, and an append-only status history.
 - Status flow **Created → Assigned → Started → Completed / Failed (with reason)**, enforced by the API (§5).
 - Planner day view (staff × hours, drag to assign) and week view (staff × days). Unassigned jobs always visible.
@@ -83,7 +83,7 @@ The state machine (`JobStateMachine`) is the **only** way to change a status. An
 | Office · Live map | Where on-duty staff are now and which job each is on; today's route |
 | Office · Customers / customer detail | Customers, contacts and their sites on a map |
 | Office · Sites | All sites; add or edit with a map picker (click, drag, or GPS) |
-| Office · Staff | User accounts; activate/deactivate |
+| Office · Staff | User accounts; activate/deactivate; delete an account with no history |
 | Field · Today | Today's jobs in the order to do them; "Up next"; progress |
 | Field · Job | Site, access notes, map, directions, call the contact, instructions; one thumb-reach action bar |
 | Field · Report | Notes, photos (camera/gallery), customer signature; send and complete in one tap |
@@ -126,7 +126,7 @@ UX rules applied everywhere:
 | Area | Endpoints |
 |---|---|
 | Auth | `POST /api/auth/login`, `GET /api/auth/me` |
-| Users | `GET/POST /api/users`, `GET/PUT /api/users/{id}`, `PATCH /api/users/{id}/active` |
+| Users | `GET/POST /api/users`, `GET/PUT/DELETE /api/users/{id}`, `PATCH /api/users/{id}/active` (delete only while nothing refers to the user; otherwise 409 "deactivate instead") |
 | Customers | `GET/POST /api/customers`, `GET/PUT/DELETE /api/customers/{id}`, `GET /api/customers/{id}/sites`, `PATCH …/active` |
 | Sites | `GET/POST /api/sites`, `GET/PUT/DELETE /api/sites/{id}`, `PATCH …/active` |
 | Jobs (planner) | `GET/POST /api/jobs` (filters: from, to, status, assignedUserId, unassigned, overdue, search), `PUT/DELETE /api/jobs/{id}`, `POST /api/jobs/{id}/assign`, `POST /api/jobs/{id}/unassign` |
