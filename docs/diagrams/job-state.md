@@ -1,8 +1,9 @@
 # Job state diagram
 
 Enforced in code by `backend/src/FieldForce.Core/StateMachine/JobStateMachine.cs` and tested exhaustively in
-`backend/tests/FieldForce.Tests/JobStateMachineTests.cs` (every status × action pair). GitHub renders this as a picture;
-a PNG export for the submission is made in M12.
+`backend/tests/FieldForce.Tests/JobStateMachineTests.cs` (every status × action pair). 
+![Job states](job-state.png)
+
 
 ```mermaid
 stateDiagram-v2
