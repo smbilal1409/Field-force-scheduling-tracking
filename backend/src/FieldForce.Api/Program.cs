@@ -51,6 +51,7 @@ builder.Services.AddScoped<SiteService>();
 builder.Services.AddScoped<JobService>();
 builder.Services.AddScoped<ReportService>();
 builder.Services.AddScoped<TrackingService>();
+builder.Services.AddScoped<DashboardService>();
 builder.Services.AddSingleton(builder.Configuration.GetSection(TrackingOptions.SectionName).Get<TrackingOptions>() ?? new TrackingOptions());
 builder.Services.AddHostedService<TrackingHousekeepingService>(); // end-of-day duty close + retention purge
 // Validators are stateless, so one shared instance each is enough
