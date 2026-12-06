@@ -2,7 +2,8 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+# Retry and fewer parallel downloads: survives slow or unstable connections
+RUN npm ci --no-audit --no-fund --fetch-retries=6 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=180000 --maxsockets=6
 COPY . .
 RUN npx ng build --configuration production
 

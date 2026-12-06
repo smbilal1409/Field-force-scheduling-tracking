@@ -1,6 +1,10 @@
 # ---- build ----
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
+# NuGet retries for slow or unstable connections
+ENV NUGET_ENABLE_ENHANCED_HTTP_RETRY=true \
+    NUGET_ENHANCED_MAX_NETWORK_TRY_COUNT=10 \
+    NUGET_ENHANCED_NETWORK_RETRY_DELAY_MILLISECONDS=2000
 
 # Restore first (cached layer) – only the project files
 COPY Directory.Build.props ./

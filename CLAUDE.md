@@ -4,7 +4,7 @@ University project (DI-322 Web Technologies, Project 3). Field force scheduling 
 **The full plan is `docs/IMPLEMENTATION_PLAN.md`. Read the relevant module section before building anything.**
 
 ## Stack (mandatory parts must not change)
-- Frontend: **Angular** (standalone components, signals, SCSS) + Angular Material, Leaflet, signature_pad, Dexie, @angular/service-worker. Lives in `frontend/`.
+- Frontend: **Angular** (standalone components, signals, SCSS) + Angular Material, Leaflet, @angular/service-worker; own canvas signature pad and IndexedDB outbox (no extra libraries). Lives in `frontend/`.
 - Backend: **.NET 10 ASP.NET Core Web API + Dapper + MySQL 8.4** (MySqlConnector). No Entity Framework. Lives in `backend/`.
 - Migrations: DbUp, plain SQL in `backend/src/FieldForce.Infrastructure/Migrations/Scripts/NNNN_name.sql` (embedded resources). Never edit a script that is already committed; add a new one.
 - Runtime: `docker compose up --build` (db, api, web). Ports: web 4200, api 5080, MySQL 3310 (host), adminer 8090 (`--profile tools`).
