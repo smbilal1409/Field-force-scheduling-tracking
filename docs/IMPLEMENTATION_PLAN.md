@@ -256,7 +256,7 @@ Each module = backend + frontend + docs for one slice, committed separately. Tic
 - **Frontend (office):** live map page: staff markers (initials, colour by status, grey if last seen > 10 min), popup with name, current job, last seen; today's job sites as small pins; side list of staff; auto-refresh every 15 s with "updated 5 s ago".
 - **Done when:** phone on duty moves a marker on the office map; going off duty removes it; a ping sent while off duty is rejected by the server.
 
-### M10 — Dashboard  ☐
+### M10 — Dashboard  ☑
 - **Backend:** `DashboardRepository` with aggregate SQL (`SUM(CASE WHEN ...)`) for completedToday, inProgress, overdue, unassigned + per-staff progress for today.
 - **Frontend:** 4 KPI cards (clickable → filtered job list), per-staff progress list, "overdue jobs" table, auto-refresh every 30 s.
 - **Done when:** numbers match the seed data and change when a job is completed on the phone.
