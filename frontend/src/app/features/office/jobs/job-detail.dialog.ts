@@ -105,17 +105,17 @@ import { JobsApi } from './jobs.api';
   styles: `
     .panel { padding: var(--ff-space-4) var(--ff-space-5) var(--ff-space-6); }
     .top { display: flex; justify-content: space-between; align-items: center; }
-    .head h2 { font-size: 22px; font-weight: 700; margin: var(--ff-space-1) 0 var(--ff-space-2); }
+    .head h2 { font-size: 22px; font-weight: 600; margin: var(--ff-space-1) 0 var(--ff-space-2); }
     .badges { display: flex; gap: var(--ff-space-2); align-items: center; flex-wrap: wrap; }
     .actions { display: flex; gap: var(--ff-space-2); flex-wrap: wrap; margin: var(--ff-space-4) 0; }
     .danger { color: var(--ff-warn); margin-left: auto; }
     .facts { display: grid; grid-template-columns: 28px 1fr; gap: var(--ff-space-3) var(--ff-space-2); margin: 0 0 var(--ff-space-4); }
     .facts dt mat-icon { color: var(--ff-text-muted); font-size: 20px; width: 20px; height: 20px; }
     .facts dd { margin: 0; line-height: 1.45; }
-    .note { font-size: 14px; color: #8a5300; }
+    .note { font-size: 14px; color: var(--ff-caution); }
     h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ff-text-muted); margin: var(--ff-space-4) 0 var(--ff-space-2); }
     .desc { margin: 0; white-space: pre-line; }
-    .failed { display: flex; gap: var(--ff-space-2); padding: var(--ff-space-3); border-radius: var(--ff-radius-control); background: var(--ff-danger-soft); color: #8e1c1c; margin-top: var(--ff-space-3); }
+    .failed { display: flex; gap: var(--ff-space-2); padding: var(--ff-space-3); border-radius: var(--ff-radius-control); background: var(--ff-danger-soft); color: var(--ff-warn); margin-top: var(--ff-space-3); }
     .timeline { list-style: none; margin: 0; padding: 0; }
     .timeline li { position: relative; display: flex; gap: var(--ff-space-3); padding-bottom: var(--ff-space-4); }
     .timeline li:not(:last-child)::before { content: ''; position: absolute; left: 5px; top: 14px; bottom: 0; width: 2px; background: var(--ff-border); }
@@ -129,7 +129,7 @@ import { JobsApi } from './jobs.api';
     .report { display: grid; gap: var(--ff-space-2); margin-bottom: var(--ff-space-4); }
     .report p { margin: 0; }
     .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ff-space-2); }
-    .photo { padding: 0; border: 1px solid var(--ff-border); border-radius: var(--ff-radius-control); overflow: hidden; aspect-ratio: 1; background: #eef0f4; cursor: zoom-in; }
+    .photo { padding: 0; border: 1px solid var(--ff-border); border-radius: var(--ff-radius-control); overflow: hidden; aspect-ratio: 1; background: var(--ff-bg-2); cursor: zoom-in; }
     .photo--zoomed { grid-column: 1 / -1; aspect-ratio: auto; cursor: zoom-out; }
     .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo--zoomed img { object-fit: contain; max-height: 60vh; }

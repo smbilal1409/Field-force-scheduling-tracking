@@ -49,19 +49,19 @@ import { ConfirmService } from '../../core/ui/confirm.service';
   `,
   styles: `
     :host { display: block; padding: var(--ff-space-2) var(--ff-space-1) var(--ff-space-4); }
-    h2 { font-size: 19px; font-weight: 700; margin: 0; }
-    p { margin: 4px 0 var(--ff-space-3); }
-    ul { list-style: none; margin: 0 0 var(--ff-space-3); padding: 0; display: grid; gap: var(--ff-space-2); max-height: 50vh; overflow: auto; }
-    li { display: flex; align-items: center; gap: var(--ff-space-3); padding: var(--ff-space-3); border: 1px solid var(--ff-border); border-radius: var(--ff-radius-control); }
+    h2 { font-size: 19px; font-weight: 600; margin: 0; color: var(--ff-text); }
+    p { margin: 4px 0 var(--ff-space-4); }
+    ul { list-style: none; margin: 0 0 var(--ff-space-4); padding: 0; display: grid; gap: var(--ff-space-2); max-height: 50vh; overflow: auto; }
+    li { display: flex; align-items: center; gap: var(--ff-space-3); padding: var(--ff-space-3); border: 1px solid var(--ff-border); border-radius: var(--ff-radius-control); background: var(--ff-surface); }
     li mat-icon { color: var(--ff-primary); }
-    .rejected { border-color: color-mix(in srgb, var(--ff-warn) 40%, white); background: #fffafa; }
+    .rejected { border-color: var(--ff-status-failed-line); background: var(--ff-danger-soft); }
     .rejected mat-icon { color: var(--ff-warn); }
     .text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-    .reason { font-size: 13px; color: #8e1c1c; }
+    .reason { font-size: 13px; color: var(--ff-warn); }
     .small { font-size: 13px; }
-    .done { display: flex; align-items: center; gap: 8px; padding: var(--ff-space-3); border-radius: var(--ff-radius-control); background: var(--ff-success-soft); color: var(--ff-success); margin-bottom: var(--ff-space-3); }
+    .done { display: flex; align-items: center; gap: 8px; padding: var(--ff-space-3); border-radius: var(--ff-radius-control); background: var(--ff-success-soft); color: var(--ff-success); margin-bottom: var(--ff-space-3); font-weight: 500; }
     .actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--ff-space-3); }
-    .actions button { height: 50px; }
+    .actions button { height: 52px; }
   `,
 })
 export class SyncSheet {

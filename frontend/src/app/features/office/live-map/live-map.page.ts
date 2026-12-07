@@ -84,17 +84,17 @@ type PinState = 'working' | 'available' | 'stale' | 'nofix';
     @media (max-width: 959.98px) { .layout { grid-template-columns: 1fr; height: auto; } .map { height: 60vh !important; } }
     .list { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
     .list header { display: flex; align-items: center; gap: 8px; padding: var(--ff-space-4); border-bottom: 1px solid var(--ff-border); }
-    .count { padding: 0 8px; border-radius: 10px; background: var(--ff-primary-soft); color: var(--ff-primary); font-weight: 700; font-size: 13px; }
+    .count { padding: 0 8px; border-radius: 10px; background: var(--ff-primary-soft); color: var(--ff-primary-ink); font-weight: 600; font-size: 13px; }
     .list ul { list-style: none; margin: 0; padding: var(--ff-space-2); overflow: auto; flex: 1; }
     .person { display: flex; gap: var(--ff-space-3); width: 100%; padding: var(--ff-space-3); border: 0; border-radius: var(--ff-radius-control); background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
-    .person:hover { background: #fafbfd; }
+    .person:hover { background: var(--ff-surface-hover); }
     .person.selected { background: var(--ff-primary-soft); }
     .text { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
     .small { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .dot, .legend i { flex: 0 0 12px; width: 12px; height: 12px; border-radius: 50%; margin-top: 5px; display: inline-block; }
     [data-state=working] { background: var(--ff-status-started); }
     [data-state=available] { background: var(--ff-status-assigned); }
-    [data-state=stale], [data-state=nofix] { background: #9aa1ad; }
+    [data-state=stale], [data-state=nofix] { background: var(--ff-status-created); }
     .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: var(--ff-space-3) var(--ff-space-4); border-top: 1px solid var(--ff-border); font-size: 12px; color: var(--ff-text-muted); }
     .legend span { display: inline-flex; align-items: center; gap: 6px; } .legend i { margin: 0; }
     .empty { padding: var(--ff-space-5); text-align: center; display: grid; justify-items: center; gap: 4px; }
@@ -103,8 +103,8 @@ type PinState = 'working' | 'available' | 'stale' | 'nofix';
     .pad { padding: var(--ff-space-4); }
     .map-card { position: relative; padding: 0; overflow: hidden; }
     .map { height: 100%; width: 100%; }
-    .trail-note { position: absolute; top: 12px; left: 56px; z-index: 500; display: flex; align-items: center; gap: 6px; padding: 2px 4px 2px 12px;
-                  background: #fff; border-radius: 20px; box-shadow: var(--ff-shadow-card); font-size: 14px; font-weight: 500; }
+    .trail-note { position: absolute; top: 12px; left: 56px; z-index: 500; display: flex; align-items: center; gap: 6px; padding: 2px 4px 2px 12px; border: 1px solid var(--ff-border);
+                  background: var(--ff-surface); border-radius: 999px; box-shadow: var(--ff-shadow-pop); font-size: 14px; font-weight: 500; }
   `,
 })
 export class LiveMapPage implements AfterViewInit, OnDestroy {
@@ -174,7 +174,7 @@ export class LiveMapPage implements AfterViewInit, OnDestroy {
     this.http.get<TrailPoint[]>(`/api/locations/${p.userId}/trail`).subscribe((points) => {
       this.trail?.remove();
       if (points.length > 1 && this.map) {
-        this.trail = L.polyline(points.map((t) => [t.latitude, t.longitude] as L.LatLngTuple), { color: '#3949ab', weight: 4, opacity: 0.7, dashArray: '6 6' }).addTo(this.map);
+        this.trail = L.polyline(points.map((t) => [t.latitude, t.longitude] as L.LatLngTuple), { color: '#766176', weight: 4, opacity: 0.7, dashArray: '6 6' }).addTo(this.map);
       }
     });
   }
@@ -198,7 +198,7 @@ export class LiveMapPage implements AfterViewInit, OnDestroy {
         iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -20],
       });
       const popup = `<strong>${escapeHtml(p.fullName)}</strong><br>${p.jobTitle ? `${escapeHtml(p.jobTitle)} · ${escapeHtml(p.siteName ?? '')}` : 'Available'}`
-        + `<br><span style="color:#5b6474">Seen ${this.agoText(p.recordedAt!)}${p.accuracyM ? ` · ±${Math.round(p.accuracyM)} m` : ''}</span>`;
+        + `<br><span style="color:#79717b">Seen ${this.agoText(p.recordedAt!)}${p.accuracyM ? ` · ±${Math.round(p.accuracyM)} m` : ''}</span>`;
       const existing = this.markers.get(p.userId);
       if (existing) {
         existing.setLatLng([p.latitude, p.longitude]).setIcon(icon).setPopupContent(popup);

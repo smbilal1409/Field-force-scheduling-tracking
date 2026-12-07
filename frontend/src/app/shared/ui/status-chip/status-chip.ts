@@ -15,16 +15,16 @@ import { JobPriority, JobStatus, STATUS_ICONS, STATUS_LABELS } from '../../../co
   `,
   styles: `
     :host { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-    .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 6px; border-radius: 999px;
+    .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 7px; border-radius: 999px;
             font-size: 13px; font-weight: 600; line-height: 22px; white-space: nowrap;
-            color: var(--c); background: color-mix(in srgb, var(--c) 12%, white); }
+            color: var(--ink); background: var(--bg); }
     .chip mat-icon { font-size: 16px; width: 16px; height: 16px; }
-    [data-status=Created] { --c: var(--ff-status-created); }
-    [data-status=Assigned] { --c: var(--ff-status-assigned); }
-    [data-status=Started] { --c: #b45309; }
-    [data-status=Completed] { --c: var(--ff-status-completed); }
-    [data-status=Failed] { --c: var(--ff-status-failed); }
-    .chip--overdue { --c: var(--ff-status-failed); }
+    [data-status=Created] { --ink: var(--ff-status-created-ink); --bg: var(--ff-status-created-bg); }
+    [data-status=Assigned] { --ink: var(--ff-status-assigned-ink); --bg: var(--ff-status-assigned-bg); }
+    [data-status=Started] { --ink: var(--ff-status-started-ink); --bg: var(--ff-status-started-bg); }
+    [data-status=Completed] { --ink: var(--ff-status-completed-ink); --bg: var(--ff-status-completed-bg); }
+    [data-status=Failed] { --ink: var(--ff-status-failed-ink); --bg: var(--ff-status-failed-bg); }
+    .chip--overdue { --ink: var(--ff-status-failed-ink); --bg: transparent; box-shadow: inset 0 0 0 1px var(--ff-status-failed-line); }
   `,
 })
 export class StatusChip {
@@ -40,11 +40,11 @@ export class StatusChip {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<span class="p" [attr.data-p]="priority()">{{ priority() }}</span>`,
   styles: `
-    .p { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 8px; border-radius: 6px; }
-    [data-p=Urgent] { color: #fff; background: var(--ff-status-failed); }
-    [data-p=High] { color: #9a3412; background: #ffedd5; }
-    [data-p=Normal] { color: var(--ff-text-muted); background: #eef0f4; }
-    [data-p=Low] { color: var(--ff-text-muted); background: transparent; border: 1px solid var(--ff-border); }
+    .p { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .02em; padding: 1px 10px; border-radius: 999px; line-height: 20px; }
+    [data-p=Urgent] { color: var(--ff-status-failed-ink); background: var(--ff-status-failed-bg); }
+    [data-p=High] { color: var(--ff-status-started-ink); background: var(--ff-status-started-bg); }
+    [data-p=Normal] { color: var(--ff-status-created-ink); background: var(--ff-bg-2); }
+    [data-p=Low] { color: var(--ff-text-muted); background: transparent; box-shadow: inset 0 0 0 1px var(--ff-border); }
   `,
 })
 export class PriorityBadge {

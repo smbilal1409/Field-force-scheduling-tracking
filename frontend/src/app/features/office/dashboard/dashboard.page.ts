@@ -51,29 +51,26 @@ const REFRESH_MS = 30_000;
     <app-state-view [state]="state()" [error]="error()" (retry)="load()" loadingText="Loading today's figures…">
       @if (data(); as d) {
         <section class="kpis" aria-label="Today at a glance">
-          <a class="ff-card kpi" routerLink="/office/jobs" [queryParams]="{ status: 'Completed', date: d.date }">
-            <span class="kpi__icon" data-c="completed"><mat-icon>check_circle</mat-icon></span>
+          <a class="ff-card kpi kpi--hero" routerLink="/office/jobs" [queryParams]="{ status: 'Completed', date: d.date }">
+            <span class="kpi__head"><span class="kpi__label">Completed today</span><span class="kpi__icon"><mat-icon>check_circle</mat-icon></span></span>
             <span class="kpi__value">{{ d.completedToday }}<small> / {{ d.totalToday }}</small></span>
-            <span class="kpi__label">Completed today</span>
+            <span class="kpi__hint">{{ d.failedToday === 0 ? 'No failed jobs today' : d.failedToday + ' failed today' }}</span>
             <mat-progress-bar mode="determinate" [value]="pct(d.completedToday, d.totalToday)" aria-hidden="true" />
           </a>
           <a class="ff-card kpi" routerLink="/office/jobs" [queryParams]="{ status: 'Started' }">
-            <span class="kpi__icon" data-c="started"><mat-icon>play_circle</mat-icon></span>
+            <span class="kpi__head"><span class="kpi__label">In progress</span><span class="kpi__icon" data-c="started"><mat-icon>play_circle</mat-icon></span></span>
             <span class="kpi__value">{{ d.inProgress }}</span>
-            <span class="kpi__label">In progress</span>
-            <span class="kpi__hint ff-muted">Being worked on right now</span>
+            <span class="kpi__hint">Being worked on right now</span>
           </a>
           <a class="ff-card kpi" [class.kpi--alert]="d.overdue > 0" routerLink="/office/jobs" [queryParams]="{ overdue: true }">
-            <span class="kpi__icon" data-c="overdue"><mat-icon>schedule</mat-icon></span>
+            <span class="kpi__head"><span class="kpi__label">Overdue</span><span class="kpi__icon" data-c="overdue"><mat-icon>schedule</mat-icon></span></span>
             <span class="kpi__value">{{ d.overdue }}</span>
-            <span class="kpi__label">Overdue</span>
-            <span class="kpi__hint ff-muted">Time window passed, not finished</span>
+            <span class="kpi__hint">Time window passed, not finished</span>
           </a>
           <a class="ff-card kpi" [class.kpi--warn]="d.unassigned > 0" routerLink="/office/jobs" [queryParams]="{ unassigned: true }">
-            <span class="kpi__icon" data-c="unassigned"><mat-icon>inbox</mat-icon></span>
+            <span class="kpi__head"><span class="kpi__label">Not assigned yet</span><span class="kpi__icon" data-c="unassigned"><mat-icon>inbox</mat-icon></span></span>
             <span class="kpi__value">{{ d.unassigned }}</span>
-            <span class="kpi__label">Not assigned yet</span>
-            <span class="kpi__hint ff-muted">Today and upcoming</span>
+            <span class="kpi__hint">Today and upcoming</span>
           </a>
         </section>
 
@@ -132,49 +129,61 @@ const REFRESH_MS = 30_000;
   `,
   styles: `
     .welcome { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--ff-space-4); flex-wrap: wrap; margin-bottom: var(--ff-space-5); }
-    .welcome h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
-    .welcome p { margin: var(--ff-space-1) 0 0; }
-    .actions { display: flex; gap: var(--ff-space-2); }
-    .kpis { display: grid; gap: var(--ff-space-4); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: var(--ff-space-5); }
-    .kpi { display: grid; gap: var(--ff-space-1); text-decoration: none; color: inherit; transition: box-shadow .15s, transform .15s; }
-    .kpi:hover { box-shadow: 0 6px 18px rgba(16, 24, 40, .1); transform: translateY(-1px); }
-    .kpi--alert { border-color: color-mix(in srgb, var(--ff-status-failed) 45%, white); background: #fffafa; }
-    .kpi--warn { border-color: #f5c27a; background: #fffcf6; }
-    .kpi__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; margin-bottom: var(--ff-space-2); }
-    .kpi__icon[data-c=completed] { background: var(--ff-success-soft); color: var(--ff-status-completed); }
-    .kpi__icon[data-c=started] { background: #fff3e0; color: #b45309; }
-    .kpi__icon[data-c=overdue] { background: var(--ff-danger-soft); color: var(--ff-status-failed); }
-    .kpi__icon[data-c=unassigned] { background: #eef0f4; color: var(--ff-status-created); }
-    .kpi__value { font-size: 34px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-    .kpi__value small { font-size: 18px; color: var(--ff-text-muted); font-weight: 600; }
-    .kpi__label { font-weight: 600; }
-    .kpi__hint { font-size: 13px; }
-    .kpi mat-progress-bar { margin-top: var(--ff-space-2); border-radius: 4px; }
-    .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--ff-space-4); }
+    .welcome h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+    .welcome p { margin: var(--ff-space-1) 0 0; font-size: 15px; }
+    .actions { display: flex; gap: var(--ff-space-2); flex-wrap: wrap; }
+    .kpis { display: grid; gap: var(--ff-space-4); grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); margin-bottom: var(--ff-space-5); }
+    @media (max-width: 1199.98px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 559.98px) { .kpis { grid-template-columns: 1fr; } }
+    .kpi { display: flex; flex-direction: column; gap: var(--ff-space-1); text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+    .kpi:hover { border-color: var(--ff-border-strong); box-shadow: 0 4px 16px rgba(56, 49, 58, .06); }
+    .kpi__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--ff-space-3); }
+    .kpi__label { font-size: 14px; font-weight: 500; color: var(--ff-text-muted); }
+    .kpi__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--ff-bg-2); color: var(--ff-text-muted); }
+    .kpi__icon mat-icon { font-size: 20px; width: 20px; height: 20px; }
+    .kpi__icon[data-c=started] { color: var(--ff-status-started-ink); }
+    .kpi__icon[data-c=overdue] { color: var(--ff-status-failed-ink); }
+    .kpi__icon[data-c=unassigned] { color: var(--ff-status-created-ink); }
+    .kpi__value { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .kpi__value small { font-size: 18px; color: var(--ff-text-muted); font-weight: 500; }
+    .kpi__hint { font-size: 13px; color: var(--ff-text-muted); }
+    .kpi--alert { border-color: var(--ff-status-failed-line); }
+    .kpi--alert .kpi__value { color: var(--ff-status-failed-ink); }
+    .kpi--warn { border-color: color-mix(in srgb, var(--ff-status-started) 45%, white); }
+    .kpi--warn .kpi__value { color: var(--ff-status-started-ink); }
+    .kpi--hero { background: var(--ff-text); border-color: var(--ff-text); color: #fff; }
+    .kpi--hero:hover { border-color: var(--ff-text); }
+    .kpi--hero .kpi__label, .kpi--hero .kpi__hint, .kpi--hero .kpi__value small { color: #c9c1cb; }
+    .kpi--hero .kpi__icon { background: rgba(255, 255, 255, .08); color: var(--ff-accent); }
+    .kpi mat-progress-bar { margin-top: var(--ff-space-3); border-radius: 999px;
+      --mat-progress-bar-active-indicator-color: var(--ff-accent); --mat-progress-bar-track-color: rgba(255, 255, 255, .12); }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--ff-space-4); }
     @media (max-width: 1023.98px) { .grid { grid-template-columns: 1fr; } }
-    .panel header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--ff-space-3); }
-    .panel h3 { font-size: 17px; font-weight: 600; }
-    .staff, .overdue { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ff-space-3); }
+    .panel header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--ff-space-4); }
+    .panel h3 { font-size: 16px; font-weight: 600; }
+    .staff, .overdue { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
     .staff li { display: flex; gap: var(--ff-space-3); align-items: center; }
-    .avatar { position: relative; display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 50%; background: var(--ff-primary-soft); color: var(--ff-primary); font-weight: 700; font-size: 13px; }
-    .duty { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: #c3c8d2; }
-    .duty--on { background: var(--ff-success); }
+    .avatar { position: relative; display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 50%; background: var(--ff-primary-soft); color: var(--ff-primary-ink); font-weight: 600; font-size: 13px; }
+    .duty { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: var(--ff-border-strong); }
+    .duty--on { background: var(--ff-status-completed); }
     .staff__main { flex: 1; min-width: 0; }
-    .staff__top { display: flex; justify-content: space-between; gap: var(--ff-space-2); }
+    .staff__top { display: flex; justify-content: space-between; gap: var(--ff-space-2); font-size: 14px; }
+    .staff__top strong { font-weight: 600; }
     .small { font-size: 13px; }
-    .bar { display: flex; height: 8px; margin-top: 6px; border-radius: 4px; overflow: hidden; background: #e9ecf2; }
+    .bar { display: flex; gap: 2px; height: 8px; margin-top: 6px; border-radius: 999px; overflow: hidden; background: var(--ff-bg-2); }
     .seg { height: 100%; }
     .seg--done { background: var(--ff-status-completed); }
     .seg--fail { background: var(--ff-status-failed); }
     .seg--now { background: var(--ff-status-started); }
-    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; margin: var(--ff-space-4) 0 0; }
-    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: -6px; }
-    .legend .rest { background: #e9ecf2; }
-    .overdue li { display: flex; justify-content: space-between; align-items: center; gap: var(--ff-space-3); padding-bottom: var(--ff-space-3); border-bottom: 1px solid var(--ff-border); }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 12px; margin: var(--ff-space-4) 0 0; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: -8px; }
+    .legend .rest { background: var(--ff-bg-2); box-shadow: inset 0 0 0 1px var(--ff-border); }
+    .overdue li { display: flex; justify-content: space-between; align-items: center; gap: var(--ff-space-3); padding-bottom: 14px; border-bottom: 1px solid var(--ff-border); }
     .overdue li:last-child { border-bottom: 0; padding-bottom: 0; }
-    .overdue li div { display: flex; flex-direction: column; min-width: 0; }
-    .late { flex: 0 0 auto; padding: 2px 10px; border-radius: 999px; background: var(--ff-danger-soft); color: var(--ff-status-failed); font-size: 13px; font-weight: 600; }
-    .all-good { display: flex; align-items: center; gap: var(--ff-space-2); padding: var(--ff-space-4); border-radius: var(--ff-radius-control); background: var(--ff-success-soft); color: var(--ff-success); font-weight: 500; }
+    .overdue li div { display: flex; flex-direction: column; min-width: 0; font-size: 14px; }
+    .overdue strong { font-weight: 600; }
+    .late { flex: 0 0 auto; padding: 2px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--ff-status-failed-line); color: var(--ff-status-failed-ink); font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .all-good { display: flex; align-items: center; gap: var(--ff-space-2); padding: var(--ff-space-4); border-radius: var(--ff-radius-control); background: var(--ff-success-soft); color: var(--ff-success); font-weight: 500; font-size: 14px; }
     .refresh { font-size: 13px; text-align: right; margin-top: var(--ff-space-4); }
   `,
 })

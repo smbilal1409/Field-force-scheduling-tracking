@@ -119,7 +119,8 @@ const ALL_STATUSES: JobStatus[] = ['Created', 'Assigned', 'Started', 'Completed'
   styleUrl: '../../../shared/ui/list-page.scss',
   styles: `
     .range { width: 250px; } .staff { width: 200px; }
-    .chips { display: flex; gap: var(--ff-space-3); flex-wrap: wrap; padding: var(--ff-space-3) var(--ff-space-5); border-bottom: 1px solid var(--ff-border); }
+    .chips { display: flex; gap: var(--ff-space-3); flex-wrap: wrap; padding: var(--ff-space-3) var(--ff-space-5); border-bottom: 1px solid var(--ff-border); background: var(--ff-surface); }
+    @media (max-width: 759.98px) { .chips { padding: var(--ff-space-3); } .range, .staff { width: 100%; } }
     .when { white-space: nowrap; }
     .title { font-weight: 600; display: flex; align-items: center; gap: var(--ff-space-2); flex-wrap: wrap; }
     .sub { font-size: 14px; }

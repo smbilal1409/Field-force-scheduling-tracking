@@ -7,21 +7,16 @@ description: FieldForce visual language – Material theme, colours, status/prio
 
 The brief marks how the product *feels*: one set of colours, one button style, one way of showing status, readable, thumb-friendly.
 
-## Tokens (`src/styles/_tokens.scss`, exposed as CSS variables)
-- Primary: indigo `#3949AB` · Accent: teal `#00897B` · Warn: `#D32F2F`
-- Surface `#FFFFFF`, background `#F5F7FB`, border `#E3E7EF`, text `#1F2937`, muted text `#5B6474` (≥ 4.5:1 on white)
-- Radius 12px cards, 8px inputs/buttons · Shadow: Material elevation 1 for cards
+## Colours, type, shape → the **plum-theme** skill
+The approved visual theme is **Muted Plum + Soft Mauve + Cream**. Every colour, status tone, radius, shadow,
+font size and component look is defined in `.claude/skills/plum-theme/SKILL.md` and implemented as CSS variables in
+`src/styles/_tokens.scss` (Material overrides in `src/styles.scss`). Never hard-code a colour in a component: use a token.
 - Spacing: 4 / 8 / 12 / 16 / 24 / 32 px only
-- Font: Inter (fallback Roboto, system-ui). Base 16px; body 15–16px; labels 14px minimum; page title 24px/600; section title 18px/600.
+- Font: Inter (fallback Roboto, system-ui). Base 16px.
 
 ## Status & priority – only via shared components
-| Job status | Colour | Icon |
-|---|---|---|
-| Created (unassigned) | grey `#6B7280` | `inbox` |
-| Assigned | blue `#1E88E5` | `person` |
-| Started | amber `#F59E0B` | `play_circle` |
-| Completed | green `#2E7D32` | `check_circle` |
-| Failed | red `#C62828` | `cancel` |
+Job status icons: Created `inbox` · Assigned `person` · Started `play_circle` · Completed `check_circle` · Failed `cancel`
+(colours: `--ff-status-*` / `--ff-status-*-bg` tokens).
 
 `<app-status-chip [status]>` and `<app-priority-badge [priority]>` – never hand-style a status anywhere else. Same colours in the day/week view blocks and map markers.
 

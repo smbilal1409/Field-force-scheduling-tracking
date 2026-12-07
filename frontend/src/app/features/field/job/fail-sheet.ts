@@ -33,7 +33,7 @@ import { MatInputModule } from '@angular/material/input';
   `,
   styles: `
     :host { display: block; padding: var(--ff-space-2) var(--ff-space-1) var(--ff-space-4); }
-    h2 { font-size: 19px; font-weight: 700; margin: 0 0 var(--ff-space-1); }
+    h2 { font-size: 19px; font-weight: 600; margin: 0 0 var(--ff-space-1); }
     p { margin: 0 0 var(--ff-space-3); }
     .reason { width: 100%; margin-top: var(--ff-space-3); }
     .error { color: var(--ff-warn); font-size: 14px; margin: -8px 0 var(--ff-space-2); }

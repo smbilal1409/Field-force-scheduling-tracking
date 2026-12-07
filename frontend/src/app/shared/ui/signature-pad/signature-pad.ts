@@ -24,11 +24,11 @@ import { MatIconModule } from '@angular/material/icon';
     </div>
   `,
   styles: `
-    .pad { position: relative; height: 200px; border: 2px dashed var(--ff-border); border-radius: var(--ff-radius-card); background: #fff; touch-action: none; }
+    .pad { position: relative; height: 200px; border: 2px dashed var(--ff-border-strong); border-radius: var(--ff-radius-card); background: var(--ff-surface); touch-action: none; }
     .pad:not(.pad--empty) { border-style: solid; border-color: var(--ff-primary); }
     canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
-    .hint { position: absolute; inset: 0; display: grid; place-items: center; color: #b7bcc6; font-size: 20px; pointer-events: none; }
-    .line { position: absolute; left: 24px; right: 24px; bottom: 44px; border-bottom: 1px solid #d5d9e1; pointer-events: none; }
+    .hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ff-border-strong); font-size: 20px; pointer-events: none; }
+    .line { position: absolute; left: 24px; right: 24px; bottom: 44px; border-bottom: 1px solid var(--ff-border); pointer-events: none; }
     .bar { display: flex; justify-content: space-between; align-items: center; margin-top: var(--ff-space-1); }
     .small { font-size: 14px; }
   `,

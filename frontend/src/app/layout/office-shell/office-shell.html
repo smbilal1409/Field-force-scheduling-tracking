@@ -6,7 +6,10 @@
     </div>
 
     <mat-nav-list class="nav__list" aria-label="Main navigation">
-      @for (item of navItems(); track item.path) {
+      @for (item of navItems(); track item.path; let i = $index) {
+        @if (i === 0 || navItems()[i - 1].group !== item.group) {
+          <div class="nav__caption" role="presentation">{{ item.group }}</div>
+        }
         <a mat-list-item [routerLink]="item.path" routerLinkActive="active" #rla="routerLinkActive"
            [activated]="rla.isActive" (click)="closeIfCompact()">
           <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>

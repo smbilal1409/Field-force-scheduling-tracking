@@ -113,7 +113,7 @@ type ActiveFilter = 'active' | 'inactive' | 'all';
   styleUrl: '../../../shared/ui/list-page.scss',
   styles: `
     .name { font-weight: 600; color: var(--ff-text); text-decoration: none; }
-    .name:hover { color: var(--ff-primary); text-decoration: underline; }
+    .name:hover { color: var(--ff-primary-ink); text-decoration: underline; text-decoration-color: var(--ff-accent); text-underline-offset: 3px; }
     .sub { font-size: 14px; color: var(--ff-text-muted); max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .inactive { opacity: 0.6; }
   `,

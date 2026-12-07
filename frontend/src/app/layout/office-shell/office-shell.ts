@@ -19,6 +19,7 @@ interface NavItem {
   label: string;
   icon: string;
   path: string;
+  group: string;      // caption shown above the first item of each group
   roles?: UserRole[]; // omitted = every office role
 }
 
@@ -46,13 +47,13 @@ export class OfficeShell implements OnInit {
   );
 
   private readonly allItems: NavItem[] = [
-    { label: 'Dashboard', icon: 'space_dashboard', path: '/office/dashboard' },
-    { label: 'Schedule', icon: 'calendar_month', path: '/office/schedule' },
-    { label: 'Jobs', icon: 'assignment', path: '/office/jobs' },
-    { label: 'Live map', icon: 'map', path: '/office/live-map' },
-    { label: 'Customers', icon: 'business', path: '/office/customers' },
-    { label: 'Sites', icon: 'location_city', path: '/office/sites' },
-    { label: 'Staff', icon: 'groups', path: '/office/staff' },
+    { label: 'Dashboard', icon: 'space_dashboard', path: '/office/dashboard', group: 'Overview' },
+    { label: 'Schedule', icon: 'calendar_month', path: '/office/schedule', group: 'Overview' },
+    { label: 'Jobs', icon: 'assignment', path: '/office/jobs', group: 'Overview' },
+    { label: 'Live map', icon: 'map', path: '/office/live-map', group: 'Overview' },
+    { label: 'Customers', icon: 'business', path: '/office/customers', group: 'Records' },
+    { label: 'Sites', icon: 'location_city', path: '/office/sites', group: 'Records' },
+    { label: 'Staff', icon: 'groups', path: '/office/staff', group: 'Records' },
   ];
 
   protected readonly navItems = computed(() =>

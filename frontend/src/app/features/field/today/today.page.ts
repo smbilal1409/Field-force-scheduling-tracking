@@ -63,7 +63,7 @@ import { FieldJobsApi } from '../field-jobs.api';
   `,
   styles: `
     .hello { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ff-space-2); margin-bottom: var(--ff-space-2); }
-    .hello h2 { font-size: 22px; font-weight: 700; }
+    .hello h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
     .hello p { margin: 2px 0 0; }
     mat-progress-bar { border-radius: 4px; margin-bottom: var(--ff-space-4); }
     .list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ff-space-3); }
@@ -72,14 +72,14 @@ import { FieldJobsApi } from '../field-jobs.api';
       background: var(--ff-surface); border: 1px solid var(--ff-border); box-shadow: var(--ff-shadow-card);
       color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
     }
-    .card:active { transform: scale(.99); background: #fafbfd; }
+    .card:active { transform: scale(.99); background: var(--ff-surface-hover); }
     .card--next { border: 2px solid var(--ff-primary); padding-top: 30px; }
     .card--done { opacity: .65; }
     .next-label { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
-                  border-radius: 10px 0 10px 0; background: var(--ff-primary); color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+                  border-radius: 10px 0 10px 0; background: var(--ff-primary); color: #fff; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
     .next-label mat-icon { font-size: 15px; width: 15px; height: 15px; }
     .card__top { display: flex; justify-content: space-between; align-items: center; gap: var(--ff-space-2); flex-wrap: wrap; }
-    .time { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .time { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
     h3 { font-size: 18px; font-weight: 600; margin: var(--ff-space-2) 0 var(--ff-space-1); }
     .site { display: flex; gap: var(--ff-space-2); margin: 0; color: var(--ff-text-muted); font-size: 15px; line-height: 1.4; }
     .site mat-icon { flex: 0 0 auto; color: var(--ff-primary); }
