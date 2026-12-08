@@ -1,5 +1,6 @@
+import { DatePipe } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -23,11 +24,16 @@ interface NavItem {
   roles?: UserRole[]; // omitted = every office role
 }
 
-/** Layout for planners and administrators: side navigation + top toolbar + page content. */
+const RAIL_KEY = 'ff.office.navRail';
+
+/**
+ * Layout for planners and administrators: side navigation (collapsible to an icon rail, with the account
+ * menu at its foot) + slim top bar (breadcrumb, page title, today's date) + page content.
+ */
 @Component({
   selector: 'app-office-shell',
   imports: [
-    RouterOutlet, RouterLink, RouterLinkActive,
+    DatePipe, RouterOutlet, RouterLink, RouterLinkActive,
     MatSidenavModule, MatToolbarModule, MatListModule, MatIconModule, MatButtonModule, MatMenuModule,
     MatDividerModule, MatTooltipModule,
   ],
@@ -45,6 +51,12 @@ export class OfficeShell implements OnInit {
     inject(BreakpointObserver).observe('(max-width: 1023.98px)').pipe(map((r) => r.matches)),
     { initialValue: false },
   );
+
+  protected readonly today = new Date();
+
+  /** Icon-only sidebar on wide screens; remembered per browser (storage can be blocked, so it is optional). */
+  protected readonly railPref = signal(readRail());
+  protected readonly rail = computed(() => this.railPref() && !this.compact());
 
   private readonly allItems: NavItem[] = [
     { label: 'Dashboard', icon: 'space_dashboard', path: '/office/dashboard', group: 'Overview' },
@@ -83,4 +95,14 @@ export class OfficeShell implements OnInit {
   protected closeIfCompact(): void {
     if (this.compact()) void this.sidenav().close();
   }
+
+  protected toggleRail(): void {
+    const next = !this.railPref();
+    this.railPref.set(next);
+    try { localStorage.setItem(RAIL_KEY, next ? '1' : '0'); } catch { /* storage blocked: keep it for this visit only */ }
+  }
+}
+
+function readRail(): boolean {
+  try { return localStorage.getItem(RAIL_KEY) === '1'; } catch { return false; }
 }
