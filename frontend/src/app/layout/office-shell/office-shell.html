@@ -1,19 +1,46 @@
-<mat-sidenav-container class="shell">
-  <mat-sidenav #drawer class="nav" [mode]="compact() ? 'over' : 'side'" [opened]="!compact()">
-    <div class="nav__brand">
-      <span class="nav__mark"><mat-icon>route</mat-icon></span>
-      <span>FieldForce</span>
-    </div>
+<mat-sidenav-container class="shell" autosize>
+  <mat-sidenav #drawer class="nav" [class.nav--rail]="rail()" [mode]="compact() ? 'over' : 'side'" [opened]="!compact()">
+    <div class="nav__inner">
+      <div class="nav__brand">
+        <span class="nav__mark"><mat-icon>route</mat-icon></span>
+        <span class="nav__name">FieldForce</span>
+      </div>
 
-    <mat-nav-list class="nav__list" aria-label="Main navigation">
-      @for (item of navItems(); track item.path) {
-        <a mat-list-item [routerLink]="item.path" routerLinkActive="active" #rla="routerLinkActive"
-           [activated]="rla.isActive" (click)="closeIfCompact()">
-          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-          <span matListItemTitle>{{ item.label }}</span>
-        </a>
-      }
-    </mat-nav-list>
+      <mat-nav-list class="nav__list" aria-label="Main navigation">
+        @for (item of navItems(); track item.path; let i = $index) {
+          @if (i === 0 || navItems()[i - 1].group !== item.group) {
+            <div class="nav__caption" role="presentation">{{ item.group }}</div>
+          }
+          <a mat-list-item [routerLink]="item.path" routerLinkActive="active" #rla="routerLinkActive"
+             [activated]="rla.isActive" (click)="closeIfCompact()"
+             [matTooltip]="item.label" matTooltipPosition="right" [matTooltipDisabled]="!rail()"
+             [attr.aria-label]="rail() ? item.label : null">
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle class="nav__label">{{ item.label }}</span>
+          </a>
+        }
+      </mat-nav-list>
+
+      <div class="nav__foot">
+        @if (!compact()) {
+          <button type="button" class="nav__collapse" (click)="toggleRail()"
+                  [attr.aria-label]="rail() ? 'Expand menu' : 'Collapse menu'" [attr.aria-expanded]="!rail()"
+                  [matTooltip]="rail() ? 'Expand menu' : ''" matTooltipPosition="right" [matTooltipDisabled]="!rail()">
+            <mat-icon>{{ rail() ? 'last_page' : 'first_page' }}</mat-icon>
+            <span class="nav__label">Collapse menu</span>
+          </button>
+        }
+        <button type="button" class="nav__user" [matMenuTriggerFor]="userMenu" aria-label="Account menu"
+                [matTooltip]="auth.user()?.fullName ?? ''" matTooltipPosition="right" [matTooltipDisabled]="!rail()">
+          <span class="avatar">{{ initials() }}</span>
+          <span class="nav__who">
+            <span class="nav__user-name">{{ auth.user()?.fullName }}</span>
+            <span class="nav__user-role">{{ roleLabel() }}</span>
+          </span>
+          <mat-icon class="nav__more">more_vert</mat-icon>
+        </button>
+      </div>
+    </div>
   </mat-sidenav>
 
   <mat-sidenav-content class="content">
@@ -23,27 +50,18 @@
           <mat-icon>menu</mat-icon>
         </button>
       }
-      <h1 class="toolbar__title">{{ pageTitle() }}</h1>
+      <div class="toolbar__heading">
+        <span class="toolbar__crumb">Office <span aria-hidden="true">/</span> {{ pageTitle() }}</span>
+        <h1 class="toolbar__title">{{ pageTitle() }}</h1>
+      </div>
       <span class="spacer"></span>
 
-      <button class="user" mat-button [matMenuTriggerFor]="userMenu" aria-label="Account menu">
-        <span class="avatar">{{ initials() }}</span>
-        <span class="user__text">
-          <span class="user__name">{{ auth.user()?.fullName }}</span>
-          <span class="user__role">{{ roleLabel() }}</span>
-        </span>
-        <mat-icon>expand_more</mat-icon>
-      </button>
-      <mat-menu #userMenu="matMenu" xPosition="before">
-        <div class="menu-head">
-          <strong>{{ auth.user()?.fullName }}</strong>
-          <span class="ff-muted">{{ auth.user()?.email }}</span>
-        </div>
-        <mat-divider />
-        <button mat-menu-item (click)="auth.logout()">
-          <mat-icon>logout</mat-icon> Sign out
-        </button>
-      </mat-menu>
+      <a class="today-chip" routerLink="/office/schedule" matTooltip="Open today's schedule">
+        <mat-icon>today</mat-icon>{{ today | date: 'EEE d MMM' }}
+      </a>
+      @if (compact()) {
+        <button type="button" class="avatar avatar--btn" [matMenuTriggerFor]="userMenu" aria-label="Account menu">{{ initials() }}</button>
+      }
     </mat-toolbar>
 
     <main class="page">
@@ -51,3 +69,14 @@
     </main>
   </mat-sidenav-content>
 </mat-sidenav-container>
+
+<mat-menu #userMenu="matMenu" xPosition="after" yPosition="above">
+  <div class="menu-head">
+    <strong>{{ auth.user()?.fullName }}</strong>
+    <span class="ff-muted">{{ auth.user()?.email }}</span>
+  </div>
+  <mat-divider />
+  <button mat-menu-item (click)="auth.logout()">
+    <mat-icon>logout</mat-icon> Sign out
+  </button>
+</mat-menu>

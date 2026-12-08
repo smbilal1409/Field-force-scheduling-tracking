@@ -48,10 +48,13 @@ export type LoadState = 'loading' | 'ready' | 'error';
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: var(--ff-space-2); padding: var(--ff-space-6) var(--ff-space-4); text-align: center; min-height: 220px;
     }
-    .sv h3 { font-size: 18px; font-weight: 600; }
-    .sv p { margin: 0 0 var(--ff-space-2); max-width: 420px; }
-    .sv__icon { font-size: 48px; width: 48px; height: 48px; color: var(--ff-text-muted); }
-    .sv__icon--error { color: var(--ff-warn); }
+    .sv h3 { font-size: 17px; font-weight: 600; color: var(--ff-text); }
+    .sv p { margin: 0 0 var(--ff-space-2); max-width: 420px; font-size: 15px; }
+    .sv__icon {
+      box-sizing: content-box; font-size: 28px; width: 28px; height: 28px; padding: 14px; margin-bottom: var(--ff-space-1);
+      border-radius: 50%; background: var(--ff-bg-2); color: var(--ff-text-muted);
+    }
+    .sv__icon--error { background: var(--ff-danger-soft); color: var(--ff-warn); }
   `,
 })
 export class StateView {

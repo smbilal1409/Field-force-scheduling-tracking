@@ -12,6 +12,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 
 interface DemoAccount {
   label: string;
+  hint: string;
   email: string;
   icon: string;
 }
@@ -44,13 +45,17 @@ export class LoginPage {
   protected readonly errorBanner = signal<string | null>(null);
 
   protected readonly demoAccounts: DemoAccount[] = [
-    { label: 'Administrator', email: 'admin@fieldforce.local', icon: 'admin_panel_settings' },
-    { label: 'Planner', email: 'planner@fieldforce.local', icon: 'event_note' },
-    { label: 'Field staff', email: 'staff1@fieldforce.local', icon: 'engineering' },
+    { label: 'Planner', hint: 'Plan & assign jobs', email: 'planner@fieldforce.local', icon: 'event_note' },
+    { label: 'Admin', hint: 'Staff & records', email: 'admin@fieldforce.local', icon: 'admin_panel_settings' },
+    { label: 'Field staff', hint: "Today's jobs", email: 'staff1@fieldforce.local', icon: 'engineering' },
   ];
+  /** The demo card the user picked (highlighted). The password is filled in but never shown as text on the page. */
+  protected readonly selectedDemo = signal<string | null>(null);
 
   protected useDemo(account: DemoAccount): void {
     this.form.setValue({ email: account.email, password: 'Demo@123' });
+    this.hidePassword.set(true);
+    this.selectedDemo.set(account.email);
     this.errorBanner.set(null);
   }
 

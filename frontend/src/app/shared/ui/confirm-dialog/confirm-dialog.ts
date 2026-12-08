@@ -33,7 +33,7 @@ export interface ConfirmData {
   styles: `
     .title { display: flex; align-items: center; gap: var(--ff-space-2); }
     .warn { color: var(--ff-warn); }
-    .message { margin: 0; color: var(--ff-text); line-height: 1.5; }
+    .message { margin: 0; color: var(--ff-text); line-height: 1.55; }
     .danger { --mat-button-filled-container-color: var(--ff-warn); --mat-button-filled-label-text-color: #fff; }
   `,
 })

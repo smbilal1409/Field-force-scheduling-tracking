@@ -16,8 +16,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   styles: `
     .ph { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--ff-space-4);
           flex-wrap: wrap; margin-bottom: var(--ff-space-5); }
-    h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
-    p { margin: var(--ff-space-1) 0 0; }
+    h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; color: var(--ff-text); }
+    p { margin: var(--ff-space-1) 0 0; font-size: 15px; }
     .ph__actions { display: flex; gap: var(--ff-space-2); flex-wrap: wrap; }
   `,
 })

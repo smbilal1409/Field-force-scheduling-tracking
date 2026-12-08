@@ -72,13 +72,13 @@ interface Candidate {
     .list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ff-space-1); max-height: 52vh; overflow: auto; }
     li { display: flex; align-items: center; gap: var(--ff-space-3); padding: var(--ff-space-3); min-height: 56px;
          border: 1px solid var(--ff-border); border-radius: var(--ff-radius-control); cursor: pointer; }
-    li:hover { background: #fafbfd; }
-    li.selected { border-color: var(--ff-primary); background: var(--ff-primary-soft); }
+    li:hover { background: var(--ff-surface-hover); }
+    li.selected { border-color: var(--ff-accent); background: var(--ff-primary-soft); }
     li:focus-visible { outline: 3px solid color-mix(in srgb, var(--ff-primary) 45%, transparent); }
-    .avatar { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--ff-primary-soft); color: var(--ff-primary); font-weight: 700; font-size: 13px; }
+    .avatar { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--ff-primary-soft); color: var(--ff-primary-ink); font-weight: 600; font-size: 13px; }
     .text { display: flex; flex-direction: column; flex: 1; line-height: 1.35; }
     .small { font-size: 13px; }
-    .clash { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #b45309; font-weight: 500; }
+    .clash { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ff-caution); font-weight: 500; }
     .clash mat-icon { font-size: 16px; width: 16px; height: 16px; }
     .tick { color: var(--ff-primary); }
   `,

@@ -136,7 +136,7 @@ function windowOrder(group: AbstractControl): ValidationErrors | null {
     .priority { display: flex; align-items: center; gap: var(--ff-space-3); margin: 0 0 var(--ff-space-4); flex-wrap: wrap; }
     .label { font-size: 14px; color: var(--ff-text-muted); font-weight: 500; }
     .inline-error { color: var(--ff-warn); font-size: 13px; margin: -12px 0 var(--ff-space-2); }
-    .banner { display: flex; gap: var(--ff-space-2); align-items: center; padding: var(--ff-space-3); border-radius: var(--ff-radius-control); background: var(--ff-danger-soft); color: #8e1c1c; }
+    .banner { display: flex; gap: var(--ff-space-2); align-items: center; padding: var(--ff-space-3); border-radius: var(--ff-radius-control); background: var(--ff-danger-soft); color: var(--ff-warn); }
     .submit { min-width: 128px; } .submit mat-spinner { margin: 0 auto; }
   `,
 })

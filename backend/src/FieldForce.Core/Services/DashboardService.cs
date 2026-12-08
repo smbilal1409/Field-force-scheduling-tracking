@@ -12,8 +12,9 @@ public sealed class DashboardService(IDashboardRepository dashboard, ICompanyClo
     public async Task<DashboardSummaryDto> GetSummaryAsync(DateOnly? date)
     {
         var day = date ?? clock.Today;
-        var (c, staff, overdue) = await dashboard.GetAsync(day, clock.Today, clock.NowTime);
+        var d = await dashboard.GetAsync(day, clock.Today, clock.NowTime);
+        var c = d.Counts;
         return new DashboardSummaryDto(day, c.TotalToday, c.CompletedToday, c.FailedToday, c.InProgress, c.Overdue,
-            c.Unassigned, c.OnDuty, staff, overdue);
+            c.Unassigned, c.OnDuty, d.Staff, d.Overdue, d.Unassigned, d.Records);
     }
 }

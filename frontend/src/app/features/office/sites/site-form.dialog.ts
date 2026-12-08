@@ -103,7 +103,7 @@ export interface SiteFormData {
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ff-space-3); }
     mat-form-field { width: 100%; }
     .warn { color: var(--ff-warn); }
-    .banner { display: flex; gap: var(--ff-space-2); align-items: center; padding: var(--ff-space-3); border-radius: var(--ff-radius-control); background: var(--ff-danger-soft); color: #8e1c1c; }
+    .banner { display: flex; gap: var(--ff-space-2); align-items: center; padding: var(--ff-space-3); border-radius: var(--ff-radius-control); background: var(--ff-danger-soft); color: var(--ff-warn); }
     .submit { min-width: 120px; } .submit mat-spinner { margin: 0 auto; }
   `,
 })

@@ -102,18 +102,18 @@ import { FailSheet } from './fail-sheet';
     .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--ff-primary); font-weight: 600; text-decoration: none; }
     .head { margin: var(--ff-space-1) 0 var(--ff-space-4); }
     .badges { display: flex; gap: var(--ff-space-2); align-items: center; flex-wrap: wrap; }
-    .head h2 { font-size: 24px; font-weight: 700; margin: var(--ff-space-2) 0 var(--ff-space-1); line-height: 1.25; }
+    .head h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: var(--ff-space-2) 0 var(--ff-space-1); line-height: 1.25; }
     .when { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .banner { display: flex; gap: var(--ff-space-2); align-items: flex-start; padding: var(--ff-space-3) var(--ff-space-4); border-radius: var(--ff-radius-card); margin-bottom: var(--ff-space-3); }
     .banner--ok { background: var(--ff-success-soft); color: var(--ff-success); }
-    .banner--fail { background: var(--ff-danger-soft); color: #8e1c1c; }
-    .banner--info { background: #fff7e6; color: #8a5300; }
-    .banner--sync { background: #e3f2fd; color: #0d47a1; }
+    .banner--fail { background: var(--ff-danger-soft); color: var(--ff-warn); }
+    .banner--info { background: var(--ff-caution-soft); color: var(--ff-caution); }
+    .banner--sync { background: var(--ff-status-assigned-bg); color: var(--ff-status-assigned-ink); }
     .block { margin-bottom: var(--ff-space-3); padding: var(--ff-space-4); display: grid; gap: var(--ff-space-2); }
     h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ff-text-muted); margin: 0; }
     .big { font-size: 17px; margin: 0; }
     .block p { margin: 0; }
-    .note { display: flex; gap: 6px; align-items: flex-start; padding: var(--ff-space-2) var(--ff-space-3); background: #fff7e6; color: #8a5300; border-radius: var(--ff-radius-control); font-size: 15px; }
+    .note { display: flex; gap: 6px; align-items: flex-start; padding: var(--ff-space-2) var(--ff-space-3); background: var(--ff-caution-soft); color: var(--ff-caution); border-radius: var(--ff-radius-control); font-size: 15px; }
     .note mat-icon { font-size: 18px; width: 18px; height: 18px; margin-top: 2px; }
     .desc { white-space: pre-line; font-size: 16px; line-height: 1.5; }
     .wide { width: 100%; height: 48px; font-size: 16px; }
@@ -121,7 +121,7 @@ import { FailSheet } from './fail-sheet';
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
       display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--ff-space-3);
       padding: var(--ff-space-3) var(--ff-space-4) calc(var(--ff-space-3) + env(safe-area-inset-bottom));
-      background: var(--ff-surface); border-top: 1px solid var(--ff-border); box-shadow: 0 -4px 16px rgba(16, 24, 40, .08);
+      background: var(--ff-surface); border-top: 1px solid var(--ff-border); box-shadow: 0 -4px 16px rgba(56, 49, 58, .06);
     }
     .actionbar:has(> :only-child) { grid-template-columns: 1fr; }
     .actionbar button { height: 54px; font-size: 17px; font-weight: 600; }

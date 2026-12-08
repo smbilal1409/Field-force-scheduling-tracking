@@ -2,12 +2,13 @@
 @use './styles/tokens';
 
 // ---------- Angular Material theme (Material 3) ----------
+// Theme: Muted Plum + Soft Mauve + Cream (.claude/skills/plum-theme/SKILL.md)
 html {
   color-scheme: light;
   @include mat.theme((
     color: (
-      primary: mat.$blue-palette,
-      tertiary: mat.$cyan-palette,
+      primary: mat.$violet-palette,
+      tertiary: mat.$magenta-palette,
     ),
     typography: (
       plain-family: 'Inter, Roboto, sans-serif',
@@ -16,17 +17,129 @@ html {
     density: 0,
   ));
 
-  // pull the Material system colours onto our brand tokens so every component matches
+  // pull the Material system colours onto our tokens so every component matches
   @include mat.theme-overrides((
-    primary: #3949ab,
+    primary: #766176,
     on-primary: #ffffff,
-    primary-container: #e8eaf6,
-    on-primary-container: #1a237e,
-    tertiary: #00897b,
-    error: #d32f2f,
+    primary-container: #f1eaf0,
+    on-primary-container: #5a475a,
+    secondary: #766176,
+    on-secondary: #ffffff,
+    secondary-container: #f1eaf0,
+    on-secondary-container: #5a475a,
+    tertiary: #766176,
+    tertiary-container: #eee8ed,
+    on-tertiary-container: #5a475a,
+    error: #9a3f33,
+    on-error: #ffffff,
+    error-container: #f6e2dd,
+    on-error-container: #9a3f33,
+    background: #f7f3ef,
+    on-background: #38313a,
     surface: #ffffff,
-    background: #f5f7fb,
+    on-surface: #38313a,
+    on-surface-variant: #79717b,
+    surface-container-lowest: #ffffff,
+    surface-container-low: #fcfaf9,
+    surface-container: #ffffff,
+    surface-container-high: #ffffff,
+    surface-container-highest: #eee8ed,
+    surface-variant: #eee8ed,
+    outline: #d9cfd8,
+    outline-variant: #e6dee6,
+    inverse-surface: #38313a,
+    inverse-on-surface: #ffffff,
+    inverse-primary: #c8b5c5,
   ));
+
+  // ---------- component shapes and details (one look everywhere) ----------
+  // buttons: 10px radius, 40px tall, semibold label
+  --mat-button-filled-container-shape: 10px;
+  --mat-button-outlined-container-shape: 10px;
+  --mat-button-text-container-shape: 10px;
+  --mat-button-protected-container-shape: 10px;
+  --mat-button-tonal-container-shape: 10px;
+  --mat-button-filled-label-text-weight: 600;
+  --mat-button-outlined-label-text-weight: 600;
+  --mat-button-text-label-text-weight: 600;
+  --mat-button-outlined-outline-color: #e6dee6;
+  --mat-button-outlined-label-text-color: #38313a;
+  --mat-icon-button-state-layer-color: #38313a;
+
+  // form fields: outlined, 10px radius, soft border, plum focus
+  --mat-form-field-outlined-container-shape: 10px;
+  --mat-form-field-outlined-outline-color: #d9cfd8;
+  --mat-form-field-outlined-hover-outline-color: #c2b6c1;
+  --mat-form-field-outlined-focus-outline-color: #766176;
+  --mat-form-field-outlined-label-text-color: #79717b;
+  --mat-form-field-outlined-focus-label-text-color: #5a475a;
+  --mat-form-field-outlined-error-outline-color: #9a3f33;
+  --mat-form-field-outlined-error-label-text-color: #9a3f33;
+  --mat-form-field-error-text-color: #9a3f33;
+  --mat-form-field-container-text-size: 15px;
+  --mat-form-field-outlined-container-color: #ffffff;
+  --mat-form-field-filled-container-color: #ffffff;
+  --mat-select-panel-background-color: #ffffff;
+
+  // dialogs, menus, cards
+  --mat-dialog-container-shape: 16px;
+  --mat-dialog-container-color: #ffffff;
+  --mat-dialog-subhead-color: #38313a;
+  --mat-dialog-subhead-weight: 600;
+  --mat-dialog-supporting-text-color: #38313a;
+  --mat-menu-container-shape: 12px;
+  --mat-menu-container-color: #ffffff;
+  --mat-select-container-elevation-shadow: 0 12px 32px rgba(56, 49, 58, 0.12);
+  --mat-menu-container-elevation-shadow: 0 12px 32px rgba(56, 49, 58, 0.12);
+  --mat-datepicker-calendar-container-shape: 16px;
+  --mat-datepicker-calendar-container-background-color: #ffffff;
+  --mat-bottom-sheet-container-shape: 20px;
+  --mat-bottom-sheet-container-background-color: #ffffff;
+  --mat-card-elevated-container-shape: 16px;
+  --mat-card-outlined-container-shape: 16px;
+
+  // tables & paginator
+  --mat-table-background-color: #ffffff;
+  --mat-table-header-headline-color: #79717b;
+  --mat-table-row-item-label-text-color: #38313a;
+  --mat-table-row-item-outline-color: #e6dee6;
+  --mat-paginator-container-background-color: #ffffff;
+  --mat-paginator-container-text-color: #79717b;
+
+  // chips: pills, quiet unselected, plum-soft selected
+  --mat-chip-container-shape-radius: 999px;
+  --mat-chip-outline-color: #e6dee6;
+  --mat-chip-label-text-color: #38313a;
+  --mat-chip-elevated-selected-container-color: #f1eaf0;
+  --mat-chip-flat-selected-container-color: #f1eaf0;
+  --mat-chip-selected-label-text-color: #5a475a;
+  --mat-chip-selected-trailing-icon-color: #5a475a;
+  --mat-chip-with-icon-selected-icon-color: #5a475a;
+
+  // button toggles (schedule day/week switch)
+  --mat-button-toggle-shape: 10px;
+  --mat-button-toggle-divider-color: #e6dee6;
+  --mat-button-toggle-background-color: #ffffff;
+  --mat-button-toggle-text-color: #38313a;
+  --mat-button-toggle-selected-state-background-color: #f1eaf0;
+  --mat-button-toggle-selected-state-text-color: #5a475a;
+  --mat-button-toggle-label-text-weight: 500;
+
+  // list (side navigation) and toggles
+  --mat-list-active-indicator-color: #f1eaf0;
+  --mat-list-active-indicator-shape: 10px;
+  --mat-list-list-item-label-text-color: #4f4651;
+  --mat-list-list-item-leading-icon-color: #79717b;
+  --mat-list-list-item-hover-label-text-color: #38313a;
+  --mat-slide-toggle-selected-track-color: #766176;
+  --mat-slide-toggle-selected-hover-track-color: #634f63;
+  --mat-slide-toggle-selected-focus-track-color: #634f63;
+  --mat-progress-bar-active-indicator-color: #766176;
+  --mat-progress-bar-track-color: #eee8ed;
+  --mat-progress-spinner-active-indicator-color: #766176;
+  --mat-divider-color: #e6dee6;
+  --mat-tooltip-container-color: #38313a;
+  --mat-tooltip-supporting-text-color: #ffffff;
 }
 
 // ---------- base ----------
@@ -61,8 +174,21 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--ff-primary) 45%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--ff-primary) 35%, transparent);
   outline-offset: 2px;
+}
+
+::selection {
+  background: var(--ff-accent);
+  color: var(--ff-text);
+}
+
+// secondary buttons (mat-stroked-button) sit on white with a soft border
+.mat-mdc-outlined-button:not(:disabled) {
+  background: var(--ff-surface);
+}
+.mat-mdc-outlined-button:not(:disabled):hover {
+  background: var(--ff-bg-2);
 }
 
 // ---------- small utility classes used across pages ----------
@@ -72,6 +198,9 @@ a {
   border-radius: var(--ff-radius-card);
   box-shadow: var(--ff-shadow-card);
   padding: var(--ff-space-5);
+}
+@media (max-width: 599.98px) {
+  .ff-card { padding: var(--ff-space-4); }
 }
 
 .ff-muted {
@@ -85,15 +214,16 @@ a {
 }
 
 // ---------- snackbars (NotificationService) ----------
-.ff-snack-success {
-  --mat-snack-bar-container-color: #1b5e20;
-  --mat-snack-bar-supporting-text-color: #fff;
-  --mat-snack-bar-button-color: #c8e6c9;
-}
+.ff-snack-success,
 .ff-snack-error {
-  --mat-snack-bar-container-color: #b71c1c;
+  --mat-snack-bar-container-color: var(--ff-text);
   --mat-snack-bar-supporting-text-color: #fff;
-  --mat-snack-bar-button-color: #ffcdd2;
+  --mat-snack-bar-container-shape: 12px;
+}
+.ff-snack-success { --mat-snack-bar-button-color: #d9c9d6; }
+.ff-snack-error {
+  --mat-snack-bar-container-color: #7d3a30;
+  --mat-snack-bar-button-color: #f6e2dd;
 }
 
 // ---------- pills used in tables ----------
@@ -103,10 +233,10 @@ a {
   font-size: 13px; font-weight: 600; line-height: 22px; white-space: nowrap;
 }
 .ff-pill--success { background: var(--ff-success-soft); color: var(--ff-success); }
-.ff-pill--muted { background: #eef0f4; color: var(--ff-text-muted); }
-.ff-pill--primary { background: var(--ff-primary-soft); color: var(--ff-primary); }
-.ff-pill--accent { background: #e0f2f1; color: #00695c; }
-.ff-pill--warn { background: #fff3e0; color: #b45309; }
+.ff-pill--muted { background: var(--ff-bg-2); color: var(--ff-status-created-ink); }
+.ff-pill--primary { background: var(--ff-primary-soft); color: var(--ff-primary-ink); }
+.ff-pill--accent { background: var(--ff-status-assigned-bg); color: var(--ff-status-assigned-ink); }
+.ff-pill--warn { background: var(--ff-caution-soft); color: var(--ff-caution); }
 
 // ---------- map pins (shared/map/map.utils.ts) ----------
 .ff-pin-wrap { background: none; border: none; }
@@ -114,11 +244,12 @@ a {
   position: relative; display: grid; place-items: center;
   width: 30px; height: 30px; border-radius: 50% 50% 50% 0;
   background: var(--pin, var(--ff-primary)); transform: rotate(-45deg);
-  border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  border: 2px solid #fff; box-shadow: 0 2px 6px rgba(56, 49, 58, 0.35);
 }
 .ff-pin__label { transform: rotate(45deg); color: #fff; font: 700 11px/1 var(--ff-font); }
 .leaflet-container { font-family: var(--ff-font); border-radius: var(--ff-radius-control); }
-.leaflet-popup-content { margin: 10px 12px; font-size: 14px; line-height: 1.4; }
+.leaflet-popup-content { margin: 10px 12px; font-size: 14px; line-height: 1.4; color: var(--ff-text); }
+.leaflet-popup-content-wrapper { border-radius: 12px; box-shadow: var(--ff-shadow-pop); }
 
 // ---------- side panel dialogs (job detail) ----------
 .ff-side-panel .mat-mdc-dialog-surface { border-radius: 0 !important; }
@@ -127,8 +258,8 @@ a {
 // ---------- live map staff markers ----------
 .ff-staff-pin {
   display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
-  color: #fff; font: 700 13px/1 var(--ff-font); background: var(--ff-status-assigned);
+  border: 3px solid #fff; box-shadow: 0 2px 8px rgba(56, 49, 58, .35);
+  color: #fff; font: 700 13px/1 var(--ff-font); background: var(--ff-primary);
 }
 .ff-staff-pin[data-state=working] { background: var(--ff-status-started); }
-.ff-staff-pin[data-state=stale] { background: #9aa1ad; }
+.ff-staff-pin[data-state=stale] { background: var(--ff-status-created); }

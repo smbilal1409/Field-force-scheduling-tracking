@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Redesign Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p: #766176; --p-ink: #5A475A; --p-soft: #F1EAF0; --mauve: #C8B5C5;
+  --bg: #F7F3EF; --bg2: #EEE8ED; --text: #38313A; --muted: #79717B; --border: #E6DEE6; --border-strong: #D9CFD8;
+  --done: #8FA388;
+  --shadow: 0 1px 2px rgba(41,47,45,.04), 0 2px 8px rgba(41,47,45,.04);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #E9E3E8; color: var(--text); font: 15px/1.45 Inter, Roboto, system-ui, sans-serif; }
+h1,h2,h3,p { margin: 0; }
+.ms { font-family: 'Material Symbols Outlined'; font-size: 20px; line-height: 1; display: inline-block; vertical-align: middle; font-feature-settings: 'liga'; -webkit-font-feature-settings: 'liga'; white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* preview chrome */
+.top { position: sticky; top: 0; z-index: 20; background: var(--text); color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.top h1 { font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.top h1 .ms { color: var(--mauve); }
+.opts { display: flex; flex-wrap: wrap; gap: 4px; }
+.opt { border: 0; background: transparent; color: #CFC6D0; font: 500 14px Inter, sans-serif; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.opt:hover { color: #fff; background: rgba(255,255,255,.08); }
+.opt[aria-pressed=true] { background: #fff; color: var(--text); }
+.wrap { max-width: 1600px; margin: 0 auto; padding: 20px 16px 48px; }
+.intro { color: var(--muted); font-size: 14px; max-width: 900px; margin-bottom: 16px; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+@media (max-width: 1100px) { .stage { grid-template-columns: 1fr; } }
+.fit { position: relative; width: 100%; overflow: hidden; border-radius: 14px; box-shadow: 0 12px 32px rgba(41,47,45,.14); background: var(--bg); }
+.canvas { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; transform-origin: 0 0; }
+.notes { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; font-size: 13.5px; position: sticky; top: 72px; }
+.notes h2 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.notes ul { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 6px; }
+.notes .tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--p-ink); background: var(--p-soft); border-radius: 999px; padding: 1px 8px; }
+.notes .kept { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--border); padding-top: 12px; }
+
+/* page */
+.lg { display: grid; grid-template-columns: 40% 60%; height: 100%; }
+.left { background: var(--bg2); border-right: 1px solid var(--border); padding: 44px 48px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; position: relative; z-index: 1; }
+.mark { width: 36px; height: 36px; border-radius: 10px; background: var(--p); color: #fff; display: grid; place-items: center; }
+.left h2 { font-size: 32px; line-height: 1.18; font-weight: 600; letter-spacing: -.02em; position: relative; z-index: 1; }
+.left .sub { color: var(--muted); font-size: 15.5px; margin-top: 12px; max-width: 400px; position: relative; z-index: 1; }
+
+/* LA steps */
+.steps { list-style: none; margin: 40px 0 0; padding: 0; position: relative; display: grid; gap: 28px; }
+.steps::before { content: ''; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 2px; background: var(--mauve); border-radius: 2px; }
+.steps li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; position: relative; }
+.steps .ic { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 2px solid var(--mauve); color: var(--p); display: grid; place-items: center; }
+.steps b { display: block; font-size: 16px; font-weight: 600; }
+.steps b small { font-size: 12px; font-weight: 600; color: var(--p); letter-spacing: .06em; text-transform: uppercase; margin-right: 6px; }
+.steps span { color: var(--muted); font-size: 14.5px; }
+
+/* LB illustration */
+.illu { position: absolute; left: 0; right: 0; bottom: 0; height: 430px; }
+
+/* LC minimal */
+.dots { position: absolute; left: 0; right: 0; bottom: 0; height: 52%; background-image: radial-gradient(rgba(200,181,197,.55) 1.6px, transparent 1.7px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
+.bigmark { width: 64px; height: 64px; border-radius: 18px; background: var(--p); color: #fff; display: grid; place-items: center; margin-bottom: 18px; position: relative; z-index: 1; }
+.bigmark .ms { font-size: 34px; }
+
+/* right card – approved */
+.right { display: grid; place-items: center; background: var(--bg); }
+.card { width: 440px; background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 32px; }
+.card h1 { font-size: 26px; font-weight: 600; }
+.muted { color: var(--muted); }
+.or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; margin: 18px 0 2px; }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 4px; }
+.role { border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
+.role .ms { color: var(--p); font-size: 22px; }
+.role small { font-weight: 500; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+.role.on { border-color: var(--p); background: var(--p-soft); }
+.field { height: 52px; border: 1px solid #DDD3DC; border-radius: 10px; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: var(--muted); margin-top: 14px; }
+.field.focus { border: 2px solid var(--p); color: var(--text); }
+.spacer { flex: 1; }
+.btn { display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 18px; border-radius: 10px; background: var(--p); color: #fff; font-weight: 600; }
+.foot { margin-top: 18px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.foot i { width: 8px; height: 8px; border-radius: 50%; background: var(--done); display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><span class="ms">login</span> FieldForce · Login redesign</h1>
+  <div class="opts" role="group" aria-label="Left panel option">
+    <button class="opt" data-o="la" aria-pressed="true">Option A · Steps</button>
+    <button class="opt" data-o="lb" aria-pressed="false">Option B · Route drawing</button>
+    <button class="opt" data-o="lc" aria-pressed="false">Option C · Minimal</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="intro">Right side (Welcome back card) aapki pasand ke mutabiq <b>wahi</b> hai. Left side ke liye 3 options hain – upar buttons se badal kar dekhein. Teeda card aur Ali Raza / Sana Khan wali list hata di hai, left panel chhota (40%) kar diya hai, aur "DI-322 · Project 3" aur demo password page se hat gaye hain.</p>
+  <div class="stage">
+    <div class="fit"><div class="canvas">
+      <div class="lg">
+        <!-- LEFT: option A -->
+        <aside class="left" data-left="la">
+          <div class="brand"><span class="mark"><span class="ms">route</span></span>FieldForce</div>
+          <div style="margin-top:auto;margin-bottom:auto">
+            <h2>Plan the day.<br>Track the field.<br>Finish the job.</h2>
+            <ul class="steps">
+              <li><span class="ic"><span class="ms">calendar_month</span></span><div><b><small>01</small>Plan</b><span>Build day and week schedules for every engineer</span></div></li>
+              <li><span class="ic"><span class="ms">location_on</span></span><div><b><small>02</small>Track</b><span>See who is on duty on the live map</span></div></li>
+              <li><span class="ic"><span class="ms">task_alt</span></span><div><b><small>03</small>Report</b><span>Photos and customer signatures, even offline</span></div></li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- LEFT: option B -->
+        <aside class="left" data-left="lb" hidden>
+          <div class="brand"><span class="mark"><span class="ms">route</span></span>FieldForce</div>
+          <h2 style="margin-top:56px">From the office<br>to every site.</h2>
+          <p class="sub">Schedule jobs, follow your field team and collect signed reports – in one place.</p>
+          <svg class="illu" viewBox="0 0 512 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <path d="M-20 360 C 80 330, 90 230, 170 220 S 300 270, 340 190 S 430 80, 540 70" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+            <path d="M-20 360 C 80 330, 90 230, 170 220 S 300 270, 340 190 S 430 80, 540 70" fill="none" stroke="#C8B5C5" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <g transform="translate(84 300)">
+              <path d="M0 -38 a16 16 0 0 1 16 16 c0 14 -16 30 -16 30 s-16 -16 -16 -30 a16 16 0 0 1 16 -16z" fill="#38313A"/>
+              <circle cy="-22" r="6" fill="#fff"/>
+              <rect x="-34" y="14" width="68" height="26" rx="13" fill="#fff" stroke="#E6DEE6"/>
+              <text y="31" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#38313A">Office</text>
+            </g>
+            <g transform="translate(250 246)">
+              <path d="M0 -38 a16 16 0 0 1 16 16 c0 14 -16 30 -16 30 s-16 -16 -16 -30 a16 16 0 0 1 16 -16z" fill="#C8B5C5"/>
+              <circle cy="-22" r="6" fill="#fff"/>
+              <rect x="-28" y="14" width="56" height="26" rx="13" fill="#fff" stroke="#E6DEE6"/>
+              <text y="31" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#38313A">Site</text>
+            </g>
+            <g transform="translate(410 120)">
+              <path d="M0 -38 a16 16 0 0 1 16 16 c0 14 -16 30 -16 30 s-16 -16 -16 -30 a16 16 0 0 1 16 -16z" fill="#766176"/>
+              <path d="M-6 -22 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="-30" y="14" width="60" height="26" rx="13" fill="#fff" stroke="#E6DEE6"/>
+              <text y="31" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#38313A">Done</text>
+            </g>
+          </svg>
+        </aside>
+
+        <!-- LEFT: option C -->
+        <aside class="left" data-left="lc" hidden>
+          <div style="margin-top:96px">
+            <div class="bigmark"><span class="ms">route</span></div>
+            <h2>FieldForce</h2>
+            <p class="sub">Field force scheduling and tracking for planners, administrators and field staff.</p>
+          </div>
+          <div class="dots"></div>
+        </aside>
+
+        <!-- RIGHT: approved card -->
+        <main class="right">
+          <div class="card">
+            <h1>Welcome back</h1>
+            <p class="muted" style="margin-top:4px">Sign in to continue to FieldForce.</p>
+            <div class="or">Try a demo account</div>
+            <div class="roles">
+              <div class="role on"><span class="ms">event_note</span>Planner<small>Plan &amp; assign jobs</small></div>
+              <div class="role"><span class="ms">admin_panel_settings</span>Admin<small>Staff &amp; records</small></div>
+              <div class="role"><span class="ms">engineering</span>Field staff<small>Today's jobs</small></div>
+            </div>
+            <div class="or">or use your work email</div>
+            <div class="field focus"><span class="ms">mail</span>planner@fieldforce.test</div>
+            <div class="field"><span class="ms">lock</span>••••••••<span class="spacer"></span><span class="ms">visibility</span></div>
+            <div class="btn">Sign in</div>
+            <div class="foot"><i></i>All systems running</div>
+          </div>
+        </main>
+      </div>
+    </div></div>
+
+    <aside class="notes">
+      <h2 data-note-title>Option A · Steps</h2>
+      <p data-note="la">Teen qadam ek patli line par: <b>Plan → Track → Report</b>. Seedha batata hai app kya karti hai. Saaf aur professional, koi fake naam ya numbers nahi.</p>
+      <p data-note="lb" hidden>Ek halki si route drawing: Office → Site → Done, map pins ke saath. Brand ke "route" icon se match karti hai. Sirf sajawat hai, koi data nahi.</p>
+      <p data-note="lc" hidden>Sab se seedha: bara logo, ek line description, aur neeche halke dots ka pattern. Sab se kam cheezein, sab se zyada "calm".</p>
+      <h2 style="margin-top:16px">Sab options mein</h2>
+      <ul>
+        <li>Left panel <b>50% → 40%</b>, full plum ki jagah halka mauve-grey</li>
+        <li>Teeda card aur staff list hat gaye</li>
+        <li>"DI-322 · Project 3" hat gaya</li>
+        <li>Demo password page par likha nahi – role card dabane se khud bhar jata hai (masked)</li>
+      </ul>
+      <p class="kept">Right side bilkul wahi: Welcome back → demo role cards → email/password → Sign in → status line. Skill: <b>.claude/skills/login-redesign/SKILL.md</b></p>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  function fit() {
+    document.querySelectorAll('.fit').forEach(function (box) {
+      var s = box.clientWidth / 1280;
+      box.querySelector('.canvas').style.transform = 'scale(' + s + ')';
+      box.style.height = (800 * s) + 'px';
+    });
+  }
+  window.addEventListener('resize', fit);
+  var names = { la: 'Option A · Steps', lb: 'Option B · Route drawing', lc: 'Option C · Minimal' };
+  var btns = document.querySelectorAll('.opt');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var o = b.dataset.o;
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.querySelectorAll('[data-left]').forEach(function (el) { el.hidden = el.dataset.left !== o; });
+      document.querySelectorAll('[data-note]').forEach(function (el) { el.hidden = el.dataset.note !== o; });
+      document.querySelector('[data-note-title]').textContent = names[o];
+    });
+  });
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>

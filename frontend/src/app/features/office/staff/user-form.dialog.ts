@@ -98,7 +98,7 @@ function letterAndDigit(control: AbstractControl): ValidationErrors | null {
     @media (max-width: 599.98px) { .row { grid-template-columns: 1fr; } }
     mat-form-field { width: 100%; }
     .banner { display: flex; gap: var(--ff-space-2); align-items: center; padding: var(--ff-space-3);
-              border-radius: var(--ff-radius-control); background: var(--ff-danger-soft); color: #8e1c1c; }
+              border-radius: var(--ff-radius-control); background: var(--ff-danger-soft); color: var(--ff-warn); }
     button[type=submit] { min-width: 132px; }
     button[type=submit] mat-spinner { margin: 0 auto; }
   `,

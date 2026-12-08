@@ -65,7 +65,7 @@ import { CustomersApi } from './customers.api';
     @media (max-width: 599.98px) { .row { grid-template-columns: 1fr; } }
     .section { font-size: 14px; font-weight: 600; color: var(--ff-text-muted); margin: var(--ff-space-2) 0 0; }
     mat-form-field { width: 100%; }
-    .banner { display: flex; gap: var(--ff-space-2); align-items: center; padding: var(--ff-space-3); border-radius: var(--ff-radius-control); background: var(--ff-danger-soft); color: #8e1c1c; }
+    .banner { display: flex; gap: var(--ff-space-2); align-items: center; padding: var(--ff-space-3); border-radius: var(--ff-radius-control); background: var(--ff-danger-soft); color: var(--ff-warn); }
     .submit { min-width: 140px; } .submit mat-spinner { margin: 0 auto; }
   `,
 })
