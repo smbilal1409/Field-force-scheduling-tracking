@@ -121,7 +121,7 @@ const MAX_PHOTOS = 5;
     .small { font-size: 14px; margin: 0; }
     .err { color: var(--ff-warn); font-size: 14px; margin: 0; }
     .actionbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: var(--ff-space-3) var(--ff-space-4) calc(var(--ff-space-3) + env(safe-area-inset-bottom));
-                 background: var(--ff-surface); border-top: 1px solid var(--ff-border); box-shadow: 0 -4px 16px rgba(16,24,40,.08); }
+                 background: color-mix(in srgb, var(--ff-surface) 88%, transparent); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-top: 1px solid var(--ff-border); box-shadow: 0 -10px 30px -12px rgba(15, 23, 42, .18); }
     .send { width: 100%; height: 56px; font-size: 17px; font-weight: 600; }
     .progress { display: grid; gap: var(--ff-space-2); text-align: center; font-weight: 600; padding: var(--ff-space-2) 0; }
     @media (min-width: 680px) { .actionbar { left: 50%; transform: translateX(-50%); max-width: 640px; border-radius: 16px 16px 0 0; } }

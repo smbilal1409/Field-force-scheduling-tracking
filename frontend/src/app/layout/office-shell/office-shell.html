@@ -1,19 +1,36 @@
 <mat-sidenav-container class="shell">
   <mat-sidenav #drawer class="nav" [mode]="compact() ? 'over' : 'side'" [opened]="!compact()">
-    <div class="nav__brand">
-      <span class="nav__mark"><mat-icon>route</mat-icon></span>
-      <span>FieldForce</span>
-    </div>
+    <div class="nav__inner">
+      <div class="nav__brand">
+        <span class="nav__mark"><mat-icon>route</mat-icon></span>
+        <span class="nav__brand-text">
+          <span class="nav__name">FieldForce</span>
+          <span class="nav__tag">Operations console</span>
+        </span>
+      </div>
 
-    <mat-nav-list class="nav__list" aria-label="Main navigation">
-      @for (item of navItems(); track item.path) {
-        <a mat-list-item [routerLink]="item.path" routerLinkActive="active" #rla="routerLinkActive"
-           [activated]="rla.isActive" (click)="closeIfCompact()">
-          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-          <span matListItemTitle>{{ item.label }}</span>
-        </a>
-      }
-    </mat-nav-list>
+      <span class="nav__section">Workspace</span>
+      <mat-nav-list class="nav__list" aria-label="Main navigation">
+        @for (item of navItems(); track item.path) {
+          <a mat-list-item [routerLink]="item.path" routerLinkActive="active" #rla="routerLinkActive"
+             [activated]="rla.isActive" (click)="closeIfCompact()">
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.label }}</span>
+          </a>
+        }
+      </mat-nav-list>
+
+      <div class="nav__foot">
+        <span class="avatar avatar--nav">{{ initials() }}</span>
+        <span class="nav__who">
+          <span class="nav__who-name">{{ auth.user()?.fullName }}</span>
+          <span class="nav__who-role">{{ roleLabel() }}</span>
+        </span>
+        <button mat-icon-button class="nav__logout" (click)="auth.logout()" aria-label="Sign out" matTooltip="Sign out">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </div>
   </mat-sidenav>
 
   <mat-sidenav-content class="content">
@@ -23,7 +40,11 @@
           <mat-icon>menu</mat-icon>
         </button>
       }
-      <h1 class="toolbar__title">{{ pageTitle() }}</h1>
+      <div class="toolbar__heading">
+        <span class="toolbar__crumb">FieldForce</span>
+        <mat-icon class="toolbar__sep" aria-hidden="true">chevron_right</mat-icon>
+        <h1 class="toolbar__title">{{ pageTitle() }}</h1>
+      </div>
       <span class="spacer"></span>
 
       <button class="user" mat-button [matMenuTriggerFor]="userMenu" aria-label="Account menu">
@@ -32,12 +53,15 @@
           <span class="user__name">{{ auth.user()?.fullName }}</span>
           <span class="user__role">{{ roleLabel() }}</span>
         </span>
-        <mat-icon>expand_more</mat-icon>
+        <mat-icon iconPositionEnd>expand_more</mat-icon>
       </button>
       <mat-menu #userMenu="matMenu" xPosition="before">
         <div class="menu-head">
-          <strong>{{ auth.user()?.fullName }}</strong>
-          <span class="ff-muted">{{ auth.user()?.email }}</span>
+          <span class="avatar avatar--lg">{{ initials() }}</span>
+          <span class="menu-head__text">
+            <strong>{{ auth.user()?.fullName }}</strong>
+            <span class="ff-muted">{{ auth.user()?.email }}</span>
+          </span>
         </div>
         <mat-divider />
         <button mat-menu-item (click)="auth.logout()">
@@ -46,7 +70,7 @@
       </mat-menu>
     </mat-toolbar>
 
-    <main class="page">
+    <main class="page ff-route-enter">
       <router-outlet />
     </main>
   </mat-sidenav-content>

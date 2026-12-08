@@ -66,7 +66,7 @@ import { AuthService } from '../../core/auth/auth.service';
       </div>
     }
 
-    <main class="content">
+    <main class="content ff-route-enter">
       <router-outlet />
     </main>
   `,
@@ -75,25 +75,32 @@ import { AuthService } from '../../core/auth/auth.service';
     .bar {
       position: sticky; top: 0; z-index: 5;
       display: flex; align-items: center; justify-content: space-between;
-      height: 60px; padding: 0 var(--ff-space-2) 0 var(--ff-space-4);
-      background: var(--ff-primary); color: #fff;
+      height: 64px; padding: 0 var(--ff-space-2) 0 var(--ff-space-4);
+      color: #fff;
+      background:
+        radial-gradient(80% 140% at 100% 0%, rgba(45, 212, 191, .28), transparent 60%),
+        linear-gradient(135deg, #312e81 0%, #4338ca 60%, #4f46e5 100%);
+      box-shadow: 0 8px 24px -12px rgba(49, 46, 129, .55);
       padding-top: env(safe-area-inset-top);
     }
     .bar__left { display: flex; align-items: center; gap: var(--ff-space-3); }
-    .bar__mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.18); }
+    .bar__mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
     .bar__mark mat-icon { font-size: 20px; width: 20px; height: 20px; }
     .bar__text { display: flex; flex-direction: column; line-height: 1.15; }
-    .bar__title { font-weight: 700; font-size: 16px; }
+    .bar__title { font-family: var(--ff-font-display); font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
     .bar__date { font-size: 13px; opacity: .85; }
     .duty { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 4px; height: 36px; padding: 0 12px 0 6px;
-            border: 0; border-radius: 18px; background: rgba(255,255,255,.18); color: #fff; font: 600 14px var(--ff-font); cursor: pointer; }
+            border: 0; border-radius: 18px; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); color: #fff; font: 600 14px var(--ff-font); cursor: pointer;
+            transition: background-color var(--ff-dur) var(--ff-ease), color var(--ff-dur) var(--ff-ease), transform var(--ff-dur-fast) var(--ff-ease); }
+    .duty:active { transform: scale(.97); }
     .duty:disabled { opacity: .6; }
-    .duty__knob { width: 24px; height: 24px; border-radius: 50%; background: #c7cbe8; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); transition: background .2s; }
-    .duty--on { background: #e8f5e9; color: #1b5e20; }
+    .duty__knob { width: 24px; height: 24px; border-radius: 50%; background: #c7cbe8; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); transition: background var(--ff-dur) var(--ff-ease), transform var(--ff-dur) var(--ff-ease); }
+    .duty--on { background: #dcfce7; color: #14532d; box-shadow: 0 4px 14px -4px rgba(22, 163, 74, .6); }
     .duty--on .duty__knob { background: var(--ff-success); }
-    .share { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: #e8f5e9; color: #1b5e20; font-size: 14px; font-weight: 500; }
+    .share { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: linear-gradient(90deg, #dcfce7, #f0fdf4); color: #14532d; font-size: 14px; font-weight: 500;
+            border-bottom: 1px solid rgba(22, 163, 74, .18); animation: ff-fade-in var(--ff-dur) var(--ff-ease) both; }
     .share mat-icon { font-size: 18px; width: 18px; height: 18px; }
-    .share--warn { background: #fff3e0; color: #8a5300; }
+    .share--warn { background: linear-gradient(90deg, #fef3c7, #fffbeb); color: #854d0e; border-bottom-color: rgba(180, 83, 9, .2); }
     .sync { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-left: auto; border: 0; border-radius: 50%;
             background: rgba(255,255,255,.18); color: #fff; cursor: pointer; }
     .sync--warn { background: #ffcdd2; color: #b71c1c; }
@@ -103,7 +110,8 @@ import { AuthService } from '../../core/auth/auth.service';
     .avatar-btn { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; }
     .avatar {
       display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
-      background: #fff; color: var(--ff-primary); font-size: 13px; font-weight: 700;
+      background: #fff; color: var(--ff-primary-strong); font-size: 13px; font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.35);
     }
     .menu-head { display: flex; flex-direction: column; padding: var(--ff-space-3) var(--ff-space-4); font-size: 14px; }
     .content {

@@ -8,20 +8,21 @@ description: FieldForce visual language – Material theme, colours, status/prio
 The brief marks how the product *feels*: one set of colours, one button style, one way of showing status, readable, thumb-friendly.
 
 ## Tokens (`src/styles/_tokens.scss`, exposed as CSS variables)
-- Primary: indigo `#3949AB` · Accent: teal `#00897B` · Warn: `#D32F2F`
-- Surface `#FFFFFF`, background `#F5F7FB`, border `#E3E7EF`, text `#1F2937`, muted text `#5B6474` (≥ 4.5:1 on white)
-- Radius 12px cards, 8px inputs/buttons · Shadow: Material elevation 1 for cards
+Current values, typography, elevation and motion rules live in the **Professional-UI-UX-Design** skill (`.claude/skills/Professional-UI-UX-Design/SKILL.md`) – read it before styling anything.
+- Primary: indigo `#4F46E5` · Accent: teal `#0D9488` · Warn: `#DC2626`
+- Surface `#FFFFFF`, background `#F5F6FA`, border `#E4E7EF`, text `#0F172A`, muted text `#526075` (≥ 4.5:1 on white)
+- Radius 16px cards, 10px inputs/buttons, 20px dialogs · Shadows: `--ff-shadow-card` / `-raised` / `-overlay`
 - Spacing: 4 / 8 / 12 / 16 / 24 / 32 px only
-- Font: Inter (fallback Roboto, system-ui). Base 16px; body 15–16px; labels 14px minimum; page title 24px/600; section title 18px/600.
+- Fonts: Plus Jakarta Sans for headings, Inter for body (fallback Roboto, system-ui). Base 16px; labels 14px minimum; page title 22–28px/800; section title 17–18px/700.
 
 ## Status & priority – only via shared components
 | Job status | Colour | Icon |
 |---|---|---|
-| Created (unassigned) | grey `#6B7280` | `inbox` |
-| Assigned | blue `#1E88E5` | `person` |
+| Created (unassigned) | slate `#64748B` | `inbox` |
+| Assigned | blue `#2563EB` | `person` |
 | Started | amber `#F59E0B` | `play_circle` |
-| Completed | green `#2E7D32` | `check_circle` |
-| Failed | red `#C62828` | `cancel` |
+| Completed | green `#16A34A` | `check_circle` |
+| Failed | red `#DC2626` | `cancel` |
 
 `<app-status-chip [status]>` and `<app-priority-badge [priority]>` – never hand-style a status anywhere else. Same colours in the day/week view blocks and map markers.
 
@@ -32,7 +33,7 @@ The brief marks how the product *feels*: one set of colours, one button style, o
 `app-page-header` (title, subtitle, actions slot) · `app-state-view` (loading skeleton, empty with icon/title/text/action, error with Retry) · `app-status-chip` · `app-priority-badge` · `app-confirm-dialog` · `app-conflict-dialog` · `NotificationService` (success/error snackbars, 3s, bottom-center on phone) · `app-avatar` (initials).
 
 ## Office layout (desktop/tablet)
-- `mat-sidenav` (240px, collapsible to icons < 1024px; overlay on phones): Dashboard, Schedule, Jobs, Live map, Customers, Sites, Staff (Admin/Planner), with active highlight.
+- Dark navy `mat-sidenav` (264px, collapsible to icons < 1024px; overlay on phones): Dashboard, Schedule, Jobs, Live map, Customers, Sites, Staff (Admin/Planner), with active highlight.
 - Top toolbar: app name + logo mark, page title, user menu (name, role, logout).
 - Content max-width 1400px, padding 24px. Lists = Material tables with search box, filters as chips/selects above, paginator below. Create/edit in dialogs (simple) or side drawer (job detail).
 

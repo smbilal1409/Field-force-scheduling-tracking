@@ -63,9 +63,9 @@ import { LoadState, StateView } from '../../shared/ui/state-view/state-view';
     .home { max-width: 720px; margin: 0 auto; padding: var(--ff-space-6) var(--ff-space-4); display: grid; gap: var(--ff-space-5); }
     .brand { display: flex; align-items: center; gap: var(--ff-space-3); margin-bottom: var(--ff-space-5); }
     .brand__mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
-      background: var(--ff-primary); color: #fff; }
-    .brand__name { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
-    h1 { font-size: clamp(26px, 5vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: var(--ff-space-2); }
+      background: var(--ff-gradient-brand); color: #fff; box-shadow: var(--ff-shadow-brand); }
+    .brand__name { font-family: var(--ff-font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(26px, 5vw, 36px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: var(--ff-space-2); }
     .status__header { display: flex; align-items: center; justify-content: space-between; gap: var(--ff-space-3); }
     .status__header h2 { font-size: 18px; font-weight: 600; }
     .checks { list-style: none; padding: 0; margin: var(--ff-space-4) 0; display: grid; gap: var(--ff-space-3); }

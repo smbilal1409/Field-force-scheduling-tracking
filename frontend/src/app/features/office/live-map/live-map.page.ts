@@ -100,6 +100,7 @@ type PinState = 'working' | 'available' | 'stale' | 'nofix';
     .empty { padding: var(--ff-space-5); text-align: center; display: grid; justify-items: center; gap: 4px; }
     .empty mat-icon { font-size: 40px; width: 40px; height: 40px; color: var(--ff-text-muted); }
     .empty p { margin: 0; }
+    .empty .small { white-space: normal; max-width: 260px; }
     .pad { padding: var(--ff-space-4); }
     .map-card { position: relative; padding: 0; overflow: hidden; }
     .map { height: 100%; width: 100%; }
@@ -174,7 +175,7 @@ export class LiveMapPage implements AfterViewInit, OnDestroy {
     this.http.get<TrailPoint[]>(`/api/locations/${p.userId}/trail`).subscribe((points) => {
       this.trail?.remove();
       if (points.length > 1 && this.map) {
-        this.trail = L.polyline(points.map((t) => [t.latitude, t.longitude] as L.LatLngTuple), { color: '#3949ab', weight: 4, opacity: 0.7, dashArray: '6 6' }).addTo(this.map);
+        this.trail = L.polyline(points.map((t) => [t.latitude, t.longitude] as L.LatLngTuple), { color: '#4f46e5', weight: 4, opacity: 0.7, dashArray: '6 6' }).addTo(this.map);
       }
     });
   }
@@ -198,7 +199,7 @@ export class LiveMapPage implements AfterViewInit, OnDestroy {
         iconSize: [40, 40], iconAnchor: [20, 20], popupAnchor: [0, -20],
       });
       const popup = `<strong>${escapeHtml(p.fullName)}</strong><br>${p.jobTitle ? `${escapeHtml(p.jobTitle)} · ${escapeHtml(p.siteName ?? '')}` : 'Available'}`
-        + `<br><span style="color:#5b6474">Seen ${this.agoText(p.recordedAt!)}${p.accuracyM ? ` · ±${Math.round(p.accuracyM)} m` : ''}</span>`;
+        + `<br><span style="color:#526075">Seen ${this.agoText(p.recordedAt!)}${p.accuracyM ? ` · ±${Math.round(p.accuracyM)} m` : ''}</span>`;
       const existing = this.markers.get(p.userId);
       if (existing) {
         existing.setLatLng([p.latitude, p.longitude]).setIcon(icon).setPopupContent(popup);

@@ -121,10 +121,10 @@ import { FailSheet } from './fail-sheet';
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
       display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--ff-space-3);
       padding: var(--ff-space-3) var(--ff-space-4) calc(var(--ff-space-3) + env(safe-area-inset-bottom));
-      background: var(--ff-surface); border-top: 1px solid var(--ff-border); box-shadow: 0 -4px 16px rgba(16, 24, 40, .08);
+      background: color-mix(in srgb, var(--ff-surface) 88%, transparent); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-top: 1px solid var(--ff-border); box-shadow: 0 -10px 30px -12px rgba(15, 23, 42, .18);
     }
     .actionbar:has(> :only-child) { grid-template-columns: 1fr; }
-    .actionbar button { height: 54px; font-size: 17px; font-weight: 600; }
+    .actionbar button { height: 54px; font-size: 17px; font-weight: 600; white-space: nowrap; padding-inline: 12px; border-radius: 14px; }
     .actionbar mat-spinner { margin: 0 auto; }
     .lbl { display: inline-flex; align-items: center; gap: 6px; }
     .fail { color: var(--ff-warn); border-color: color-mix(in srgb, var(--ff-warn) 40%, white); }

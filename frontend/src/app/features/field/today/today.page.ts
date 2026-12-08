@@ -63,7 +63,7 @@ import { FieldJobsApi } from '../field-jobs.api';
   `,
   styles: `
     .hello { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ff-space-2); margin-bottom: var(--ff-space-2); }
-    .hello h2 { font-size: 22px; font-weight: 700; }
+    .hello h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.025em; }
     .hello p { margin: 2px 0 0; }
     mat-progress-bar { border-radius: 4px; margin-bottom: var(--ff-space-4); }
     .list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ff-space-3); }
@@ -71,16 +71,21 @@ import { FieldJobsApi } from '../field-jobs.api';
       position: relative; display: block; padding: var(--ff-space-4); border-radius: var(--ff-radius-card);
       background: var(--ff-surface); border: 1px solid var(--ff-border); box-shadow: var(--ff-shadow-card);
       color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
+      transition: transform var(--ff-dur-fast) var(--ff-ease), box-shadow var(--ff-dur) var(--ff-ease), border-color var(--ff-dur) var(--ff-ease);
+      animation: ff-fade-up var(--ff-dur-slow) var(--ff-ease) both;
     }
-    .card:active { transform: scale(.99); background: #fafbfd; }
-    .card--next { border: 2px solid var(--ff-primary); padding-top: 30px; }
+    .list li:nth-child(2) .card { animation-delay: 40ms; } .list li:nth-child(3) .card { animation-delay: 80ms; } .list li:nth-child(n+4) .card { animation-delay: 120ms; }
+    .card:active { transform: scale(.985); background: var(--ff-surface-2); }
+    @media (hover: hover) { .card:hover { box-shadow: var(--ff-shadow-raised); border-color: color-mix(in srgb, var(--ff-primary) 25%, var(--ff-border)); } }
+    .card--next { border: 2px solid var(--ff-primary); padding-top: 34px; box-shadow: 0 14px 32px -14px rgba(79, 70, 229, .45);
+                  background: linear-gradient(180deg, var(--ff-primary-soft) 0%, var(--ff-surface) 46%); }
     .card--done { opacity: .65; }
     .next-label { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
-                  border-radius: 10px 0 10px 0; background: var(--ff-primary); color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+                  border-radius: 14px 0 12px 0; background: var(--ff-gradient-brand); color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
     .next-label mat-icon { font-size: 15px; width: 15px; height: 15px; }
     .card__top { display: flex; justify-content: space-between; align-items: center; gap: var(--ff-space-2); flex-wrap: wrap; }
-    .time { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    h3 { font-size: 18px; font-weight: 600; margin: var(--ff-space-2) 0 var(--ff-space-1); }
+    .time { font-family: var(--ff-font-display); font-size: 19px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 18px; font-weight: 700; margin: var(--ff-space-2) 0 var(--ff-space-1); }
     .site { display: flex; gap: var(--ff-space-2); margin: 0; color: var(--ff-text-muted); font-size: 15px; line-height: 1.4; }
     .site mat-icon { flex: 0 0 auto; color: var(--ff-primary); }
     .site strong { color: var(--ff-text); font-weight: 600; }

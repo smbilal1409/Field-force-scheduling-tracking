@@ -1,35 +1,53 @@
-// FieldForce design tokens – the single source for colours, spacing and radii.
-// See .claude/skills/ui-design-system/SKILL.md. Use the CSS variables, never hard-coded colours.
+// FieldForce design tokens – the single source for colours, spacing, radii, elevation and motion.
+// See .claude/skills/Professional-UI-UX-Design/SKILL.md. Use the CSS variables, never hard-coded colours.
 
 :root {
-  // brand
-  --ff-primary: #3949ab;
-  --ff-primary-soft: #e8eaf6;
-  --ff-accent: #00897b;
-  --ff-warn: #d32f2f;
+  // brand – deep indigo with a teal accent
+  --ff-primary: #4f46e5;
+  --ff-primary-strong: #4338ca;
+  --ff-primary-deep: #312e81;
+  --ff-primary-soft: #eef2ff;
+  --ff-primary-ring: rgba(79, 70, 229, 0.18);
+  --ff-accent: #0d9488;
+  --ff-accent-soft: #ccfbf1;
+  --ff-warn: #dc2626;
+  --ff-gradient-brand: linear-gradient(135deg, #4f46e5 0%, #6366f1 45%, #0d9488 130%);
 
-  // surfaces & text
-  --ff-bg: #f5f7fb;
+  // surfaces & text (slate neutrals)
+  --ff-bg: #f5f6fa;
   --ff-surface: #ffffff;
-  --ff-border: #e3e7ef;
-  --ff-text: #1f2937;
-  --ff-text-muted: #5b6474;
+  --ff-surface-2: #f8fafc;
+  --ff-border: #e4e7ef;
+  --ff-border-strong: #cfd5e1;
+  --ff-text: #0f172a;
+  --ff-text-muted: #526075; // 5.9:1 on white
+
+  // navigation (dark sidebar)
+  --ff-nav-bg: #0f1530;
+  --ff-nav-bg-2: #171d42;
+  --ff-nav-text: #c7cbe0;
+  --ff-nav-text-strong: #ffffff;
+  --ff-nav-hover: rgba(255, 255, 255, 0.06);
+  --ff-nav-active: rgba(129, 140, 248, 0.18);
 
   // job status (one colour per status, used by chips, schedule blocks and map markers)
-  --ff-status-created: #6b7280;
-  --ff-status-assigned: #1e88e5;
+  --ff-status-created: #64748b;
+  --ff-status-assigned: #2563eb;
   --ff-status-started: #f59e0b;
-  --ff-status-completed: #2e7d32;
-  --ff-status-failed: #c62828;
+  --ff-status-completed: #16a34a;
+  --ff-status-failed: #dc2626;
 
   // feedback
-  --ff-success: #2e7d32;
-  --ff-success-soft: #e8f5e9;
-  --ff-danger-soft: #ffebee;
+  --ff-success: #15803d;
+  --ff-success-soft: #dcfce7;
+  --ff-danger-soft: #fee2e2;
+  --ff-warning: #b45309;
+  --ff-warning-soft: #fef3c7;
 
   // shape & spacing (4/8/12/16/24/32 only)
-  --ff-radius-card: 12px;
-  --ff-radius-control: 8px;
+  --ff-radius-card: 16px;
+  --ff-radius-control: 10px;
+  --ff-radius-pill: 999px;
   --ff-space-1: 4px;
   --ff-space-2: 8px;
   --ff-space-3: 12px;
@@ -37,7 +55,19 @@
   --ff-space-5: 24px;
   --ff-space-6: 32px;
 
-  --ff-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+  // elevation
+  --ff-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+  --ff-shadow-raised: 0 4px 6px -2px rgba(15, 23, 42, 0.05), 0 14px 32px -8px rgba(15, 23, 42, 0.14);
+  --ff-shadow-overlay: 0 24px 64px -16px rgba(15, 23, 42, 0.28);
+  --ff-shadow-brand: 0 8px 20px -6px rgba(79, 70, 229, 0.45);
+
+  // motion
+  --ff-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ff-dur-fast: 150ms;
+  --ff-dur: 240ms;
+  --ff-dur-slow: 420ms;
+
   --ff-tap-target: 48px;
   --ff-font: 'Inter', 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ff-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 }
