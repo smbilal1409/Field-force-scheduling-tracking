@@ -11,7 +11,9 @@ public sealed record DashboardSummaryDto(
     int Unassigned,
     int OnDuty,
     IReadOnlyList<StaffProgressDto> Staff,
-    IReadOnlyList<OverdueJobDto> OverdueJobs);
+    IReadOnlyList<OverdueJobDto> OverdueJobs,
+    IReadOnlyList<UnassignedJobDto> UnassignedJobs,
+    RecordCountsDto Records);
 
 // Classes (not positional records) because Dapper fills them by property: MySQL returns COUNT/SUM as
 // BIGINT/DECIMAL, which Dapper converts for properties but not for constructor parameters.
@@ -35,6 +37,24 @@ public sealed class OverdueJobDto
     public string Status { get; set; } = "";
     public string? AssignedUserName { get; set; }
     public string SiteName { get; set; } = "";
+}
+
+/// <summary>A job that still has no field worker (status Created, today or later) – the "needs attention" list.</summary>
+public sealed class UnassignedJobDto
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = "";
+    public DateOnly ScheduledDate { get; set; }
+    public TimeOnly WindowStart { get; set; }
+    public string SiteName { get; set; } = "";
+}
+
+/// <summary>How many active records exist – shown on the administrator's dashboard.</summary>
+public sealed class RecordCountsDto
+{
+    public int FieldStaff { get; set; }
+    public int Customers { get; set; }
+    public int Sites { get; set; }
 }
 
 public sealed class DashboardCounts

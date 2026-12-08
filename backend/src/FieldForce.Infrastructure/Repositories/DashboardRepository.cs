@@ -16,8 +16,7 @@ public sealed class DashboardRepository(IDbConnectionFactory db) : IDashboardRep
         AND (j.scheduled_date < @today OR (j.scheduled_date = @today AND j.window_end < @nowTime))
         """;
 
-    public async Task<(DashboardCounts, IReadOnlyList<StaffProgressDto>, IReadOnlyList<OverdueJobDto>)> GetAsync(
-        DateOnly date, DateOnly today, TimeOnly nowTime)
+    public async Task<DashboardData> GetAsync(DateOnly date, DateOnly today, TimeOnly nowTime)
     {
         var sql = $"""
             -- 1) headline numbers
@@ -52,6 +51,20 @@ public sealed class DashboardRepository(IDbConnectionFactory db) : IDashboardRep
              WHERE {OverdueCondition}
              ORDER BY j.scheduled_date, j.window_end
              LIMIT 10;
+
+            -- 4) jobs nobody is assigned to yet (today and later, soonest first) – same rule as the "unassigned" count
+            SELECT j.id AS Id, j.title AS Title, j.scheduled_date AS ScheduledDate, j.window_start AS WindowStart,
+                   s.name AS SiteName
+              FROM jobs j
+              JOIN sites s ON s.id = j.site_id
+             WHERE j.status = 'Created' AND j.scheduled_date >= @today
+             ORDER BY j.scheduled_date, j.window_start
+             LIMIT 10;
+
+            -- 5) active records (administrator's dashboard)
+            SELECT (SELECT COUNT(*) FROM users WHERE role = 'FieldStaff' AND is_active = 1) AS FieldStaff,
+                   (SELECT COUNT(*) FROM customers WHERE is_active = 1)                     AS Customers,
+                   (SELECT COUNT(*) FROM sites WHERE is_active = 1)                         AS Sites;
             """;
 
         using var connection = db.Create();
@@ -59,6 +72,8 @@ public sealed class DashboardRepository(IDbConnectionFactory db) : IDashboardRep
         var counts = await multi.ReadSingleAsync<DashboardCounts>();
         var staff = (await multi.ReadAsync<StaffProgressDto>()).ToList();
         var overdue = (await multi.ReadAsync<OverdueJobDto>()).ToList();
-        return (counts, staff, overdue);
+        var unassigned = (await multi.ReadAsync<UnassignedJobDto>()).ToList();
+        var records = await multi.ReadSingleAsync<RecordCountsDto>();
+        return new DashboardData(counts, staff, overdue, unassigned, records);
     }
 }
