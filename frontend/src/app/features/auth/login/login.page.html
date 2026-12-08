@@ -1,19 +1,36 @@
 <div class="login">
-  <!-- brand panel (hidden on phones) -->
+  <!-- brand panel (hidden on phones): headline + a quiet route drawing, no data -->
   <aside class="login__brand" aria-hidden="true">
     <div class="brand">
       <span class="brand__mark"><mat-icon>route</mat-icon></span>
       <span class="brand__name">FieldForce</span>
     </div>
     <div class="brand__copy">
-      <h2>Plan the day.<br />Track the field.<br />Finish the job.</h2>
-      <ul>
-        <li><mat-icon>calendar_month</mat-icon> Day and week schedules for every engineer</li>
-        <li><mat-icon>location_on</mat-icon> Live map of staff on duty</li>
-        <li><mat-icon>task_alt</mat-icon> Reports with photos and customer signatures</li>
-      </ul>
+      <h2>From the office<br />to every site.</h2>
+      <p>Schedule jobs, follow your field team and collect signed reports – in one place.</p>
     </div>
-    <p class="brand__foot">DI-322 Web Technologies · Project 3</p>
+    <svg class="route" viewBox="0 0 512 430" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <path class="route__road" d="M-20 360 C 80 330, 90 230, 170 220 S 300 270, 340 190 S 430 80, 540 70" />
+      <path class="route__dash" d="M-20 360 C 80 330, 90 230, 170 220 S 300 270, 340 190 S 430 80, 540 70" />
+      <g transform="translate(84 300)">
+        <path class="pin pin--office" d="M0 -38 a16 16 0 0 1 16 16 c0 14 -16 30 -16 30 s-16 -16 -16 -30 a16 16 0 0 1 16 -16z" />
+        <circle cy="-22" r="6" fill="#fff" />
+        <rect class="tag" x="-34" y="14" width="68" height="26" rx="13" />
+        <text y="31" text-anchor="middle">Office</text>
+      </g>
+      <g transform="translate(250 246)">
+        <path class="pin pin--site" d="M0 -38 a16 16 0 0 1 16 16 c0 14 -16 30 -16 30 s-16 -16 -16 -30 a16 16 0 0 1 16 -16z" />
+        <circle cy="-22" r="6" fill="#fff" />
+        <rect class="tag" x="-28" y="14" width="56" height="26" rx="13" />
+        <text y="31" text-anchor="middle">Site</text>
+      </g>
+      <g transform="translate(410 120)">
+        <path class="pin pin--done" d="M0 -38 a16 16 0 0 1 16 16 c0 14 -16 30 -16 30 s-16 -16 -16 -30 a16 16 0 0 1 16 -16z" />
+        <path d="M-6 -22 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <rect class="tag" x="-30" y="14" width="60" height="26" rx="13" />
+        <text y="31" text-anchor="middle">Done</text>
+      </g>
+    </svg>
   </aside>
 
   <!-- form -->
@@ -24,8 +41,24 @@
         <span class="brand__name">FieldForce</span>
       </div>
 
-      <h1>Sign in</h1>
-      <p class="ff-muted subtitle">Use your work email and password.</p>
+      <h1>Welcome back</h1>
+      <p class="ff-muted subtitle">Sign in to continue to FieldForce.</p>
+
+      <section aria-labelledby="demo-title">
+        <h2 id="demo-title" class="divider">Try a demo account</h2>
+        <div class="roles">
+          @for (account of demoAccounts; track account.email) {
+            <button type="button" class="role" [class.role--on]="selectedDemo() === account.email"
+                    [attr.aria-pressed]="selectedDemo() === account.email" (click)="useDemo(account)">
+              <mat-icon>{{ account.icon }}</mat-icon>
+              <span class="role__label">{{ account.label }}</span>
+              <span class="role__hint">{{ account.hint }}</span>
+            </button>
+          }
+        </div>
+      </section>
+
+      <p class="divider" role="presentation">or use your work email</p>
 
       @if (errorBanner(); as message) {
         <div class="banner" role="alert">
@@ -67,18 +100,7 @@
         </button>
       </form>
 
-      <section class="demo" aria-labelledby="demo-title">
-        <h2 id="demo-title">Demo accounts <span class="ff-muted">· password Demo&#64;123</span></h2>
-        <div class="demo__list">
-          @for (account of demoAccounts; track account.email) {
-            <button mat-stroked-button type="button" (click)="useDemo(account)">
-              <mat-icon>{{ account.icon }}</mat-icon> {{ account.label }}
-            </button>
-          }
-        </div>
-      </section>
-
-      <a class="status-link" routerLink="/status">System status</a>
+      <a class="status-link" routerLink="/status"><span class="status-dot" aria-hidden="true"></span>System status</a>
     </div>
   </main>
 </div>

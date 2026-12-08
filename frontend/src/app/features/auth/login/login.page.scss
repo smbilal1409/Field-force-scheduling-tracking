@@ -5,7 +5,7 @@
 }
 
 @media (min-width: 960px) {
-  .login { grid-template-columns: minmax(380px, 5fr) 7fr; }
+  .login { grid-template-columns: minmax(360px, 2fr) 3fr; } /* brand panel ~40% */
 }
 
 /* ---------- brand panel ---------- */
@@ -14,23 +14,12 @@
   overflow: hidden;
   display: none;
   flex-direction: column;
-  justify-content: space-between;
-  padding: var(--ff-space-6) 48px;
-  color: #fff;
-  background: var(--ff-primary);
+  padding: 44px 48px;
+  background: var(--ff-bg-2);
+  border-right: 1px solid var(--ff-border);
+  color: var(--ff-text);
 }
-/* two thin soft-mauve rings: a quiet decoration, no gradients */
-.login__brand::before,
-.login__brand::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--ff-accent) 55%, transparent);
-  pointer-events: none;
-}
-.login__brand::before { width: 420px; height: 420px; right: -140px; top: -120px; }
-.login__brand::after { width: 300px; height: 300px; right: -40px; top: 60px; }
-.login__brand > * { position: relative; z-index: 1; }
+.login__brand > .brand, .login__brand > .brand__copy { position: relative; z-index: 1; }
 
 @media (min-width: 960px) {
   .login__brand { display: flex; }
@@ -38,16 +27,25 @@
 
 .brand { display: flex; align-items: center; gap: var(--ff-space-3); }
 .brand__mark {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
-  background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18);
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+  background: var(--ff-primary); color: #fff;
 }
-.brand__name { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.brand__mark mat-icon { font-size: 22px; width: 22px; height: 22px; }
+.brand__name { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 
-.brand__copy h2 { font-size: 34px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: var(--ff-space-5); }
-.brand__copy ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ff-space-4); }
-.brand__copy li { display: flex; align-items: center; gap: var(--ff-space-3); font-size: 16px; opacity: 0.95; }
-.brand__copy li mat-icon { color: var(--ff-accent); }
-.brand__foot { margin: 0; font-size: 14px; opacity: 0.75; }
+.brand__copy { margin-top: 56px; max-width: 420px; }
+.brand__copy h2 { font-size: 32px; font-weight: 600; line-height: 1.18; letter-spacing: -0.02em; }
+.brand__copy p { margin: var(--ff-space-3) 0 0; color: var(--ff-text-muted); font-size: 16px; line-height: 1.5; }
+
+/* decorative route: dashed path with three pins (Office -> Site -> Done) */
+.route { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56%; }
+.route__road { fill: none; stroke: var(--ff-surface); stroke-width: 18; stroke-linecap: round; }
+.route__dash { fill: none; stroke: var(--ff-accent); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
+.pin--office { fill: var(--ff-text); }
+.pin--site { fill: var(--ff-accent); }
+.pin--done { fill: var(--ff-primary); }
+.tag { fill: var(--ff-surface); stroke: var(--ff-border); }
+.route text { font: 600 12px var(--ff-font); fill: var(--ff-text); }
 
 /* ---------- form side ---------- */
 .login__main {
@@ -64,8 +62,29 @@
 .brand--mobile .brand__mark { background: var(--ff-primary); }
 @media (min-width: 960px) { .brand--mobile { display: none; } }
 
-h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
-.subtitle { margin: var(--ff-space-1) 0 var(--ff-space-5); }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+.subtitle { margin: var(--ff-space-1) 0 var(--ff-space-4); }
+
+/* "Try a demo account" / "or use your work email" captions with hairlines on both sides */
+.divider {
+  display: flex; align-items: center; gap: 10px; margin: var(--ff-space-4) 0 var(--ff-space-2);
+  font-size: 12px; font-weight: 500; color: var(--ff-text-muted);
+}
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--ff-border); }
+
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ff-space-2); }
+.role {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 44px;
+  padding: 10px; border: 1px solid var(--ff-border); border-radius: 12px; background: var(--ff-surface);
+  color: var(--ff-text); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.role:hover { border-color: var(--ff-border-strong); background: var(--ff-surface-hover, #fcfafb); }
+.role:focus-visible { outline: 2px solid var(--ff-primary); outline-offset: 2px; }
+.role mat-icon { color: var(--ff-primary); font-size: 22px; width: 22px; height: 22px; margin-bottom: 2px; }
+.role__label { font-size: 13px; font-weight: 600; }
+.role__hint { font-size: 11.5px; line-height: 1.3; color: var(--ff-text-muted); }
+.role--on { border-color: var(--ff-primary); background: var(--ff-primary-soft); }
+@media (max-width: 379.98px) { .role__hint { display: none; } }
 
 .banner {
   display: flex; align-items: flex-start; gap: var(--ff-space-2);
@@ -79,14 +98,13 @@ mat-form-field { width: 100%; }
 mat-icon[matPrefix] { margin: 0 var(--ff-space-2) 0 var(--ff-space-3); color: var(--ff-text-muted); }
 
 .submit {
-  height: 52px; font-size: 16px; font-weight: 600; margin-top: var(--ff-space-2);
+  height: 48px; font-size: 16px; font-weight: 600; margin-top: var(--ff-space-2);
   display: flex; align-items: center; justify-content: center;
 }
 
-.demo { margin-top: var(--ff-space-6); padding-top: var(--ff-space-5); border-top: 1px solid var(--ff-border); }
-.demo h2 { font-size: 14px; font-weight: 600; margin-bottom: var(--ff-space-3); }
-.demo__list { display: flex; flex-wrap: wrap; gap: var(--ff-space-2); }
-.demo__list button { min-height: 40px; }
-.demo__list button mat-icon { color: var(--ff-primary); }
-
-.status-link { display: inline-block; margin-top: var(--ff-space-5); font-size: 14px; color: var(--ff-primary-ink); }
+.status-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: var(--ff-space-4);
+  font-size: 13px; color: var(--ff-text-muted); text-decoration: none;
+}
+.status-link:hover { color: var(--ff-primary-ink); text-decoration: underline; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ff-accent); }
