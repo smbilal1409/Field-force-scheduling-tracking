@@ -20,7 +20,7 @@ import { LoadState, StateView } from '../../shared/ui/state-view/state-view';
       <section class="hero">
         <div class="brand">
           <span class="brand__mark"><mat-icon>route</mat-icon></span>
-          <span class="brand__name">FieldForce</span>
+          <span class="brand__name">WorkSync</span>
         </div>
         <h1>Plan the day. Track the field. Finish the job.</h1>
         <p class="ff-muted">Scheduling and live tracking for field teams – office planners and staff on the move.</p>

@@ -26,8 +26,9 @@ import { AuthService } from '../../core/auth/auth.service';
       <div class="bar__left">
         <span class="bar__mark"><mat-icon>route</mat-icon></span>
         <div class="bar__text">
-          <span class="bar__title">FieldForce</span>
-          <span class="bar__date">{{ today | date: 'EEE d MMM' }}</span>
+          <span class="bar__title">WorkSync</span>
+          <span class="bar__tagline">Manage Teams. Simplify Work.</span>
+          <span class="bar__role">Field Staff</span>
         </div>
       </div>
       @if (!outbox.online() || outbox.items().length) {
@@ -71,27 +72,27 @@ import { AuthService } from '../../core/auth/auth.service';
     </main>
   `,
   styles: `
-    :host { display: block; min-height: 100dvh; background: var(--ff-bg); }
+    :host { display:block; min-height:100dvh; background:radial-gradient(circle at 12% 0%,#e8efeb 0,transparent 34%),var(--ff-bg); }
     .bar {
       position: sticky; top: 0; z-index: 5;
       display: flex; align-items: center; justify-content: space-between;
-      height: 60px; padding: 0 var(--ff-space-2) 0 var(--ff-space-4);
-      background: var(--ff-primary); color: #fff;
+      height: 70px; padding: 0 max(22px, calc((100vw - 1240px) / 2));
+      background: linear-gradient(110deg,#263f4b,#365966); color: #fff; box-shadow: 0 5px 20px rgba(31,55,64,.16);
       padding-top: env(safe-area-inset-top);
     }
     .bar__left { display: flex; align-items: center; gap: var(--ff-space-3); }
-    .bar__mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.18); }
+    .bar__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.16); }
     .bar__mark mat-icon { font-size: 20px; width: 20px; height: 20px; }
     .bar__text { display: flex; flex-direction: column; line-height: 1.15; }
-    .bar__title { font-weight: 700; font-size: 16px; }
-    .bar__date { font-size: 13px; opacity: .85; }
+    .bar__title { font-weight: 750; font-size: 17px; letter-spacing:-.02em; }
+    .bar__role { display:inline-flex; align-self:flex-start; margin-top:4px; padding:3px 9px; border-radius:999px; background:#fff; color:#285b57; font-size:10px; line-height:1.2; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
     .duty { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 4px; height: 36px; padding: 0 12px 0 6px;
             border: 0; border-radius: 18px; background: rgba(255,255,255,.18); color: #fff; font: 600 14px var(--ff-font); cursor: pointer; }
     .duty:disabled { opacity: .6; }
     .duty__knob { width: 24px; height: 24px; border-radius: 50%; background: #c7cbe8; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); transition: background .2s; }
     .duty--on { background: #e8f5e9; color: #1b5e20; }
     .duty--on .duty__knob { background: var(--ff-success); }
-    .share { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: #e8f5e9; color: #1b5e20; font-size: 14px; font-weight: 500; }
+    .share { display: flex; align-items: center; gap: 8px; padding: 10px max(22px, calc((100vw - 1240px) / 2)); background: #e8f3ed; color: #1b5e20; font-size: 14px; font-weight: 500; }
     .share mat-icon { font-size: 18px; width: 18px; height: 18px; }
     .share--warn { background: #fff3e0; color: #8a5300; }
     .sync { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-left: auto; border: 0; border-radius: 50%;
@@ -107,9 +108,10 @@ import { AuthService } from '../../core/auth/auth.service';
     }
     .menu-head { display: flex; flex-direction: column; padding: var(--ff-space-3) var(--ff-space-4); font-size: 14px; }
     .content {
-      max-width: 640px; margin: 0 auto;
-      padding: var(--ff-space-4) var(--ff-space-4) calc(96px + env(safe-area-inset-bottom)); /* room for sticky action bars */
+      max-width: 1240px; width:100%; margin:0 auto;
+      padding: 30px 24px calc(96px + env(safe-area-inset-bottom)); /* room for sticky action bars */
     }
+    @media (max-width: 640px) { .bar { height:62px; padding-left:14px; padding-right:10px; } .content { padding:20px 14px calc(92px + env(safe-area-inset-bottom)); } .share { padding:9px 14px; } }
   `,
 })
 export class FieldShell implements OnInit {

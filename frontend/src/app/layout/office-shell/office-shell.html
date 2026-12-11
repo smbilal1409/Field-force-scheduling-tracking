@@ -2,8 +2,9 @@
   <mat-sidenav #drawer class="nav" [mode]="compact() ? 'over' : 'side'" [opened]="!compact()">
     <div class="nav__brand">
       <span class="nav__mark"><mat-icon>route</mat-icon></span>
-      <span>FieldForce</span>
+      <span class="nav__brand-copy"><span>WorkSync</span><small>Manage Teams. Simplify Work.</small></span>
     </div>
+    <div class="nav__role">{{ roleLabel() }}</div>
 
     <mat-nav-list class="nav__list" aria-label="Main navigation">
       @for (item of navItems(); track item.path) {

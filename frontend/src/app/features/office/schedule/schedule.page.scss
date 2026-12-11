@@ -124,3 +124,21 @@
 @media (max-width: 759.98px) {
   .summary { margin-left: 0; width: 100%; }
 }
+
+/* Refined planner workbench styling */
+.toolbar { padding:14px 16px; border:1px solid var(--ff-border); border-radius:17px; background:#fffefa; box-shadow:var(--ff-shadow-card); }
+.range { color:#2d434c; font-weight:700; }
+.tray { border:1px dashed #d4b98c; background:linear-gradient(110deg,#fffaf1,#fffefa); border-radius:17px; }
+.tray header { color:#344b54; }
+.card { border-radius:13px; background:#fffefa; }
+.card:hover { transform:translateY(-2px); box-shadow:0 10px 20px rgba(32,44,50,.09); }
+.timeline-card,.week-card { border-radius:18px; box-shadow:var(--ff-shadow-card); }
+.tl-head,.wk-head { background:#f3f6f3; }
+.tl-row:hover { background:#f8faf7; }
+.person .avatar { border-radius:12px; background:#e8efec; color:#315d59; }
+.conflict-pill { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; background:#faecea; color:#a94f49; font-weight:700; }
+.conflict-pill mat-icon { width:16px; height:16px; font-size:16px; }
+.conflict-text { color:#b4554e; font-weight:700; }
+.wk-day.today { background:#eaf2ed; }
+.wk-cell.today { background:#f5f8f4; }
+@media(max-width:759.98px) { .toolbar { padding:12px; border-radius:14px; } .nav { flex-wrap:wrap; } }

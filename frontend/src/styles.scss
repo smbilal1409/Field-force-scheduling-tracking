@@ -7,7 +7,7 @@ html {
   @include mat.theme((
     color: (
       primary: mat.$blue-palette,
-      tertiary: mat.$cyan-palette,
+      tertiary: mat.$green-palette,
     ),
     typography: (
       plain-family: 'Inter, Roboto, sans-serif',
@@ -18,14 +18,14 @@ html {
 
   // pull the Material system colours onto our brand tokens so every component matches
   @include mat.theme-overrides((
-    primary: #3949ab,
+    primary: #344b5a,
     on-primary: #ffffff,
-    primary-container: #e8eaf6,
-    on-primary-container: #1a237e,
-    tertiary: #00897b,
+    primary-container: #e8eef0,
+    on-primary-container: #243b49,
+    tertiary: #287d73,
     error: #d32f2f,
     surface: #ffffff,
-    background: #f5f7fb,
+    background: #f3f4f1,
   ));
 }
 
@@ -132,3 +132,13 @@ a {
 }
 .ff-staff-pin[data-state=working] { background: var(--ff-status-started); }
 .ff-staff-pin[data-state=stale] { background: #9aa1ad; }
+
+/* Shared interaction polish */
+button, a, .mat-mdc-button-base { -webkit-tap-highlight-color: transparent; }
+a.ff-card, .ff-card a { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+a.ff-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(32,44,50,.09); }
+.mat-mdc-raised-button.mat-primary, .mat-mdc-unelevated-button.mat-primary { --mdc-filled-button-container-color: var(--ff-primary); }
+::selection { background: #d8e8e3; color: #20343b; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

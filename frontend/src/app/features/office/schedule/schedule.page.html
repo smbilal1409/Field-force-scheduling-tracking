@@ -19,7 +19,7 @@
   <div class="summary" aria-live="polite">
     <span>{{ summary().total }} jobs</span>
     @if (summary().unassigned) { <span class="warn-pill"><mat-icon>inbox</mat-icon>{{ summary().unassigned }} unassigned</span> }
-    @if (summary().overdue) { <span class="late-pill"><mat-icon>schedule</mat-icon>{{ summary().overdue }} overdue</span> }
+    @if (summary().overdue) { <span class="late-pill"><mat-icon>schedule</mat-icon>{{ summary().overdue }} overdue</span> }\n    @if (summary().conflicts) { <span class="conflict-pill"><mat-icon>warning_amber</mat-icon>{{ summary().conflicts }} staff conflict{{ summary().conflicts === 1 ? '' : 's' }}</span> }
   </div>
 
   <button mat-flat-button (click)="newJob()"><mat-icon>add_task</mat-icon> New job</button>

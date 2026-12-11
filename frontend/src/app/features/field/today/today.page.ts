@@ -62,31 +62,30 @@ import { FieldJobsApi } from '../field-jobs.api';
     </app-state-view>
   `,
   styles: `
-    .hello { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ff-space-2); margin-bottom: var(--ff-space-2); }
-    .hello h2 { font-size: 22px; font-weight: 700; }
-    .hello p { margin: 2px 0 0; }
-    mat-progress-bar { border-radius: 4px; margin-bottom: var(--ff-space-4); }
-    .list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ff-space-3); }
-    .card {
-      position: relative; display: block; padding: var(--ff-space-4); border-radius: var(--ff-radius-card);
-      background: var(--ff-surface); border: 1px solid var(--ff-border); box-shadow: var(--ff-shadow-card);
-      color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent;
-    }
-    .card:active { transform: scale(.99); background: #fafbfd; }
-    .card--next { border: 2px solid var(--ff-primary); padding-top: 30px; }
-    .card--done { opacity: .65; }
-    .next-label { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
-                  border-radius: 10px 0 10px 0; background: var(--ff-primary); color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-    .next-label mat-icon { font-size: 15px; width: 15px; height: 15px; }
-    .card__top { display: flex; justify-content: space-between; align-items: center; gap: var(--ff-space-2); flex-wrap: wrap; }
-    .time { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    h3 { font-size: 18px; font-weight: 600; margin: var(--ff-space-2) 0 var(--ff-space-1); }
-    .site { display: flex; gap: var(--ff-space-2); margin: 0; color: var(--ff-text-muted); font-size: 15px; line-height: 1.4; }
-    .site mat-icon { flex: 0 0 auto; color: var(--ff-primary); }
-    .site strong { color: var(--ff-text); font-weight: 600; }
-    .card__bottom { display: flex; align-items: center; justify-content: space-between; margin-top: var(--ff-space-3); min-height: 24px; }
-    .open { display: inline-flex; align-items: center; margin-left: auto; color: var(--ff-primary); font-weight: 600; }
-  `,
+    .hello { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 18px; padding:24px 26px; border:1px solid #dfe8e3; border-radius:20px; background:linear-gradient(115deg,#fffefa 0%,#edf4ef 100%); box-shadow:var(--ff-shadow-card); }
+    .hello h2 { font-size:clamp(23px,3vw,31px); font-weight:780; letter-spacing:-.04em; color:#263d45; }
+    .hello p { margin:6px 0 0; font-size:14px; color:#65747a; }
+    .hello button { background:#e5eeea; color:#315d59; }
+    mat-progress-bar { display:block; height:9px; border-radius:9px; margin:0 2px 22px; overflow:hidden; }
+    .list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr)); gap:17px; }
+    .card { position:relative; display:flex; flex-direction:column; min-height:205px; padding:21px; border-radius:19px; background:var(--ff-surface); border:1px solid var(--ff-border); box-shadow:var(--ff-shadow-card); color:inherit; text-decoration:none; transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease; -webkit-tap-highlight-color:transparent; }
+    .card:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(32,44,50,.09); border-color:#b9cec6; }
+    .card:active { transform:scale(.99); }
+    .card--next { border:1px solid #8eb4a7; background:linear-gradient(145deg,#fffefa 0%,#f1f7f2 100%); }
+    .card--done { opacity:.72; }
+    .next-label { position:absolute; top:0; left:0; display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:18px 0 12px 0; background:#347a6b; color:#fff; font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; }
+    .next-label mat-icon { font-size:15px; width:15px; height:15px; }
+    .card--next { padding-top:39px; }
+    .card__top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .time { font-size:17px; font-weight:760; font-variant-numeric:tabular-nums; color:#314b54; }
+    h3 { font-size:19px; font-weight:740; letter-spacing:-.025em; margin:15px 0 8px; color:#263b43; }
+    .site { display:flex; gap:10px; margin:0; color:var(--ff-text-muted); font-size:14px; line-height:1.5; }
+    .site mat-icon { flex:0 0 auto; color:#398276; }
+    .site strong { color:#344d54; font-weight:700; }
+    .card__bottom { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:18px; min-height:34px; }
+    .open { display:inline-flex; align-items:center; margin-left:auto; color:#347a6b; font-weight:700; }
+    @media(max-width:640px) { .hello { padding:18px; border-radius:16px; } .list { grid-template-columns:1fr; gap:12px; } .card { min-height:190px; padding:18px; border-radius:16px; } .time { font-size:16px; } h3 { font-size:18px; } }
+  `
 })
 export class TodayPage implements OnInit {
   private readonly api = inject(FieldJobsApi);
