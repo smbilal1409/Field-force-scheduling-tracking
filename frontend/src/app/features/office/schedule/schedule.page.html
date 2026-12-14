@@ -20,6 +20,9 @@
     <span>{{ summary().total }} jobs</span>
     @if (summary().unassigned) { <span class="warn-pill"><mat-icon>inbox</mat-icon>{{ summary().unassigned }} unassigned</span> }
     @if (summary().overdue) { <span class="late-pill"><mat-icon>schedule</mat-icon>{{ summary().overdue }} overdue</span> }
+    @if (summary().conflicts; as count) {
+      <span class="conflict-pill"><mat-icon aria-hidden="true">warning_amber</mat-icon>{{ count }} staff with overlapping jobs</span>
+    }
   </div>
 
   <button mat-flat-button (click)="newJob()"><mat-icon>add_task</mat-icon> New job</button>

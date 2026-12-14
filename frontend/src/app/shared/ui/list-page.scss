@@ -7,6 +7,7 @@
   border-bottom: 1px solid var(--ff-border);
   background: var(--ff-surface);
 }
+.filters mat-form-field { --mat-form-field-container-height: 48px; }
 .search { flex: 1 1 280px; }
 .role { width: 180px; }
 mat-icon[matPrefix] { margin: 0 var(--ff-space-2) 0 var(--ff-space-3); color: var(--ff-text-muted); }

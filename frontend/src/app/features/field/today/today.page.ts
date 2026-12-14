@@ -120,8 +120,11 @@ import { FieldJobsApi } from '../field-jobs.api';
     </app-state-view>
   `,
   styles: `
-    .hello { display: flex; align-items: center; justify-content: space-between; gap: var(--ff-space-2); margin-bottom: var(--ff-space-4); }
-    .hello h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+    .hello { display: flex; align-items: center; justify-content: space-between; gap: var(--ff-space-2); margin-bottom: var(--ff-space-4);
+      padding: var(--ff-space-4); border: 1px solid var(--ff-border); border-radius: var(--ff-radius-card);
+      background: var(--ff-primary-tint);
+    }
+    .hello h2 { font-size: clamp(22px, 4vw, 28px); font-weight: 800; letter-spacing: -0.01em; }
     .hello p { margin: 2px 0 0; }
     .hello__right { display: flex; align-items: center; gap: 2px; }
     .ring { position: relative; width: 52px; height: 52px; flex: 0 0 52px; }
@@ -137,17 +140,18 @@ import { FieldJobsApi } from '../field-jobs.api';
     .off p { margin: 4px 0 12px; color: var(--ff-text-muted); font-size: 14px; }
     .off button { width: 100%; height: 50px; font-size: 15px; }
 
-    .hero { margin-bottom: var(--ff-space-5); padding: var(--ff-space-4); border-radius: 18px; background: var(--ff-text); color: #fff; }
-    .hero__kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ff-accent); }
+    .hero { margin-bottom: var(--ff-space-5); padding: var(--ff-space-4); border-radius: 18px; background: var(--ff-primary-deep); color: #fff; }
+    .hero__kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ff-accent-soft); }
     .hero__kicker mat-icon { font-size: 16px; width: 16px; height: 16px; }
     .hero__time { margin: 6px 0 2px; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-    .hero h3 { font-size: 18px; font-weight: 600; }
-    .hero p { margin: 4px 0 0; color: #c9c1cb; font-size: 14px; line-height: 1.4; }
+    .hero h3 { font-size: 18px; font-weight: 700; color: inherit; }
+    .hero p { margin: 4px 0 0; color: var(--ff-primary-soft); font-size: 14px; line-height: 1.4; }
     .hero p strong { color: #fff; font-weight: 600; }
     .hero__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .hero__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ff-space-2); margin-top: var(--ff-space-4); }
     .hero__actions a { height: 48px; font-size: 15px; }
-    .hero__nav { --mat-button-outlined-label-text-color: #fff; --mat-button-outlined-outline-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); }
+    .hero__nav:not(:disabled) { --mat-button-outlined-label-text-color: #fff; --mat-button-outlined-outline-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); }
+    .hero__nav:not(:disabled):hover { background: rgba(255, 255, 255, .16); }
     .hero__open { --mat-button-filled-container-color: #fff; --mat-button-filled-label-text-color: var(--ff-text); }
 
     .sec { margin: 0 0 var(--ff-space-2); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ff-text-muted); }
@@ -157,9 +161,9 @@ import { FieldJobsApi } from '../field-jobs.api';
     .tl__card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px; border-radius: 14px;
                 background: var(--ff-surface); border: 1px solid var(--ff-border); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
     .tl__card::before { content: ''; position: absolute; left: -10px; top: 20px; width: 6px; height: 6px; border-radius: 50%; background: var(--ff-accent); }
-    .tl__card:active { background: var(--ff-surface-hover); }
+    .tl__card:hover, .tl__card:active { background: var(--ff-surface-hover); border-color: var(--ff-border-strong); }
     .tl__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--ff-space-2); width: 100%; }
-    .tl__top strong { font-size: 15.5px; font-weight: 600; }
+    .tl__top strong { min-width: 0; overflow-wrap: anywhere; font-size: 15.5px; font-weight: 600; }
     .tl__site { font-size: 13.5px; color: var(--ff-text-muted); }
     .tl--done .tl__card { opacity: .7; }
     .fin { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; margin-bottom: var(--ff-space-2); padding: 0 14px;

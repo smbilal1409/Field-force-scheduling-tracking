@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" fill="none">
+<defs>
+ <linearGradient id="bg" x1="100" y1="0" x2="900" y2="1200" gradientUnits="userSpaceOnUse"><stop stop-color="#263F4B"/><stop offset="1" stop-color="#172D38"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D8E9E3" stop-opacity=".35"/><stop offset="1" stop-color="#8BB4AA" stop-opacity=".08"/></linearGradient>
+ <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D9B77C"/><stop offset="1" stop-color="#A97B43"/></linearGradient>
+</defs>
+<rect width="1000" height="1200" fill="url(#bg)"/>
+<circle cx="790" cy="190" r="250" fill="#4C8179" opacity=".18"/>
+<circle cx="120" cy="1020" r="300" fill="#C49A5A" opacity=".10"/>
+<path d="M0 770 210 610l170 115 190-220 170 130 260-210v575H0V770Z" fill="#355663" opacity=".55"/>
+<path d="M0 900 250 730l180 120 220-180 160 110 190-110v530H0V900Z" fill="#213D49"/>
+<rect x="90" y="145" width="820" height="565" rx="34" fill="url(#glass)" stroke="#C6DDD5" stroke-opacity=".28" stroke-width="3"/>
+<path d="M145 205h710v455H145z" fill="#DDE8E1" fill-opacity=".08"/>
+<path d="M145 590h710" stroke="#DDE8E1" stroke-opacity=".24" stroke-width="4"/>
+<path d="M210 260h240v290H210z" fill="#A9C5BB" fill-opacity=".18"/>
+<path d="M485 260h315v290H485z" fill="#A9C5BB" fill-opacity=".12"/>
+<path d="M245 500h170M520 500h245" stroke="#DDE8E1" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>
+<!-- technician silhouette -->
+<ellipse cx="520" cy="1000" rx="260" ry="55" fill="#102832" opacity=".42"/>
+<path d="M360 1030c10-170 40-300 105-370 38-40 150-45 196 0 63 62 91 204 104 370H360Z" fill="#D5E2DA"/>
+<path d="M430 730c15-75 52-130 115-130 64 0 104 56 118 130l-48 105H480l-50-105Z" fill="url(#shirt)"/>
+<path d="M465 626c0-82 37-137 96-137 64 0 101 52 101 137-24-20-54-32-98-32-40 0-74 11-99 32Z" fill="#263B42"/>
+<ellipse cx="562" cy="624" rx="76" ry="91" fill="#B9825B"/>
+<path d="M485 610c9-72 42-112 93-112 51 0 79 38 86 105-34-26-60-37-94-37-33 0-59 13-85 44Z" fill="#263B42"/>
+<path d="M450 760 350 880l-35 150h120l62-174" fill="#D4E0D9"/>
+<path d="M646 760 750 865l32 165H665l-60-170" fill="#D4E0D9"/>
+<rect x="705" y="820" width="115" height="155" rx="14" fill="#2C555C" stroke="#B8D0C8" stroke-width="5"/>
+<path d="M730 855h65M730 880h45M730 905h56" stroke="#D8E8E1" stroke-width="8" stroke-linecap="round"/>
+<path d="M390 1025h390" stroke="#C6D8D0" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+</svg>

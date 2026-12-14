@@ -131,6 +131,7 @@ export class SchedulePage implements OnInit, OnDestroy {
       total: list.length,
       unassigned: list.filter((j) => j.status === 'Created').length,
       overdue: list.filter((j) => j.isOverdue).length,
+      conflicts: this.view() === 'day' ? this.dayRows().filter((row) => row.lanes > 1).length : 0,
     };
   });
 
