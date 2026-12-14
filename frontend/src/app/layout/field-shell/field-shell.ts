@@ -60,7 +60,7 @@ import { AuthService } from '../../core/auth/auth.service';
       </div>
     }
 
-    <main class="content" [class.content--nav]="showNav()">
+    <main class="content ff-route-enter" [class.content--nav]="showNav()">
       <router-outlet />
     </main>
 
@@ -95,20 +95,19 @@ import { AuthService } from '../../core/auth/auth.service';
       position: sticky; top: 0; z-index: 5;
       display: flex; align-items: center; justify-content: space-between;
       height: 64px; padding: 0 var(--ff-space-2) 0 var(--ff-space-4);
-      background: color-mix(in srgb, var(--ff-bg) 94%, transparent); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--ff-border); color: var(--ff-text);
+      background: var(--ff-primary-deep); color: #fff;
       padding-top: env(safe-area-inset-top);
     }
     .bar__text { display: flex; flex-direction: column; line-height: 1.15; }
-    .bar__title { font-weight: 600; font-size: 17px; }
-    .bar__date { font-size: 13px; color: var(--ff-text-muted); }
+    .bar__title { font-family: var(--ff-font-display); font-weight: 800; font-size: 17px; }
+    .bar__date { font-size: 13px; color: var(--ff-primary-soft); }
     .duty { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 4px; height: 38px; padding: 0 14px 0 6px;
             border: 1px solid var(--ff-border-strong); border-radius: 999px; background: var(--ff-surface); color: var(--ff-text);
             font: 600 14px var(--ff-font); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
     .duty:disabled { opacity: .6; }
     .duty__knob { width: 26px; height: 26px; border-radius: 50%; background: var(--ff-bg-2); box-shadow: inset 0 0 0 1px var(--ff-border-strong); transition: background .2s; }
-    .duty--on { background: var(--ff-primary); border-color: var(--ff-primary); color: #fff; }
-    .duty--on .duty__knob { background: #fff; box-shadow: none; }
+    .duty--on { background: var(--ff-success-soft); border-color: var(--ff-success-soft); color: var(--ff-success); }
+    .duty--on .duty__knob { background: var(--ff-success); box-shadow: none; }
     .share { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--ff-primary-soft); color: var(--ff-primary-ink);
              border-bottom: 1px solid color-mix(in srgb, var(--ff-accent) 50%, transparent); font-size: 14px; font-weight: 500; }
     .share mat-icon { font-size: 18px; width: 18px; height: 18px; flex: 0 0 auto; }

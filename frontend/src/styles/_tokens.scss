@@ -1,54 +1,77 @@
-// FieldForce design tokens – the single source for colours, spacing and radii.
-// Theme: Muted Plum + Soft Mauve + Cream. See .claude/skills/plum-theme/SKILL.md.
-// Use the CSS variables, never hard-coded colours.
+// FieldForce design tokens – the single source for colours, spacing, radii, elevation and motion.
+// See .claude/skills/Professional-UI-UX-Design/SKILL.md. Use the CSS variables, never hard-coded colours.
 
 :root {
-  // brand
-  --ff-primary: #766176;          // muted plum: primary buttons, active nav, focus, highlights (white text 5.6:1)
-  --ff-primary-hover: #634f63;
-  --ff-primary-ink: #5a475a;      // plum text on plum-soft backgrounds
-  --ff-primary-soft: #f1eaf0;     // active nav, selected rows/chips
-  --ff-accent: #c8b5c5;           // soft mauve: supporting touches only, never text or button fill
-  --ff-warn: #9a3f33;             // destructive actions and errors (muted brick)
+  // brand – deep indigo with a teal accent
+  --ff-primary: #4f46e5;
+  --ff-primary-strong: #4338ca;
+  --ff-primary-deep: #312e81;
+  --ff-primary-soft: #eef2ff;
+  --ff-primary-ring: rgba(79, 70, 229, 0.18);
+  --ff-accent: #0f766e;
+  --ff-accent-soft: #ccfbf1;
+  --ff-warn: #dc2626;
+  --ff-gradient-brand: var(--ff-primary);
 
-  // surfaces & text
-  --ff-bg: #f7f3ef;               // cream page
-  --ff-bg-2: #eee8ed;             // sidebar, table header, inset panels, bar tracks
-  --ff-surface: #ffffff;          // cards, dialogs, menus, inputs
-  --ff-surface-hover: #fcfaf9;    // table row hover
-  --ff-border: #e6dee6;
-  --ff-border-strong: #d9cfd8;    // hover border on cards, input outline
-  --ff-text: #38313a;             // dark charcoal
-  --ff-text-muted: #79717b;
+  // surfaces & text (slate neutrals)
+  --ff-bg: #f5f6fa;
+  --ff-surface: #ffffff;
+  --ff-surface-2: #f8fafc;
+  --ff-border: #e4e7ef;
+  --ff-border-strong: #cfd5e1;
+  --ff-text: #0f172a;
+  --ff-text-muted: #526075; // 5.9:1 on white
 
-  // job status – solid colour (bars, schedule blocks, map markers)
-  --ff-status-created: #a9a1ab;
-  --ff-status-assigned: #8b9aa3;
-  --ff-status-started: #c9a562;
-  --ff-status-completed: #8fa388;
-  --ff-status-failed: #b86a5e;
-  // job status – text (ink) and soft background for chips and badges
-  --ff-status-created-ink: #635b65;   --ff-status-created-bg: #eee8ed;
-  --ff-status-assigned-ink: #4b5f6b;  --ff-status-assigned-bg: #e8ecee;
-  --ff-status-started-ink: #7a5a22;   --ff-status-started-bg: #f4e9d3;
-  --ff-status-completed-ink: #4e6a48; --ff-status-completed-bg: #e7ede3;
-  --ff-status-failed-ink: #9a3f33;    --ff-status-failed-bg: #f6e2dd;
-  --ff-status-failed-line: #ebc8c0;   // hairline border for overdue / alert
+  // navigation (dark sidebar)
+  --ff-nav-bg: #0f1530;
+  --ff-nav-bg-2: #171d42;
+  --ff-nav-text: #c7cbe0;
+  --ff-nav-text-strong: #ffffff;
+  --ff-nav-hover: rgba(255, 255, 255, 0.06);
+  --ff-nav-active: rgba(129, 140, 248, 0.18);
+
+  // job status (one colour per status, used by chips, schedule blocks and map markers)
+  --ff-status-created: #64748b;
+  --ff-status-assigned: #2563eb;
+  --ff-status-started: #f59e0b;
+  --ff-status-completed: #16a34a;
+  --ff-status-failed: #dc2626;
 
   // feedback
-  --ff-success: #4e6a48;
-  --ff-success-soft: #e7ede3;
-  --ff-danger-soft: #f6e2dd;
-  --ff-caution: #7a5a22;
-  --ff-caution-soft: #f4e9d3;
-  --ff-caution-tint: #fbf7ef;     // very light caution (unassigned tray / row)
-  --ff-caution-line: #e3cfa6;     // dashed border of the unassigned tray
-  --ff-primary-tint: #f8f5f8;     // very light plum (today column)
-  --ff-grid-line: #f1ecf1;        // timeline hour lines
+  --ff-success: #166534;
+  --ff-success-soft: #dcfce7;
+  --ff-danger-soft: #fee2e2;
+  --ff-warning: #b45309;
+  --ff-warning-soft: #fef3c7;
+
+  // High-contrast pairs for semantic labels and quiet schedule surfaces.
+  --ff-primary-hover: var(--ff-primary-strong);
+  --ff-primary-ink: var(--ff-primary-deep);
+  --ff-bg-2: var(--ff-surface-2);
+  --ff-surface-hover: var(--ff-primary-tint);
+  --ff-primary-tint: #f5f7ff;
+  --ff-grid-line: var(--ff-border);
+  --ff-status-created-ink: #475569;
+  --ff-status-created-bg: #f1f5f9;
+  --ff-status-assigned-ink: #1e40af;
+  --ff-status-assigned-bg: #dbeafe;
+  --ff-status-started-ink: #854d0e;
+  --ff-status-started-bg: var(--ff-warning-soft);
+  --ff-status-completed-ink: #166534;
+  --ff-status-completed-bg: var(--ff-success-soft);
+  --ff-status-failed-ink: #991b1b;
+  --ff-status-failed-bg: var(--ff-danger-soft);
+  --ff-status-failed-line: #fca5a5;
+  --ff-caution: var(--ff-status-started-ink);
+  --ff-caution-soft: var(--ff-warning-soft);
+  --ff-caution-tint: #fffbeb;
+  --ff-caution-line: #d6a656;
+  --ff-shadow-pop: var(--ff-shadow-raised);
 
   // shape & spacing (4/8/12/16/24/32 only)
   --ff-radius-card: 16px;
   --ff-radius-control: 10px;
+  --ff-radius-pill: 999px;
   --ff-space-1: 4px;
   --ff-space-2: 8px;
   --ff-space-3: 12px;
@@ -56,8 +79,19 @@
   --ff-space-5: 24px;
   --ff-space-6: 32px;
 
-  --ff-shadow-card: 0 1px 2px rgba(56, 49, 58, 0.04), 0 2px 8px rgba(56, 49, 58, 0.04);
-  --ff-shadow-pop: 0 12px 32px rgba(56, 49, 58, 0.12);
+  // elevation
+  --ff-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+  --ff-shadow-raised: 0 4px 6px -2px rgba(15, 23, 42, 0.05), 0 14px 32px -8px rgba(15, 23, 42, 0.14);
+  --ff-shadow-overlay: 0 24px 64px -16px rgba(15, 23, 42, 0.28);
+  --ff-shadow-brand: 0 8px 20px -6px rgba(79, 70, 229, 0.45);
+
+  // motion
+  --ff-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ff-dur-fast: 150ms;
+  --ff-dur: 240ms;
+  --ff-dur-slow: 420ms;
+
   --ff-tap-target: 48px;
   --ff-font: 'Inter', 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ff-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 }

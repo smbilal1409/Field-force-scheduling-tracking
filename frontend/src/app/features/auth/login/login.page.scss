@@ -15,7 +15,7 @@
   display: none;
   flex-direction: column;
   padding: 44px 48px;
-  background: var(--ff-bg-2);
+  background: var(--ff-primary-tint);
   border-right: 1px solid var(--ff-border);
   color: var(--ff-text);
 }
@@ -54,7 +54,7 @@
   padding: var(--ff-space-5) var(--ff-space-4);
 }
 
-.login__card { width: 100%; max-width: 440px; padding: var(--ff-space-6); background: var(--ff-surface);
+.login__card { width: 100%; max-width: 480px; padding: var(--ff-space-6); background: var(--ff-surface);
   border: 1px solid var(--ff-border); border-radius: var(--ff-radius-card); box-shadow: var(--ff-shadow-card); }
 @media (max-width: 479.98px) { .login__card { padding: var(--ff-space-5) var(--ff-space-4); } }
 
@@ -62,7 +62,7 @@
 .brand--mobile .brand__mark { background: var(--ff-primary); }
 @media (min-width: 960px) { .brand--mobile { display: none; } }
 
-h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+h1 { font-size: clamp(26px, 4vw, 32px); font-weight: 800; letter-spacing: -0.02em; }
 .subtitle { margin: var(--ff-space-1) 0 var(--ff-space-4); }
 
 /* "Try a demo account" / "or use your work email" captions with hairlines on both sides */
@@ -98,7 +98,7 @@ mat-form-field { width: 100%; }
 mat-icon[matPrefix] { margin: 0 var(--ff-space-2) 0 var(--ff-space-3); color: var(--ff-text-muted); }
 
 .submit {
-  height: 48px; font-size: 16px; font-weight: 600; margin-top: var(--ff-space-2);
+  min-height: 48px; padding: 0 var(--ff-space-4); white-space: nowrap; font-size: 16px; font-weight: 700; margin-top: var(--ff-space-2);
   display: flex; align-items: center; justify-content: center;
 }
 

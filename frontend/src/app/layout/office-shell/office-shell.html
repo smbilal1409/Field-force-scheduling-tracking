@@ -51,7 +51,8 @@
         </button>
       }
       <div class="toolbar__heading">
-        <span class="toolbar__crumb">Office <span aria-hidden="true">/</span> {{ pageTitle() }}</span>
+        <span class="toolbar__crumb">Office</span>
+        <mat-icon class="toolbar__sep" aria-hidden="true">chevron_right</mat-icon>
         <h1 class="toolbar__title">{{ pageTitle() }}</h1>
       </div>
       <span class="spacer"></span>
@@ -64,7 +65,7 @@
       }
     </mat-toolbar>
 
-    <main class="page">
+    <main class="page ff-route-enter">
       <router-outlet />
     </main>
   </mat-sidenav-content>

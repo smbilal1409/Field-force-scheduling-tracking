@@ -41,7 +41,7 @@ interface AttentionItem {
   imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, MatProgressBarModule, MatTooltipModule, StateView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="head">
+    <section class="head ff-card">
       <div>
         <h2>{{ greeting() }}, {{ firstName() }}
           @if (isAdmin()) { <span class="role-badge">Administrator</span> }
@@ -232,14 +232,14 @@ interface AttentionItem {
     .strip__label mat-icon[data-c=overdue] { color: var(--ff-status-failed-ink); }
     .strip__label mat-icon[data-c=unassigned] { color: var(--ff-status-created-ink); }
     .strip__label mat-icon[data-c=done] { color: var(--ff-status-completed-ink); }
-    .strip__value { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .strip__value { font-family: var(--ff-font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
     .strip__value small { font-size: 16px; font-weight: 500; color: var(--ff-text-muted); }
     .strip__cell--alert .strip__value { color: var(--ff-status-failed-ink); }
     .strip__cell--warn .strip__value { color: var(--ff-status-started-ink); }
     .strip__cell--hero { border-left: 0; background: var(--ff-text); color: #fff; }
     .strip__cell--hero:hover { background: var(--ff-text); }
     .strip__cell--hero .strip__label, .strip__cell--hero .strip__label mat-icon, .strip__cell--hero small { color: #c9c1cb; }
-    .strip__cell--hero mat-progress-bar { margin-top: 6px; border-radius: 999px;
+    .strip__cell--hero mat-progress-bar { --mat-progress-bar-active-indicator-color: var(--ff-status-completed); margin-top: 6px; border-radius: 999px;
       --mat-progress-bar-active-indicator-color: var(--ff-accent); --mat-progress-bar-track-color: rgba(255, 255, 255, .12); }
 
     .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--ff-space-4); align-items: start; }

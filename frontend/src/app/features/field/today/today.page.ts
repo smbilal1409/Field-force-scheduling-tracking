@@ -121,7 +121,7 @@ import { FieldJobsApi } from '../field-jobs.api';
   `,
   styles: `
     .hello { display: flex; align-items: center; justify-content: space-between; gap: var(--ff-space-2); margin-bottom: var(--ff-space-4); }
-    .hello h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+    .hello h2 { font-size: clamp(22px, 4vw, 28px); font-weight: 800; letter-spacing: -0.01em; }
     .hello p { margin: 2px 0 0; }
     .hello__right { display: flex; align-items: center; gap: 2px; }
     .ring { position: relative; width: 52px; height: 52px; flex: 0 0 52px; }
@@ -137,17 +137,18 @@ import { FieldJobsApi } from '../field-jobs.api';
     .off p { margin: 4px 0 12px; color: var(--ff-text-muted); font-size: 14px; }
     .off button { width: 100%; height: 50px; font-size: 15px; }
 
-    .hero { margin-bottom: var(--ff-space-5); padding: var(--ff-space-4); border-radius: 18px; background: var(--ff-text); color: #fff; }
-    .hero__kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ff-accent); }
+    .hero { margin-bottom: var(--ff-space-5); padding: var(--ff-space-4); border-radius: 18px; background: var(--ff-primary-deep); color: #fff; }
+    .hero__kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ff-accent-soft); }
     .hero__kicker mat-icon { font-size: 16px; width: 16px; height: 16px; }
     .hero__time { margin: 6px 0 2px; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-    .hero h3 { font-size: 18px; font-weight: 600; }
-    .hero p { margin: 4px 0 0; color: #c9c1cb; font-size: 14px; line-height: 1.4; }
+    .hero h3 { font-size: 18px; font-weight: 700; color: inherit; }
+    .hero p { margin: 4px 0 0; color: var(--ff-primary-soft); font-size: 14px; line-height: 1.4; }
     .hero p strong { color: #fff; font-weight: 600; }
     .hero__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .hero__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ff-space-2); margin-top: var(--ff-space-4); }
     .hero__actions a { height: 48px; font-size: 15px; }
-    .hero__nav { --mat-button-outlined-label-text-color: #fff; --mat-button-outlined-outline-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); }
+    .hero__nav:not(:disabled) { --mat-button-outlined-label-text-color: #fff; --mat-button-outlined-outline-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); }
+    .hero__nav:not(:disabled):hover { background: rgba(255, 255, 255, .16); }
     .hero__open { --mat-button-filled-container-color: #fff; --mat-button-filled-label-text-color: var(--ff-text); }
 
     .sec { margin: 0 0 var(--ff-space-2); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ff-text-muted); }
