@@ -120,7 +120,10 @@ import { FieldJobsApi } from '../field-jobs.api';
     </app-state-view>
   `,
   styles: `
-    .hello { display: flex; align-items: center; justify-content: space-between; gap: var(--ff-space-2); margin-bottom: var(--ff-space-4); }
+    .hello { display: flex; align-items: center; justify-content: space-between; gap: var(--ff-space-2); margin-bottom: var(--ff-space-4);
+      padding: var(--ff-space-4); border: 1px solid var(--ff-border); border-radius: var(--ff-radius-card);
+      background: var(--ff-primary-tint);
+    }
     .hello h2 { font-size: clamp(22px, 4vw, 28px); font-weight: 800; letter-spacing: -0.01em; }
     .hello p { margin: 2px 0 0; }
     .hello__right { display: flex; align-items: center; gap: 2px; }
@@ -158,9 +161,9 @@ import { FieldJobsApi } from '../field-jobs.api';
     .tl__card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px; border-radius: 14px;
                 background: var(--ff-surface); border: 1px solid var(--ff-border); color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
     .tl__card::before { content: ''; position: absolute; left: -10px; top: 20px; width: 6px; height: 6px; border-radius: 50%; background: var(--ff-accent); }
-    .tl__card:active { background: var(--ff-surface-hover); }
+    .tl__card:hover, .tl__card:active { background: var(--ff-surface-hover); border-color: var(--ff-border-strong); }
     .tl__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--ff-space-2); width: 100%; }
-    .tl__top strong { font-size: 15.5px; font-weight: 600; }
+    .tl__top strong { min-width: 0; overflow-wrap: anywhere; font-size: 15.5px; font-weight: 600; }
     .tl__site { font-size: 13.5px; color: var(--ff-text-muted); }
     .tl--done .tl__card { opacity: .7; }
     .fin { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; margin-bottom: var(--ff-space-2); padding: 0 14px;

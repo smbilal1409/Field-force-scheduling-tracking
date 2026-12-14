@@ -42,23 +42,29 @@ interface AttentionItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="head ff-card">
-      <div>
-        <h2>{{ greeting() }}, {{ firstName() }}
-          @if (isAdmin()) { <span class="role-badge">Administrator</span> }
-        </h2>
-        <p class="ff-muted">{{ today | date: 'EEEE d MMMM' }}
-          @if (data()) { · {{ data()!.totalToday }} jobs today · {{ data()!.onDuty }} on duty now }</p>
+      <div class="head__content">
+        <div>
+          <h2>{{ greeting() }}, {{ firstName() }}
+            @if (isAdmin()) { <span class="role-badge">Administrator</span> }
+          </h2>
+          <p class="ff-muted">{{ today | date: 'EEEE d MMMM' }}
+            @if (data()) { · {{ data()!.totalToday }} jobs today · {{ data()!.onDuty }} on duty now }</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="refresh" (click)="load()" [disabled]="state() === 'loading'"
+                  matTooltip="Figures are calculated on the server and refresh every 30 seconds">
+            <mat-icon>refresh</mat-icon>
+            {{ updatedAt() ? 'Updated ' + (updatedAt() | date: 'HH:mm') : 'Refresh' }}
+          </button>
+          <a mat-stroked-button routerLink="/office/schedule"><mat-icon>calendar_month</mat-icon> Schedule</a>
+          <a mat-stroked-button routerLink="/office/live-map"><mat-icon>map</mat-icon> Live map</a>
+          <button mat-flat-button type="button" (click)="commands.create()"><mat-icon>add</mat-icon> New job</button>
+        </div>
       </div>
-      <div class="actions">
-        <button type="button" class="refresh" (click)="load()" [disabled]="state() === 'loading'"
-                matTooltip="Figures are calculated on the server and refresh every 30 seconds">
-          <mat-icon>refresh</mat-icon>
-          {{ updatedAt() ? 'Updated ' + (updatedAt() | date: 'HH:mm') : 'Refresh' }}
-        </button>
-        <a mat-stroked-button routerLink="/office/schedule"><mat-icon>calendar_month</mat-icon> Schedule</a>
-        <a mat-stroked-button routerLink="/office/live-map"><mat-icon>map</mat-icon> Live map</a>
-        <button mat-flat-button type="button" (click)="commands.create()"><mat-icon>add</mat-icon> New job</button>
-      </div>
+      <picture class="head__photo" aria-hidden="true">
+        <source media="(min-width: 1050px)" srcset="worksync-dashboard.jpg" />
+        <img src="fieldforce-hero.svg" alt="" />
+      </picture>
     </section>
 
     @if (isAdmin()) {
@@ -202,7 +208,32 @@ interface AttentionItem {
     </app-state-view>
   `,
   styles: `
-    .head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--ff-space-4); flex-wrap: wrap; margin-bottom: var(--ff-space-5); }
+    .head {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 128px;
+      margin-bottom: var(--ff-space-5);
+      overflow: hidden;
+      color: #fff;
+      background: var(--ff-primary-deep);
+    }
+    .head__content { z-index: 1; display: grid; align-content: center; gap: var(--ff-space-4); }
+    .head__photo { display: none; }
+    @media (min-width: 760px) {
+      .head { grid-template-columns: minmax(0, 1fr) minmax(190px, 32%); min-height: 166px; }
+      .head__photo { display: block; position: absolute; inset: 0 0 0 auto; width: 35%; }
+      .head__photo::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(90deg, var(--ff-primary-deep), transparent 65%);
+      }
+      .head__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
+    }
+    .head .ff-muted { color: var(--ff-primary-soft); }
+    .actions button[mat-flat-button] {
+      --mat-button-filled-container-color: #fff;
+      --mat-button-filled-label-text-color: var(--ff-primary-deep);
+    }
     .head h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
     .head p { margin: var(--ff-space-1) 0 0; font-size: 15px; }
     .role-badge { padding: 3px 10px; border-radius: 999px; background: var(--ff-primary-soft); color: var(--ff-primary-ink); font-size: 12px; font-weight: 600; letter-spacing: 0; }
@@ -217,7 +248,7 @@ interface AttentionItem {
     .quick__item { display: flex; align-items: center; gap: var(--ff-space-3); padding: 14px 16px; text-decoration: none; color: inherit; transition: border-color .15s; }
     .quick__item:hover { border-color: var(--ff-border-strong); }
     .quick__item strong { display: block; font-size: 14px; font-weight: 600; }
-    .quick__item small { display: block; font-size: 12px; color: var(--ff-text-muted); }
+    .quick__item small { display: block; overflow-wrap: anywhere; font-size: 12px; color: var(--ff-text-muted); }
     .quick__icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 10px; background: var(--ff-primary-soft); color: var(--ff-primary); }
     .quick__icon mat-icon { font-size: 20px; width: 20px; height: 20px; }
 
@@ -238,9 +269,9 @@ interface AttentionItem {
     .strip__cell--warn .strip__value { color: var(--ff-status-started-ink); }
     .strip__cell--hero { border-left: 0; background: var(--ff-text); color: #fff; }
     .strip__cell--hero:hover { background: var(--ff-text); }
-    .strip__cell--hero .strip__label, .strip__cell--hero .strip__label mat-icon, .strip__cell--hero small { color: #c9c1cb; }
-    .strip__cell--hero mat-progress-bar { --mat-progress-bar-active-indicator-color: var(--ff-status-completed); margin-top: 6px; border-radius: 999px;
-      --mat-progress-bar-active-indicator-color: var(--ff-accent); --mat-progress-bar-track-color: rgba(255, 255, 255, .12); }
+    .strip__cell--hero .strip__label, .strip__cell--hero .strip__label mat-icon, .strip__cell--hero small { color: var(--ff-primary-soft); }
+    .strip__cell--hero mat-progress-bar { margin-top: 6px; border-radius: 999px;
+      --mat-progress-bar-active-indicator-color: var(--ff-status-completed-bg); --mat-progress-bar-track-color: rgba(255, 255, 255, .12); }
 
     .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--ff-space-4); align-items: start; }
     @media (max-width: 1023.98px) { .grid { grid-template-columns: 1fr; } }
